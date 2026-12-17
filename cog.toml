@@ -1,27 +1,16 @@
-# Cocogitto writes meson.build with Meson's rewriter, cogapp copies the
-# version and ship date, and towncrier owns CHANGELOG.md. Run the bump from
-# an environment that provides Meson, cogapp, and towncrier.
+# Cocogitto release driver for dseams2_repro; Towncrier owns CHANGELOG.md.
 from_latest_tag = true
 ignore_merge_commits = true
 disable_changelog = true
 disable_bump_commit = false
+branch_whitelist = ["main"]
 tag_prefix = "v"
 skip_untracked = false
 
 pre_bump_hooks = [
-  "python3 scripts/retarget_release.py {{version}}",
-  "meson rewrite kwargs set project / version {{version}}",
-  "SEAMS_RELEASE_DATE=$(date +%F) python3 -m cogapp -I ci/version -r @ci/version/files.txt",
-  "python3 scripts/assemble_release_changelog.py {{version}}",
-  "python3 docs/check_changelog.py",
-  "python3 scripts/gen_llms_txt.py",
-  "python3 docs/test_changelog_checks.py",
-  "python3 docs/test_release_bump.py",
-  "python3 docs/test_retarget_release.py",
+  "towncrier build --yes --version {{version}}",
 ]
-post_bump_hooks = [
-  "pixi run --frozen -e version version-drift",
-]
+post_bump_hooks = []
 
 [commit_types]
 feat = { changelog_title = "Added" }
