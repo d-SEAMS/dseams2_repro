@@ -10,6 +10,13 @@ by [towncrier](https://towncrier.readthedocs.io/).
 
 <!-- towncrier release notes start -->
 
+## [2.7.1] - 2026-12-17
+
+### Fixed
+
+- pixi run test reads the interned committor campaign under results/reference/elja-production/, so it passes on a clean clone.
+
+
 ## [2.7.0] - 2026-09-04
 
 ### Added
