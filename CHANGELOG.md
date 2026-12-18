@@ -10,6 +10,14 @@ by [towncrier](https://towncrier.readthedocs.io/).
 
 <!-- towncrier release notes start -->
 
+## [2.7.2] - 2026-12-17
+
+
+### Added
+
+- Archived the SURF Snellius AMD EPYC 9654 (Zen 4, genoa, Slurm job 30707801) three-arm interleaved ABC-CBA rgsafemath proof (OFF vs v0.6.0 vs post-0.6.0) under results/reference/snellius-genoa-30707801-rgsafemath/ and documented it in README.org.
+
+
 ## [2.7.1] - 2026-12-17
 
 ### Fixed

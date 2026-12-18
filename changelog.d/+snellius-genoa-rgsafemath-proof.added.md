@@ -1,1 +1,0 @@
-Archived the SURF Snellius AMD EPYC 9654 (Zen 4, genoa, Slurm job 30707801) three-arm interleaved ABC-CBA rgsafemath proof (OFF vs v0.6.0 vs post-0.6.0) under results/reference/snellius-genoa-30707801-rgsafemath/ and documented it in README.org.
