@@ -1,0 +1,55 @@
+
+=== BENCH_OZAKI PAIRED ABC-CBA SUMMARY (REAL SEAMS-CORE KERNELS) ===
+Metric                                T    OFF(ms)  v0.6.0(ms)  LATEST(ms)  v060/OFF   LAT/OFF  LAT/v060
+chill_plus_fp64                       1     12.224      11.586      11.448     1.06x     1.07x     1.01x
+chill_plus_dot2                       1     50.389      33.322      33.310     1.51x     1.51x     1.00x
+chill_plus_ozaki-i                    1    215.585     221.158     222.743     0.97x     0.97x     0.99x
+chill_plus_ozaki-ii                   1    346.460      39.157      39.082     8.85x     8.86x     1.00x
+steinhardt_q3_q12_fp64                1     16.966      16.934      16.939     1.00x     1.00x     1.00x
+short_dot14_dot2 (20k)                1      4.954       2.832       2.828     1.75x     1.75x     1.00x
+short_dot14_ozaki2 (20k)              1     56.767       2.601       2.572    21.83x    22.07x     1.01x
+ozaki2_gemm_32                        1      1.246       0.078       0.078    16.02x    16.00x     1.00x  (err off=5.77e-15 v60=1.78e-15 lat=1.78e-15)
+ozaki2_gemm_64                        1      5.832       0.372       0.371    15.67x    15.73x     1.00x  (err off=1.42e-14 v60=4.44e-15 lat=4.44e-15)
+ozaki2_gemm_128                       1     29.911       2.027       2.018    14.76x    14.82x     1.00x  (err off=3.55e-14 v60=1.24e-14 lat=1.24e-14)
+ozaki2_gemm_256                       1    173.827      12.843      12.800    13.53x    13.58x     1.00x  (err off=7.82e-14 v60=2.84e-14 lat=2.84e-14)
+ozaki2_gemm_512                       1   1127.477      84.441      84.717    13.35x    13.31x     1.00x  (err off=1.67e-13 v60=6.04e-14 lat=6.04e-14)
+reductions_65536_neumaier             1     0.1128      0.0242      0.0240     4.66x     4.69x     1.01x
+reductions_65536_repro                1     5.6869      0.2544      0.1199    22.35x    47.43x     2.12x
+chill_plus_fp64                       8      9.863      10.128       9.869     0.97x     1.00x     1.03x
+chill_plus_dot2                       8     17.368      12.433      11.971     1.40x     1.45x     1.04x
+chill_plus_ozaki-i                    8     65.468      66.393      66.534     0.99x     0.98x     1.00x
+chill_plus_ozaki-ii                   8    103.364      13.649      13.431     7.57x     7.70x     1.02x
+steinhardt_q3_q12_fp64                8      5.557       5.558       5.617     1.00x     0.99x     0.99x
+short_dot14_dot2 (20k)                8      4.962       2.846       2.830     1.74x     1.75x     1.01x
+short_dot14_ozaki2 (20k)              8     56.831       2.572       2.589    22.09x    21.96x     0.99x
+ozaki2_gemm_32                        8      1.137       0.023       0.026    50.13x    44.28x     0.88x  (err off=5.77e-15 v60=1.78e-15 lat=1.78e-15)
+ozaki2_gemm_64                        8      4.446       0.075       0.079    59.31x    56.58x     0.95x  (err off=1.42e-14 v60=4.44e-15 lat=4.44e-15)
+ozaki2_gemm_128                       8     18.326       0.360       0.361    50.89x    50.83x     1.00x  (err off=3.55e-14 v60=1.24e-14 lat=1.24e-14)
+ozaki2_gemm_256                       8     79.837       1.960       1.969    40.73x    40.54x     1.00x  (err off=7.82e-14 v60=2.84e-14 lat=2.84e-14)
+ozaki2_gemm_512                       8    377.544      12.843      12.813    29.40x    29.47x     1.00x  (err off=1.67e-13 v60=6.04e-14 lat=6.04e-14)
+reductions_65536_neumaier             8     0.1128      0.0240      0.0240     4.70x     4.70x     1.00x
+reductions_65536_repro                8     5.6942      0.2554      0.1193    22.29x    47.74x     2.14x
+
+=== LABEL & HASH PARITY CHECK (CHILL+ CORPUS) ===
+{
+  "frames": 85,
+  "off_exact_match": 85,
+  "v060_exact_match": 85,
+  "latest_exact_match": 85,
+  "repro_perm_off": true,
+  "repro_perm_v060": true,
+  "repro_perm_latest": true
+}
+
+=== REPROSUM STRESS & EXACTNESS PROOF (SEAMS::PRODUCT::REPROSUM) ===
+Case                          N v60==LAT OFF==LAT    OFF(ms)  v0.6.0(ms)  LATEST(ms)   LAT/OFF  LAT/v060    OFF_err    LAT_err
+uniform_0_1               65536     True     True     8.5238      0.0791      0.1222    69.77x     0.65x          -          -
+uniform_0_1             1000000     True     True   159.3257      1.2164      1.8532    85.97x     0.66x          -          -
+narrow_signed             65536     True     True     8.4603      0.1954      0.0785   107.73x     2.49x          -          -
+narrow_signed           1000000     True     True   159.6982      3.2930      1.1876   134.47x     2.77x          -          -
+wide_mixed_exp_500        65536     True     True     8.3351      0.2089      0.0670   124.35x     3.12x          -          -
+wide_mixed_exp_500      1000000     True     True   159.7005      3.2192      0.8902   179.41x     3.62x          -          -
+adversarial_cancel        65536     True     True     3.4252      0.2922      0.0608    56.37x     4.81x   0.00e+00   0.00e+00
+adversarial_cancel      1000000     True    False    68.3218      4.4779      0.9191    74.34x     4.87x   5.34e-07   2.91e-11
+hard_cancel_cascade       65536     True    False     4.3461      0.2790      0.0769    56.50x     3.63x   8.19e-09   0.00e+00
+hard_cancel_cascade     1000000     True    False    79.1944      4.2790      1.1665    67.89x     3.67x   1.25e-07   0.00e+00
