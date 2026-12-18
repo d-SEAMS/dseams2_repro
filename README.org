@@ -180,6 +180,7 @@ can tell.
 | =results/reference/walks=, =sota_compare-terra.txt=, =seeded_residual*.txt= | shared workstation | the stride-ten walks, the single-seed sweep and the residual diagnosis |
 | =results/production/=, =results/brine/= | exclusive Slurm node, one job per temperature | outputs of =scripts/elja_production.sh submit= and =submit-brine= |
 | =results/reference/elja-production= | exclusive =64cpu_256mem= | seeding committor.txt and the pgfplots figure/table the Applications section reads |
+| =results/reference/snellius-genoa-30707801-rgsafemath= | SURF Snellius AMD EPYC 9654 (Zen 4), =genoa=, Slurm 30707801, EESSI/2026.06 (=eb-local= 3.15.1) | three-arm interleaved ABC-CBA =rgsafemath= proof (OFF vs v0.6.0 vs post-0.6.0) at =seams-core= =6459a4ac=: =test_ozaki=, 85-frame CHILL+ corpus (=bench_ozaki= at 1T and 8T), and 10-case =repro_stress= exactness/speedup archive |
 
 * Changelog
 

@@ -1,0 +1,16 @@
+host: tcn573.local.snellius.surf.nl (SURF Snellius, partition genoa)
+jobid: 30707801
+date_utc: 2026-12-17T23:22:03Z
+cpu: AMD EPYC 9654 96-Core Processor (Zen 4, 2 sockets x 96 cores/socket x 1 thread/core = 192 cores; AVX-512F/DQ/IFMA/CD/BW/VL/BF16/VBMI/VBMI2/VNNI/BITALG/VPOPCNTDQ)
+allocation: 1 node, 1 task, 64 CPUs, 64 GiB RAM, node-local build in $TMPDIR
+stack: module load 2026 eb-local/3.15.1 (eb-local 3.15.1 x86_64-linux-musl safe zig 0.17.1 bbdf946), EESSI/2026.06 (x86_64/amd/zen4), eb-local dev Eigen/3.4.1 Meson/1.10.2 Ninja/1.13.2 Rust/1.99.1 CMake/4.4.5 pkgconf/2.5.1 Python/3.14.2 (-GCCcore-15.2.0)
+toolchain: g++ (GCC) 15.2.0, ld.bfd 2.46.1, rustc 1.99.1 (58cf8f9c3 2026-10-13), cargo 1.99.1, meson 1.10.2, RUSTFLAGS="-C target-cpu=native", CARGO_NET_OFFLINE=true
+seams_core_sha: 6459a4ac3027cb8681ed2246b1d0d364faab0cd5 (code-identical to v2.18.5 affbab30d; only version/changelog metadata changed between 6459a4ac and v2.18.5)
+rgsafemath_v060_sha: 7efea44375480da914993e4f7228bdd5e5f5434b
+rgsafemath_latest: 7efea44375480da914993e4f7228bdd5e5f5434b + rgsm_delta.patch (sha256 2cb73ff014c283919d68448b3a2681ac61313f4a7d96f7824fbee3b9ddd60fa8)
+rgsafemath_delta_manifest: 8 modified files (crates/rgsafemath-capi/src/lib.rs, crates/rgsafemath-core/src/{cert,lib,repro}.rs, include/rgsafemath{.h,.hpp,_mpi.h,_ucx.h}) + 5 new modules (crates/rgsafemath-core/src/{centered_crt,exact,goal_cert,ordered}.rs, crates/rgsafemath-capi/src/ordered.rs)
+eb_local_check: eb-local check: no problems (bench_ozaki latest)
+unit_tests: test_ozaki OFF 270/270 assertions in 10 test cases; v0.6.0 276/276 in 10 test cases; latest 276/276 in 10 test cases
+corpus_verification: 85/85 CHILL+ corpus frames exact label & hash parity (off == v0.6.0 == latest); avx512_vnni=True, amx=False; max_abs_dc_ozaki2=1.765e-14 vs min_threshold_margin=3.192e-06; THF clathrate (4352 mol) chill_plus_ozaki-ii 68.878 -> 7.517 ms (9.16x at 1T) and 9.106 -> 1.392 ms (6.54x at 8T, faster than 1.805 ms FP64)
+repro_exactness: adversarial_cancel N=1M rgsafemath 0x410e8480051eb852 = exact nearest-even IEEE-754 sum (0 ULP vs exact math, 1 ULP = 2.91e-11 vs FP64 reference product) vs standalone OFF 0x410e8480051f0000 (err 5.34e-7, 18350 ULPs); hard_cancel_cascade N=65536/1M rgsafemath exact 0.00e+00 vs standalone OFF total cancellation to 0.0 (err 8.19e-9 / 1.25e-7)
+protocol: interleaved paired ABC-CBA (off, v0.6.0, latest, latest, v0.6.0, off) with OMP_PROC_BIND=close OMP_PLACES=cores at T=1 and T=8 (bench_ozaki on 85-frame CHILL+ corpus, Steinhardt q3-q12, short_dot14, ozaki2_gemm 32..512, reductions_65536; plus repro_stress across 5 distributions x N in {65536, 1000000})
