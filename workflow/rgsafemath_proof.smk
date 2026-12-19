@@ -169,6 +169,7 @@ rule part2:
 rule prepare_sources:
     input:
         STACKHANDS_TOOLS_STAMP,
+        checkout="scripts/proof_checkout.sh",
     output:
         f"{BUILD}/.sources.ready",
     log:
@@ -194,16 +195,7 @@ rule prepare_sources:
           export CARGO_HOME="{params.cargo_home}"
           unset CARGO_NET_OFFLINE
 
-          sync_repo() {{
-              local dir="$1" repo="$2" ref="$3"
-              if [ -d "$dir/.git" ]; then
-                  git -C "$dir" fetch --depth 1 origin "$ref" 2>/dev/null \
-                    || git -C "$dir" fetch --depth 1 origin "refs/tags/$ref:refs/tags/$ref"
-                  git -C "$dir" checkout --force --detach FETCH_HEAD
-              else
-                  git clone --depth 1 --branch "$ref" "$repo" "$dir"
-              fi
-          }}
+          source "{input.checkout}"
 
           sync_repo "{params.seams_core}" "{params.seams_core_repo}" "{params.seams_core_ref}"
           (cd "{params.seams_core}" && meson subprojects download vesin minimage linkcell gpulite backward-cpp rang cxxopts readcon-core readcon-db && meson subprojects update --reset vesin minimage linkcell gpulite backward-cpp rang cxxopts readcon-core readcon-db)
@@ -550,6 +542,7 @@ rule prepare_binding_sources:
     input:
         STACKHANDS_TOOLS_STAMP,
         f"{BUILD}/.sources.ready",
+        checkout="scripts/proof_checkout.sh",
     output:
         f"{BUILD}/.binding_sources.ready",
     log:
@@ -593,17 +586,7 @@ rule prepare_binding_sources:
           export CARGO_HOME="{params.cargo_home}"
           unset CARGO_NET_OFFLINE
 
-          sync_repo() {{
-              local dir="$1" repo="$2" ref="$3"
-              mkdir -p "$(dirname "$dir")"
-              if [ -d "$dir/.git" ]; then
-                  git -C "$dir" fetch --depth 1 origin "$ref" 2>/dev/null \
-                    || git -C "$dir" fetch --depth 1 origin "refs/tags/$ref:refs/tags/$ref"
-                  git -C "$dir" checkout --force --detach FETCH_HEAD
-              else
-                  git clone --depth 1 --branch "$ref" "$repo" "$dir"
-              fi
-          }}
+          source "{input.checkout}"
 
           sync_repo "{params.py_dir}"     "{params.py_repo}"     "{params.py_ref}"
           sync_repo "{params.lua_dir}"    "{params.lua_repo}"    "{params.lua_ref}"
@@ -622,7 +605,7 @@ rule prepare_binding_sources:
                   'using Pkg; Pkg.add("Preferences"); Pkg.precompile()'
           fi
 
-          # Pre-fetch Meson wraps & Cargo crates on login node so compute nodes stay 100% offline.
+          # Stage Meson wraps and Cargo crates in the network-enabled preparation job.
           (cd "{params.py_dir}" && meson subprojects download nanobind robin-map && meson subprojects update --reset nanobind robin-map)
           (cd "{params.lua_dir}" && meson subprojects download lua && meson subprojects update --reset lua)
           (cd "{params.rs_dir}" && cargo fetch --locked)
