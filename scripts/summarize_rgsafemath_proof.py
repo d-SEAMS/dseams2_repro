@@ -8,8 +8,66 @@ import argparse
 import collections
 import csv
 import json
+import math
 import statistics
 from pathlib import Path
+
+from summarize_engine_math import labels
+
+
+def validate_trials(runs):
+    """Compare each arm, repetition and thread count by (file, frame)."""
+    reference = None
+    checks = 0
+    matches = {}
+    permutation = {}
+    for (arm, threads), samples in runs.items():
+        if len(samples) != 2:
+            raise ValueError(f"{arm}/{threads}: two measurements required")
+        for rep, sample in enumerate(samples, 1):
+            tag = f"{arm}/{threads}/r{rep}"
+            if sample["threads"] != threads:
+                raise ValueError(f"{tag}: unexpected thread count")
+            permutation[arm] = sample["reductions"]["repro_bit_identical_across_permutations"]
+            if not permutation[arm]:
+                raise ValueError(f"{tag}: sum changed under permutation")
+            observed = labels(sample)
+            if reference is None:
+                reference = observed
+            elif reference != observed:
+                raise ValueError(f"{tag}: frame set or classifications changed")
+            matches[arm] = len(observed)
+            checks += 1
+    if not reference:
+        raise ValueError("empty benchmark")
+    return {
+        "frames": len(reference),
+        "trials_checked": checks,
+        **{f"{arm}_exact_match": count for arm, count in matches.items()},
+        **{f"repro_perm_{arm}": passed for arm, passed in permutation.items()},
+    }
+
+
+def validate_binding(data, require_repro):
+    """Check all the reported products, including the unpaired repro product."""
+    if not data["all_modes_parity"] or not data["modes"]:
+        raise ValueError("no matching binding results")
+    fp64 = data["modes"]["fp64"]
+    if require_repro and "repro" not in data:
+        raise ValueError("missing reproducible product")
+    for mode, result in list(data["modes"].items()) + (
+        [("repro", data["repro"])] if "repro" in data else []
+    ):
+        if not result["cross_mode_parity"] or any(
+            result[k] != fp64[k] for k in ("labels_sha256", "counts", "total_atoms")
+        ):
+            raise ValueError(f"{mode}: classifications differ from FP64")
+        if mode == "repro":
+            timings = result["latest_ms"]
+        else:
+            timings = [result["off_ms"], result["latest_ms"]]
+        if len(timings) != 2 or not all(math.isfinite(t) and t > 0 for t in timings):
+            raise ValueError(f"{mode}: invalid binding timing")
 
 
 def check_eb_clean(path: Path) -> bool:
@@ -28,6 +86,8 @@ def main() -> int:
         default="v0.9.0",
         help="Display label for the latest rgsafemath arm (e.g. v0.9.0)",
     )
+    parser.add_argument("--no-bindings", action="store_true", help="Ignore binding artifacts")
+    parser.add_argument("--require-repro", action="store_true", help="Require the unpaired product check")
     args = parser.parse_args()
 
     latest_label = args.latest_label
@@ -42,6 +102,8 @@ def main() -> int:
                 json.loads((res / f"{b}_t{t}_r{r}.json").read_text(encoding="utf-8"))
                 for r in (1, 2)
             ]
+
+    validation = validate_trials(runs)
 
     def m_avg(b, t, fn):
         return statistics.mean(fn(d) for d in runs[(b, t)])
@@ -78,6 +140,8 @@ def main() -> int:
             "chill_plus_ozaki-i",
             "chill_plus_ozaki-ii",
             "steinhardt_q3_q12_fp64",
+            "steinhardt_q3_q12_pairwise",
+            "steinhardt_q3_q12_ozaki1",
         ]
         for kn in k_names:
             def sum_k(d, name=kn):
@@ -86,8 +150,8 @@ def main() -> int:
             off_v = m_avg("off", t, sum_k)
             v60_v = m_avg("v060", t, sum_k)
             lat_v = m_avg("latest", t, sum_k)
-            if off_v <= 0 or v60_v <= 0 or lat_v <= 0:
-                continue
+            if not all(math.isfinite(v) and v > 0 for v in (off_v, v60_v, lat_v)):
+                raise ValueError(f"{kn}/{t}: missing or invalid timing")
             print(
                 f"{kn:36s} {t:2d} {off_v:10.3f} {v60_v:11.3f} {lat_v:11.3f}"
                 f" {off_v / v60_v:8.2f}x {off_v / lat_v:8.2f}x {v60_v / lat_v:8.2f}x"
@@ -182,33 +246,8 @@ def main() -> int:
             summary["bench_ozaki"].append(entry)
 
     print("\n=== PART 1: LABEL & HASH PARITY CHECK (CHILL+ CORPUS) ===")
-    off_l = runs[("off", threads_list[0])][0]["labels"]
-    v60_l = runs[("v060", threads_list[0])][0]["labels"]
-    lat_l = runs[("latest", threads_list[0])][0]["labels"]
-
-    def all_modes_match(row, ref_hash):
-        return all(
-            row[m]["same_labels"] and row[m]["hash"] == ref_hash
-            for m in ("fp64", "dot2", "ozaki-i", "ozaki-ii")
-        )
-
-    same_off = sum(1 for a in off_l if all_modes_match(a, a["fp64"]["hash"]))
-    same_v60 = sum(1 for a, b in zip(off_l, v60_l) if all_modes_match(b, a["fp64"]["hash"]))
-    same_lat = sum(1 for a, b in zip(off_l, lat_l) if all_modes_match(b, a["fp64"]["hash"]))
     parity_obj = {
-        "frames": len(off_l),
-        "off_exact_match": same_off,
-        "v060_exact_match": same_v60,
-        "latest_exact_match": same_lat,
-        "repro_perm_off": runs[("off", threads_list[0])][0]["reductions"][
-            "repro_bit_identical_across_permutations"
-        ],
-        "repro_perm_v060": runs[("v060", threads_list[0])][0]["reductions"][
-            "repro_bit_identical_across_permutations"
-        ],
-        "repro_perm_latest": runs[("latest", threads_list[0])][0]["reductions"][
-            "repro_bit_identical_across_permutations"
-        ],
+        **validation,
         "smooth_cv_asan_ok": summary["part1"]["smooth_cv_asan_ok"],
         "eb_check": summary["part1"]["eb_check"],
     }
@@ -274,7 +313,7 @@ def main() -> int:
             summary["repro_stress"].append(entry)
 
     bdir = Path(args.bindings_dir) if args.bindings_dir else (res / "bindings")
-    if bdir.is_dir():
+    if bdir.is_dir() and not args.no_bindings:
         order = ["cli", "python", "lua", "rust", "fortran", "r", "plumed", "julia"]
         found_files = [bdir / f"{name}.json" for name in order if (bdir / f"{name}.json").is_file()]
         if found_files:
@@ -289,10 +328,13 @@ def main() -> int:
                 summary["part2_bindings"][key] = data
                 lang = data.get("language", key)
                 status = data.get("status", "unknown")
+                if status != "ok" and status != "skipped_no_eessi_module":
+                    raise ValueError(f"{path}: {status}")
                 if status != "ok":
                     reason = data.get("reason", status)
                     print(f"{lang:24s} {'-':10s} {status:>7s} {'-':>10s} {'-':>11s} {'-':>9s} {'skip':>10s}  ({reason})")
                     continue
+                validate_binding(data, args.require_repro)
                 eb_clean = "PASS" if data.get("eb_check", {}).get("clean") else "FAIL"
                 eff = data.get("efficacy", {})
                 for mode, mdata in data.get("modes", {}).items():
@@ -310,7 +352,12 @@ def main() -> int:
                         f" {lat_ms:11.3f} {sp:8.2f}x {eb_clean:>10s}{note}"
                     )
 
-    (res / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+                if "repro" in data:
+                    ms = statistics.mean(data["repro"]["latest_ms"])
+                    print(f"{lang:24s} {'repro':10s} {'EXACT':>7s} {'-':>10s}"
+                          f" {ms:11.3f} {'-':>9s} {eb_clean:>10s}")
+
+    (res / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return 0
 
 

@@ -1424,6 +1424,7 @@ rule summarize_proof:
         asan=f"{OUT}/smooth_cv_asan.ok",
         bindings=all_binding_targets(OUT, ENABLE_BINDINGS, ENABLE_JULIA),
         script="scripts/summarize_rgsafemath_proof.py",
+        validation="scripts/summarize_engine_math.py",
     output:
         json_out=f"{OUT}/summary.json",
         txt_out=f"{OUT}/summary.txt",
@@ -1435,6 +1436,7 @@ rule summarize_proof:
         threads_arg=" ".join(str(t) for t in THREADS_LIST),
         bindings_dir=lambda wc, output: os.path.join(os.path.dirname(output.json_out), "bindings"),
         latest_ref=RGSM_LATEST_REF,
+        binding_flags="--require-repro" if ENABLE_BINDINGS else "--no-bindings",
     threads: 1
     resources:
         mem_mb=1024,
@@ -1446,7 +1448,7 @@ rule summarize_proof:
         {{
           {params.eb_dev}
           python3 "{input.script}" "{params.out_dir}" {params.threads_arg} \
-              --bindings-dir "{params.bindings_dir}" \
+              --bindings-dir "{params.bindings_dir}" {params.binding_flags} \
               --latest-label "{params.latest_ref}" | tee "{output.txt_out}"
         }} > "{log}" 2>&1
         """
