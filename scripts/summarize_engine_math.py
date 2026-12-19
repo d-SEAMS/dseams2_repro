@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Verify and summarize matched baseline/candidate engine measurements."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+from pathlib import Path
+from statistics import mean
+
+PRODUCTS = ("fp64", "dot2", "ozaki-i", "ozaki-ii")
+FIXTURES = ("nucleation_three", "mW_cubic")
+
+
+def abba(values):
+    """The central runs time the candidate, the outer runs the baseline."""
+    a, b, c, d = values
+    if any(not math.isfinite(x) or x <= 0 for x in values):
+        raise ValueError(f"missing or invalid timing {values}")
+    return {
+        "abba": values,
+        "baseline": mean((a, d)),
+        "candidate": mean((b, c)),
+        "speedup": (a + d) / (b + c),
+    }
+
+
+def labels(run):
+    rows = {}
+    for item in run["labels"]:
+        key = (item["file"], item["frame"])
+        if key in rows or item["nop"] <= 0:
+            raise ValueError(f"invalid frame {key}")
+        reference = item["fp64"]
+        for mode in PRODUCTS:
+            result = item[mode]
+            if (not result["same_labels"] or result["hash"] != reference["hash"]
+                    or result["hist"] != reference["hist"]):
+                raise ValueError(f"{key} has different {mode} labels")
+        rows[key] = (item["nop"], reference["hash"], reference["hist"])
+    if not rows:
+        raise ValueError("empty trajectory corpus")
+    return rows
+
+
+def corpus(runs):
+    reference = labels(runs[0])
+    meta = {k: runs[0][k] for k in ("threads", "reps", "warmup_discarded")}
+    totals = []
+    for run in runs:
+        if any(run[k] != v for k, v in meta.items()):
+            raise ValueError("benchmark settings differ")
+        if labels(run) != reference:
+            raise ValueError("frame, particle count, label hash or histogram differs")
+        if not run["reductions"]["repro_bit_identical_across_permutations"]:
+            raise ValueError("reproducible sum failed the permutation check")
+        rows = {}
+        for row in run["kernels"]:
+            if "median_ms" not in row:
+                continue
+            key = (row["kernel"], row["file"], row["frame"])
+            if key in rows or key[1:] not in reference:
+                raise ValueError(f"unexpected timing {key}")
+            value = float(row["median_ms"])
+            if not math.isfinite(value) or value <= 0:
+                raise ValueError(f"invalid timing for {key}")
+            rows[key] = value
+        if not rows or (totals and rows.keys() != totals[0].keys()):
+            raise ValueError("kernel coverage differs")
+        totals.append(rows)
+
+    files = {k[0] for k in reference}
+    kernels = {}
+    for name in sorted({k[0] for k in totals[0]}):
+        keys = sorted(k for k in totals[0] if k[0] == name)
+        if {k[1] for k in keys} != files:
+            raise ValueError(f"incomplete corpus for {name}")
+        kernels[name] = abba([math.fsum(run[k] for k in keys) for run in totals])
+    if not all("chill_plus_" + mode in kernels for mode in PRODUCTS):
+        raise ValueError("missing CHILL+ timing")
+    canonical = json.dumps(sorted(reference.items()), separators=(",", ":"))
+    return {
+        **meta,
+        "files": len(files),
+        "frames": len(reference),
+        "particles": sum(x[0] for x in reference.values()),
+        "products": list(PRODUCTS),
+        "label_records_sha256": hashlib.sha256(canonical.encode()).hexdigest(),
+        "kernel_totals_ms": kernels,
+        "reduction_ms": {
+            name: abba([run["reductions"][name + "_median_ms"] for run in runs])
+            for name in ("left", "pairwise", "neumaier", "repro")
+        },
+    }
+
+
+def kernels(paths):
+    timings, results = {}, {}
+    for path in paths:
+        seen = set()
+        with path.open(encoding="utf-8") as stream:
+            for row in csv.DictReader(stream, delimiter="\t"):
+                key = "/".join(row[name] for name in ("kernel", "product", "reduction"))
+                if key in seen:
+                    raise ValueError(f"{path}: duplicate {key}")
+                seen.add(key)
+                results.setdefault(key, []).append(row["value"])
+                if not key.startswith("labels_"):
+                    timings.setdefault(key, []).append(float(row["median_ns"]))
+    if not timings or any(len(v) != 4 for v in results.values()):
+        raise ValueError("incomplete kernel runs")
+    out = {key: abba(v) for key, v in timings.items()}
+    digests = {}
+    for key, values in results.items():
+        if key.startswith("labels_"):
+            kind = key.split("/")[0]
+            if len(set(values)) != 1 or not values[0].rstrip(","):
+                raise ValueError(f"{key}: different or empty labels")
+            digest = hashlib.sha256(values[0].encode()).hexdigest()
+            if digests.setdefault(kind, digest) != digest:
+                raise ValueError(f"{kind}: label mismatch across products")
+            continue
+        numeric = [float(v) for v in values]
+        if not all(map(math.isfinite, numeric)):
+            raise ValueError(f"{key}: nonfinite output")
+        out[key]["values"] = numeric
+        out[key]["max_abs_difference"] = max(numeric) - min(numeric)
+    if set(digests) != {"labels_rows", "labels_fused"}:
+        raise ValueError("missing label check")
+    return {"median_ns": out, "labels_sha256": digests}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("corpus", type=Path)
+    parser.add_argument("kernels", type=Path)
+    parser.add_argument("--candidate", required=True, help="candidate directory name")
+    parser.add_argument("--baseline-ref", required=True)
+    parser.add_argument("--candidate-ref", required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    order = ("base", args.candidate, args.candidate, "base")
+    stems = [f"{i}-{arm}" for i, arm in enumerate(order, 1)]
+    data = {
+        "baseline": args.baseline_ref,
+        "candidate": args.candidate_ref,
+        "corpus": corpus([
+            json.loads((args.corpus / f"{stem}.json").read_text()) for stem in stems
+        ]),
+        "fixtures": {
+            name: kernels([args.kernels / f"{name}-{stem}.tsv" for stem in stems])
+            for name in FIXTURES
+        },
+    }
+    args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
