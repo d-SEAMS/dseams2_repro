@@ -14,6 +14,7 @@ configfile: "config/production.yaml"
 R = config.get("results_root", "results/production")
 MODULE = os.path.abspath(config.get("module", "build-plumed/libdseams_plumed.so"))
 PLUMED_SRC = config.get("plumed_source", "sources/dseams-plumed")
+PLUMED_REF = config.get("plumed_ref", "v0.5.4")
 RUNS = [
     f"T{T}_s{s}_{p}_r{r}"
     for T, s, p, r in itertools.product(
@@ -39,17 +40,22 @@ rule all:
 
 
 rule module_source:
-    # The action's source at its current revision; the module rebuilds when
+    # The action's source at its pinned revision; the module rebuilds when
     # the revision changes, so a stale build cannot run with old engine
     # semantics (the first smoke did exactly that)
     output:
         PLUMED_SRC + "/.revision",
     params:
         src=PLUMED_SRC,
+        ref=PLUMED_REF,
     shell:
         r"""
-        if [ -d {params.src}/.git ]; then git -C {params.src} pull -q --ff-only; \
-        else git clone -q https://github.com/d-SEAMS/dseams-plumed.git {params.src}; fi
+        if [ -d {params.src}/.git ]; then
+            git -C {params.src} fetch -q origin --tags
+        else
+            git clone -q https://github.com/d-SEAMS/dseams-plumed.git {params.src}
+        fi
+        git -C {params.src} checkout -q {params.ref}
         git -C {params.src} rev-parse HEAD > {output}
         """
 

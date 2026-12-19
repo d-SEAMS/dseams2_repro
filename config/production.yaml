@@ -2,6 +2,7 @@
 # CHILL+ nucleus, per temperature and seed size. Each replica is one LAMMPS
 # run with PLUMED logging DSEAMS_CAGES and stopping on a committor basin.
 n_liquid: 4096
+plumed_ref: "v0.5.4"
 temperatures: [205, 215, 225]
 seed_sizes: [50, 100, 200, 300, 450, 700]
 polymorphs: [ic]
