@@ -8,7 +8,7 @@ log_dir: "logs/rgsafemath-proof"
 # Core repositories (Part 1 + shared engine prefix for Part 2)
 seams_core_dir: "sources/seams-core"
 seams_core_repo: "https://github.com/d-SEAMS/seams-core.git"
-seams_core_ref: "6fec01fe985d65244665b758d5ee8045f519bd1b"
+seams_core_ref: "8e52906d01d3395b87fe2b1f563521b771dabb9e"
 
 rgsafemath_repo: "https://github.com/OmniPotentRPC/rgsafemath.git"
 rgsafemath_v060_dir: "sources/rgsafemath-v060"
@@ -42,11 +42,11 @@ bindings:
   python:
     dir: "sources/PydSEAMSlib"
     repo: "https://github.com/d-SEAMS/PydSEAMSlib.git"
-    ref: "7956fcaa395334088efca3240605ff466466d65e"
+    ref: "218ba45cf39f7f4cc82a72b13a79517ce6b5743c"
   lua:
     dir: "sources/yodaStruct"
     repo: "https://github.com/d-SEAMS/yodaStruct.git"
-    ref: "b6a783c7865dd985f25da0b0202632d388ecc963"
+    ref: "4a6da48e43fc2429ce95062ef307320cc1cb658e"
   rust:
     dir: "sources/dseams-rs"
     repo: "https://github.com/d-SEAMS/dseams-rs.git"
@@ -58,7 +58,7 @@ bindings:
   r:
     dir: "sources/dseams-r"
     repo: "https://github.com/d-SEAMS/dseams-r.git"
-    ref: "bc19198735e13ebae76685bbf4224824196fcf27"
+    ref: "72cd7502795a286cbba9a1028f98b5b2594004c5"
   plumed:
     dir: "sources/dseams-plumed"
     repo: "https://github.com/d-SEAMS/dseams-plumed.git"
