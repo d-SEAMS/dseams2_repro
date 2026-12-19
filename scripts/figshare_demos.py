@@ -10,7 +10,7 @@ yodaStruct.
 
 Subcommands (all paths relative to the repository root):
 
-  fetch <trajdir>                       download + verify the deposits
+  fetch <trajdir> [key ...]             download and verify the selected deposits (default all)
   demos <yoda_src> <yoda_build> <trajdir> <outdir>
                                         run the five deposits via require("dseams")
 
@@ -52,12 +52,14 @@ FILES = {
         "name": "dump-6-320-310.lammpstrj",
         "url": "https://ndownloader.figshare.com/files/20418408",
         "md5": "09a4a595052f399ac94d583474e5ae89",
+        "sha256": "61c982ee51f8fc57395a1c9827c56400d6dc4a0b1dd9ed51889b6ab65e911d2b",
         "doi": "10.6084/m9.figshare.11448741.v1",
     },
     "rdf2d": {
         "name": "dump-320.lammpstrj",
         "url": "https://ndownloader.figshare.com/files/20418318",
         "md5": "71eb895b197600dc89ac64d5dc6b15a5",
+        "sha256": "c2ca252314ceb23553cf95efea0d7d699ba32adb185cc32843a43928e709657e",
         "doi": "10.6084/m9.figshare.11448711.v1",
     },
 }
@@ -92,36 +94,39 @@ def find_lua():
     raise FileNotFoundError("lua 5.3/5.4 not on PATH; add lua to the repro env")
 
 
-def md5sum(path):
-    h = hashlib.md5()
+def checksums(path, meta):
+    hashes = {name: hashlib.new(name) for name in ("md5", "sha256") if name in meta}
     with open(path, "rb") as f:
         for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+            for h in hashes.values():
+                h.update(chunk)
+    return {name: h.hexdigest() for name, h in hashes.items()}
 
 
-def fetch(trajdir):
+def fetch(trajdir, keys=()):
     trajdir = pathlib.Path(trajdir)
     trajdir.mkdir(parents=True, exist_ok=True)
-    for key, meta in FILES.items():
+    for key in keys or FILES:
+        meta = FILES[key]
+        expected = {name: meta[name] for name in ("md5", "sha256") if name in meta}
         dest = trajdir / meta["name"]
-        if dest.exists() and md5sum(dest) == meta["md5"]:
-            print(f"{key}: present, md5 ok")
+        if dest.exists() and checksums(dest, meta) == expected:
+            print(f"{key}: present, checksums verified")
             continue
         print(f"{key}: fetching {meta['url']}")
         tmp = dest.with_suffix(".part")
-        with urllib.request.urlopen(meta["url"]) as r, open(tmp, "wb") as f:
+        with urllib.request.urlopen(meta["url"], timeout=60) as r, open(tmp, "wb") as f:
             while True:
                 chunk = r.read(1 << 20)
                 if not chunk:
                     break
                 f.write(chunk)
-        got = md5sum(tmp)
-        if got != meta["md5"]:
+        got = checksums(tmp, meta)
+        if got != expected:
             tmp.unlink()
-            sys.exit(f"{key}: md5 mismatch {got} != {meta['md5']}")
+            sys.exit(f"{key}: checksum mismatch {got} != {expected}")
         tmp.rename(dest)
-        print(f"{key}: fetched, md5 ok")
+        print(f"{key}: fetched, checksums verified")
 
 
 def count_frames(path):
@@ -212,8 +217,11 @@ def demos(yoda_src, yoda_build, trajdir, outdir):
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if cmd == "fetch" and len(sys.argv) == 3:
-        fetch(sys.argv[2])
+    if cmd == "fetch" and len(sys.argv) >= 3:
+        keys = sys.argv[3:]
+        if set(keys) - FILES.keys():
+            sys.exit(f"choose trajectory keys from {', '.join(FILES)}")
+        fetch(sys.argv[2], keys)
     elif cmd == "demos" and len(sys.argv) == 6:
         demos(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5])
     else:

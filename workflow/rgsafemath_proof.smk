@@ -198,6 +198,8 @@ rule prepare_sources:
           source "{input.checkout}"
 
           sync_repo "{params.seams_core}" "{params.seams_core_repo}" "{params.seams_core_ref}"
+          uv run --no-project python "{params.seams_core}/input/fetch.py" \
+              mW_cubic.lammpstrj dump-l.lammpstrj dump-bcc.lammpstrj
           (cd "{params.seams_core}" && meson subprojects download vesin minimage linkcell gpulite backward-cpp rang cxxopts readcon-core readcon-db && meson subprojects update --reset vesin minimage linkcell gpulite backward-cpp rang cxxopts readcon-core readcon-db)
           for sub in linkcell minimage readcon-core readcon-db; do
               if [ -f "{params.seams_core}/subprojects/$sub/Cargo.lock" ]; then
@@ -480,10 +482,34 @@ rule run_repro_stress_interleaved:
         """
 
 
+rule fetch_published_frames:
+    input:
+        ready=f"{BUILD}/.sources.ready",
+        fetch="scripts/figshare_demos.py",
+    output:
+        [f"{BUILD}/published/{name}.lammpstrj" for name in
+         ("dump-l", "dump-bcc", "dump-320", "dump-6-320-310")],
+    params:
+        traj=f"{SEAMS_CORE}/input/traj",
+        published=f"{BUILD}/published",
+    log:
+        f"{LOG}/fetch_published_frames.log",
+    shell:
+        r"""
+        set -euo pipefail
+        mkdir -p "$(dirname "{log}")" "{params.published}"
+        {{
+          cp "{params.traj}/dump-l.lammpstrj" "{params.traj}/dump-bcc.lammpstrj" "{params.published}/"
+          uv run --no-project python "{input.fetch}" fetch "{params.published}" monolayer rdf2d
+        }} > "{log}" 2>&1
+        """
+
+
 rule verify_smooth_cv_asan:
     input:
         STACKHANDS_TOOLS_STAMP,
-        ready=f"{BUILD}/.sources.ready",
+        latest=f"{BUILD}/latest/prefix/lib/pkgconfig/seams.pc",
+        published=rules.fetch_published_frames.output,
         meson_native="config/eessi_no_host_cmake.ini",
     output:
         f"{OUT}/smooth_cv_asan.ok",
@@ -493,9 +519,10 @@ rule verify_smooth_cv_asan:
         eb_dev=EB_DEV_CORE,
         rustflags=RUSTFLAGS,
         cargo_home=CARGO_HOME_DIR,
-        build_dir=lambda wc, input: os.path.dirname(input.ready),
+        build_dir=BUILD,
         out_dir=lambda wc, output: os.path.dirname(output[0]),
-        seams_core=SEAMS_CORE,
+        seams_core=f"{BUILD}/latest/src",
+        published=f"{BUILD}/published",
         asan_meson=ASAN_MESON,
     threads: 4
     resources:
@@ -514,25 +541,18 @@ rule verify_smooth_cv_asan:
           export CARGO_BUILD_JOBS="{threads}"
           export CARGO_NET_OFFLINE=true
           ASAN_BLD="{params.build_dir}/smooth_cv_asan"
-          rm -rf "$ASAN_BLD"
-          meson setup "$ASAN_BLD" "{params.seams_core}" \
+          meson setup --reconfigure "$ASAN_BLD" "{params.seams_core}" \
               --native-file "{input.meson_native}" {params.asan_meson} \
               -Dbuildtype=debugoptimized -Db_sanitize=address,undefined \
-              -Dwith_rgsafemath=disabled
+              --force-fallback-for=rgsafemath -Dwith_rgsafemath=enabled
           ninja -j {threads} -C "$ASAN_BLD" tests/test_smooth_cv
-          # Note: seams-core commit c3f2ff9217 switched stored ring counts to a
-          # Neumaier sum and updated only the #ifdef SEAMS_HAS_CHEMFILES string
-          # in "published frames keep the naive-sum ring counts" (...43), leaving
-          # the #else (-Dwith_chemfiles=disabled) literal at pre-Neumaier ...65
-          # (true Neumaier value without chemfiles is 223.25918830373845).
-          # Run all 45 remaining test cases (71,037 assertions, including AVX-512F
-          # Ylm kernels) under ASan+UBSan.
           (
               cd "{params.seams_core}/input"
+              SEAMS_TEST_INPUTS_DIR="{params.published}" \
               LD_LIBRARY_PATH="$ASAN_BLD/src:${{LD_LIBRARY_PATH:-}}" \
               ASAN_OPTIONS="detect_leaks=0:abort_on_error=1" \
               UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
-                  "$ASAN_BLD/tests/test_smooth_cv" '~[published_inputs]~*naive-sum ring counts*' \
+                  "$ASAN_BLD/tests/test_smooth_cv" \
                   > "{params.out_dir}/smooth_cv_asan.log" 2>&1
           )
           touch "{output}"
