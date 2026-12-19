@@ -1,6 +1,7 @@
 // Copyright (c) d-SEAMS developers
 // SPDX-License-Identifier: MIT
-// Build this file unchanged against each engine's seams-core.pc.
+// Use each engine's seams-core.pc and the same target flags as
+// absOrientation.cpp. Eigen returns aligned dynamic storage across this ABI.
 #include <absOrientation.hpp>
 #include <bop.hpp>
 #include <neighbours.hpp>
@@ -13,8 +14,8 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
-#include <numeric>
 #include <map>
+#include <numeric>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -94,6 +95,14 @@ void bonds(const Cloud &cloud, const std::vector<std::vector<int>> &rows,
   copy = cloud;
   measure("chill_fused", 2, [&] { chill::chillPlusFromCsr(copy, offsets, columns, true); }, sum);
   labels("fused", copy);
+  copy = cloud;
+  std::vector<double> correlations;
+  measure("q6_correlations", 1, [&] {
+    correlations = chill::getq6(copy, rows, false);
+  }, [&] {
+    if (correlations.size() != cloud.pts.size()) throw std::runtime_error("Q6 size");
+    return std::accumulate(correlations.begin(), correlations.end(), 0.0);
+  });
   chill::SteinhardtQl q4, q6;
   measure("q4_q6", 1, [&] {
     q4 = chill::steinhardtQl(cloud, rows, 4);
@@ -122,6 +131,9 @@ int main(int argc, char **argv) {
     for (std::size_t j = 1; j < row.size(); ++j) columns.push_back(by_id.at(row[j]));
     offsets.push_back(static_cast<int>(columns.size()));
   }
+  if (offsets.size() != cloud.pts.size() + 1 || columns.empty())
+    throw std::runtime_error("invalid neighbour list");
+  std::setvbuf(stdout, nullptr, _IOLBF, 0);
   std::printf("kernel\tproduct\treduction\tmedian_ns\tvalue\n");
   for (const auto product : {Mode::Fp64, Mode::Dot2}) {
     setMode(product);
