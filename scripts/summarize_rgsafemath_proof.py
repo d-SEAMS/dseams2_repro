@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""Aggregate Part 1 (seams-core ABC-CBA + ReproSum + ASan) and Part 2
+(multi-language bindings & CLI paired ABBA) rgsafemath proof artifacts."""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import json
+import statistics
+from pathlib import Path
+
+
+def check_eb_clean(path: Path) -> bool:
+    if not path.is_file():
+        return False
+    return "eb-local check: no problems" in path.read_text(encoding="utf-8", errors="replace")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Summarize rgsafemath Part 1 + Part 2 proof")
+    parser.add_argument("res_dir", help="Results directory (e.g. results/rgsafemath-proof)")
+    parser.add_argument("threads", nargs="*", type=int, default=[1, 8])
+    parser.add_argument("--bindings-dir", default="", help="Optional Part 2 bindings JSON directory")
+    args = parser.parse_args()
+
+    res = Path(args.res_dir)
+    threads_list = args.threads if args.threads else [1, 8]
+
+    runs = {}
+    for b in ("off", "v060", "latest"):
+        for t in threads_list:
+            runs[(b, t)] = [
+                json.loads((res / f"{b}_t{t}_r{r}.json").read_text(encoding="utf-8"))
+                for r in (1, 2)
+            ]
+
+    def m_avg(b, t, fn):
+        return statistics.mean(fn(d) for d in runs[(b, t)])
+
+    summary: dict = {
+        "part1": {
+            "bench_ozaki": [],
+            "label_parity": {},
+            "repro_stress": [],
+            "eb_check": {
+                arm: check_eb_clean(res / f"eb_check_{arm}.txt")
+                for arm in ("off", "v060", "latest")
+            },
+            "smooth_cv_asan_ok": (res / "smooth_cv_asan.ok").is_file(),
+        },
+        "part2_bindings": {},
+        # Keep top-level legacy keys for backwards compatibility with existing consumers.
+        "bench_ozaki": [],
+        "label_parity": {},
+        "repro_stress": [],
+    }
+
+    print("\n=== PART 1: BENCH_OZAKI PAIRED ABC-CBA SUMMARY (REAL SEAMS-CORE KERNELS) ===")
+    print(
+        f"{'Metric':36s} {'T':>2s} {'OFF(ms)':>10s} {'v0.6.0(ms)':>11s} {'v0.7.0(ms)':>11s}"
+        f" {'v060/OFF':>9s} {'v070/OFF':>9s} {'v070/v060':>9s}"
+    )
+    for t in threads_list:
+        k_names = [
+            "chill_plus_fp64",
+            "chill_plus_dot2",
+            "chill_plus_ozaki-i",
+            "chill_plus_ozaki-ii",
+            "steinhardt_q3_q12_fp64",
+        ]
+        for kn in k_names:
+            def sum_k(d, name=kn):
+                return sum(r["median_ms"] for r in d["kernels"] if r.get("kernel") == name)
+
+            off_v = m_avg("off", t, sum_k)
+            v60_v = m_avg("v060", t, sum_k)
+            lat_v = m_avg("latest", t, sum_k)
+            if off_v <= 0 or v60_v <= 0 or lat_v <= 0:
+                continue
+            print(
+                f"{kn:36s} {t:2d} {off_v:10.3f} {v60_v:11.3f} {lat_v:11.3f}"
+                f" {off_v / v60_v:8.2f}x {off_v / lat_v:8.2f}x {v60_v / lat_v:8.2f}x"
+            )
+            entry = {
+                "metric": kn,
+                "threads": t,
+                "off_ms": off_v,
+                "v060_ms": v60_v,
+                "latest_ms": lat_v,
+                "speedup_v060_vs_off": off_v / v60_v,
+                "speedup_latest_vs_off": off_v / lat_v,
+                "speedup_latest_vs_v060": v60_v / lat_v,
+            }
+            summary["part1"]["bench_ozaki"].append(entry)
+            summary["bench_ozaki"].append(entry)
+
+        for field, label in [
+            ("dot2_median_ms", "short_dot14_dot2 (20k)"),
+            ("ozaki2_median_ms", "short_dot14_ozaki2 (20k)"),
+        ]:
+            off_v = m_avg("off", t, lambda d, f=field: d["synthetic_gemm"][-1][f])
+            v60_v = m_avg("v060", t, lambda d, f=field: d["synthetic_gemm"][-1][f])
+            lat_v = m_avg("latest", t, lambda d, f=field: d["synthetic_gemm"][-1][f])
+            print(
+                f"{label:36s} {t:2d} {off_v:10.3f} {v60_v:11.3f} {lat_v:11.3f}"
+                f" {off_v / v60_v:8.2f}x {off_v / lat_v:8.2f}x {v60_v / lat_v:8.2f}x"
+            )
+            entry = {
+                "metric": label,
+                "threads": t,
+                "off_ms": off_v,
+                "v060_ms": v60_v,
+                "latest_ms": lat_v,
+                "speedup_v060_vs_off": off_v / v60_v,
+                "speedup_latest_vs_off": off_v / lat_v,
+                "speedup_latest_vs_v060": v60_v / lat_v,
+            }
+            summary["part1"]["bench_ozaki"].append(entry)
+            summary["bench_ozaki"].append(entry)
+
+        for idx, n in enumerate((32, 64, 128, 256, 512)):
+            off_v = m_avg("off", t, lambda d, i=idx: d["synthetic_gemm"][i]["ozaki2_median_ms"])
+            v60_v = m_avg("v060", t, lambda d, i=idx: d["synthetic_gemm"][i]["ozaki2_median_ms"])
+            lat_v = m_avg("latest", t, lambda d, i=idx: d["synthetic_gemm"][i]["ozaki2_median_ms"])
+            off_err = max(d["synthetic_gemm"][idx]["max_abs_vs_fp64"] for d in runs[("off", t)])
+            v60_err = max(d["synthetic_gemm"][idx]["max_abs_vs_fp64"] for d in runs[("v060", t)])
+            lat_err = max(d["synthetic_gemm"][idx]["max_abs_vs_fp64"] for d in runs[("latest", t)])
+            print(
+                f"{f'ozaki2_gemm_{n}':36s} {t:2d} {off_v:10.3f} {v60_v:11.3f} {lat_v:11.3f}"
+                f" {off_v / v60_v:8.2f}x {off_v / lat_v:8.2f}x {v60_v / lat_v:8.2f}x"
+                f"  (err off={off_err:.2e} v60={v60_err:.2e} v070={lat_err:.2e})"
+            )
+            entry = {
+                "metric": f"ozaki2_gemm_{n}",
+                "threads": t,
+                "off_ms": off_v,
+                "v060_ms": v60_v,
+                "latest_ms": lat_v,
+                "speedup_v060_vs_off": off_v / v60_v,
+                "speedup_latest_vs_off": off_v / lat_v,
+                "speedup_latest_vs_v060": v60_v / lat_v,
+                "off_err": off_err,
+                "v060_err": v60_err,
+                "latest_err": lat_err,
+            }
+            summary["part1"]["bench_ozaki"].append(entry)
+            summary["bench_ozaki"].append(entry)
+
+        for field, label in [
+            ("neumaier_median_ms", "reductions_65536_neumaier"),
+            ("repro_median_ms", "reductions_65536_repro"),
+        ]:
+            off_v = m_avg("off", t, lambda d, f=field: d["reductions"][f])
+            v60_v = m_avg("v060", t, lambda d, f=field: d["reductions"][f])
+            lat_v = m_avg("latest", t, lambda d, f=field: d["reductions"][f])
+            print(
+                f"{label:36s} {t:2d} {off_v:10.4f} {v60_v:11.4f} {lat_v:11.4f}"
+                f" {off_v / v60_v:8.2f}x {off_v / lat_v:8.2f}x {v60_v / lat_v:8.2f}x"
+            )
+            entry = {
+                "metric": label,
+                "threads": t,
+                "off_ms": off_v,
+                "v060_ms": v60_v,
+                "latest_ms": lat_v,
+                "speedup_v060_vs_off": off_v / v60_v,
+                "speedup_latest_vs_off": off_v / lat_v,
+                "speedup_latest_vs_v060": v60_v / lat_v,
+            }
+            summary["part1"]["bench_ozaki"].append(entry)
+            summary["bench_ozaki"].append(entry)
+
+    print("\n=== PART 1: LABEL & HASH PARITY CHECK (CHILL+ CORPUS) ===")
+    off_l = runs[("off", threads_list[0])][0]["labels"]
+    v60_l = runs[("v060", threads_list[0])][0]["labels"]
+    lat_l = runs[("latest", threads_list[0])][0]["labels"]
+
+    def all_modes_match(row, ref_hash):
+        return all(
+            row[m]["same_labels"] and row[m]["hash"] == ref_hash
+            for m in ("fp64", "dot2", "ozaki-i", "ozaki-ii")
+        )
+
+    same_off = sum(1 for a in off_l if all_modes_match(a, a["fp64"]["hash"]))
+    same_v60 = sum(1 for a, b in zip(off_l, v60_l) if all_modes_match(b, a["fp64"]["hash"]))
+    same_lat = sum(1 for a, b in zip(off_l, lat_l) if all_modes_match(b, a["fp64"]["hash"]))
+    parity_obj = {
+        "frames": len(off_l),
+        "off_exact_match": same_off,
+        "v060_exact_match": same_v60,
+        "latest_exact_match": same_lat,
+        "repro_perm_off": runs[("off", threads_list[0])][0]["reductions"][
+            "repro_bit_identical_across_permutations"
+        ],
+        "repro_perm_v060": runs[("v060", threads_list[0])][0]["reductions"][
+            "repro_bit_identical_across_permutations"
+        ],
+        "repro_perm_latest": runs[("latest", threads_list[0])][0]["reductions"][
+            "repro_bit_identical_across_permutations"
+        ],
+        "smooth_cv_asan_ok": summary["part1"]["smooth_cv_asan_ok"],
+        "eb_check": summary["part1"]["eb_check"],
+    }
+    summary["part1"]["label_parity"] = parity_obj
+    summary["label_parity"] = parity_obj
+    print(json.dumps(parity_obj, indent=2))
+
+    print("\n=== PART 1: REPROSUM STRESS & EXACTNESS PROOF (SEAMS::PRODUCT::REPROSUM) ===")
+    rows = list(csv.DictReader((res / "repro_stress.csv").open(encoding="utf-8")))
+    by_key = collections.defaultdict(list)
+    for r in rows:
+        by_key[(r["case"], int(r["n"]), r["build"])].append(r)
+    print(
+        f"{'Case':22s} {'N':>8s} {'v60==v70':>8s} {'OFF==v70':>8s} {'OFF(ms)':>10s}"
+        f" {'v0.6.0(ms)':>11s} {'v0.7.0(ms)':>11s} {'v070/OFF':>9s} {'v070/v060':>9s}"
+        f" {'OFF_err':>10s} {'v070_err':>10s}"
+    )
+    for case in (
+        "uniform_0_1",
+        "narrow_signed",
+        "wide_mixed_exp_500",
+        "adversarial_cancel",
+        "hard_cancel_cascade",
+    ):
+        for n in (65536, 1000000):
+            b_off = {r["bits"] for r in by_key[(case, n, "off")]}
+            b_060 = {r["bits"] for r in by_key[(case, n, "v060")]}
+            b_lat = {r["bits"] for r in by_key[(case, n, "latest")]}
+            eq_v60_lat = b_060 == b_lat and len(b_lat) == 1
+            eq_off_lat = b_off == b_lat and len(b_lat) == 1
+            t_off = statistics.mean(float(r["median_ms"]) for r in by_key[(case, n, "off")])
+            t_060 = statistics.mean(float(r["median_ms"]) for r in by_key[(case, n, "v060")])
+            t_lat = statistics.mean(float(r["median_ms"]) for r in by_key[(case, n, "latest")])
+            e_off = float(by_key[(case, n, "off")][0]["abs_err"])
+            e_lat = float(by_key[(case, n, "latest")][0]["abs_err"])
+            e_off_s = f"{e_off:.2e}" if e_off >= 0 else "-"
+            e_lat_s = f"{e_lat:.2e}" if e_lat >= 0 else "-"
+            print(
+                f"{case:22s} {n:8d} {str(eq_v60_lat):>8s} {str(eq_off_lat):>8s}"
+                f" {t_off:10.4f} {t_060:11.4f} {t_lat:11.4f}"
+                f" {t_off / t_lat:8.2f}x {t_060 / t_lat:8.2f}x {e_off_s:>10s} {e_lat_s:>10s}"
+            )
+            entry = {
+                "case": case,
+                "n": n,
+                "v060_eq_latest": eq_v60_lat,
+                "off_eq_latest": eq_off_lat,
+                "off_bits": next(iter(b_off)),
+                "v060_bits": next(iter(b_060)),
+                "latest_bits": next(iter(b_lat)),
+                "off_abs_err": e_off,
+                "latest_abs_err": e_lat,
+                "off_ms": t_off,
+                "v060_ms": t_060,
+                "latest_ms": t_lat,
+                "speedup_latest_vs_off": t_off / t_lat,
+                "speedup_latest_vs_v060": t_060 / t_lat,
+                "rev_bit_same_latest": all(
+                    r["rev_bit_same"] == "1" for r in by_key[(case, n, "latest")]
+                ),
+            }
+            summary["part1"]["repro_stress"].append(entry)
+            summary["repro_stress"].append(entry)
+
+    bdir = Path(args.bindings_dir) if args.bindings_dir else (res / "bindings")
+    if bdir.is_dir():
+        order = ["cli", "python", "lua", "rust", "fortran", "r", "plumed", "julia"]
+        found_files = [bdir / f"{name}.json" for name in order if (bdir / f"{name}.json").is_file()]
+        if found_files:
+            print("\n=== PART 2: MULTI-LANGUAGE BINDINGS & CLI PAIRED ABBA (OFF vs v0.7.0) ===")
+            print(
+                f"{'Binding':24s} {'Mode':10s} {'Parity':>7s} {'OFF(ms)':>10s}"
+                f" {'v0.7.0(ms)':>11s} {'v070/OFF':>9s} {'eb-check':>10s}"
+            )
+            for path in found_files:
+                data = json.loads(path.read_text(encoding="utf-8"))
+                key = data.get("binding", path.stem)
+                summary["part2_bindings"][key] = data
+                lang = data.get("language", key)
+                status = data.get("status", "unknown")
+                if status != "ok":
+                    reason = data.get("reason", status)
+                    print(f"{lang:24s} {'-':10s} {status:>7s} {'-':>10s} {'-':>11s} {'-':>9s} {'skip':>10s}  ({reason})")
+                    continue
+                eb_clean = "PASS" if data.get("eb_check", {}).get("clean") else "FAIL"
+                eff = data.get("efficacy", {})
+                for mode, mdata in data.get("modes", {}).items():
+                    parity = "EXACT" if mdata.get("cross_mode_parity") else "DIFF"
+                    off_ms = float(mdata["off_ms"])
+                    lat_ms = float(mdata["latest_ms"])
+                    sp = float(mdata["speedup_latest_vs_off"])
+                    note = ""
+                    if mode == "ozaki-ii" and "ozaki2_faster" in eff:
+                        note = "  [faster]" if eff["ozaki2_faster"] else "  [CHECK]"
+                    elif mode == "fp64" and "fp64_no_regression" in eff:
+                        note = "  [no-reg]" if eff["fp64_no_regression"] else "  [CHECK]"
+                    print(
+                        f"{lang:24s} {mode:10s} {parity:>7s} {off_ms:10.3f}"
+                        f" {lat_ms:11.3f} {sp:8.2f}x {eb_clean:>10s}{note}"
+                    )
+
+    (res / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

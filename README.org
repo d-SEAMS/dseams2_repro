@@ -82,6 +82,16 @@ under =profiles/=, results, and an archive tarball for deposition.
   that summary.
 - Cross-frontend parity of the stable workflows (CLI, Python, Lua) and a
   source inventory of every locked component.
+- Three-arm interleaved ABC-CBA =rgsafemath= efficacy proof (=off= vs
+  =v0.6.0= vs =v0.7.0=) at 1T and 8T (=bench_ozaki=, =test_ozaki=,
+  =repro_stress=, AVX-512F ASan+UBSan =verify_smooth_cv_asan=), plus
+  paired ABBA (=off= vs =v0.7.0=) across all 8 language bindings and CLI
+  (=seams= CLI, =PydSEAMSlib= Python, =yodaStruct= Lua 5.4, =dseams-rs=
+  Rust, =dseams-fortran= Fortran, =dseams-r= R, =dseams-plumed= PLUMED,
+  =Dseams.jl= Julia) via =workflow/rgsafemath_proof.smk= and =stackhands=
+  (=eb-local= on pure EESSI 2026.06; Julia via EESSI 2025.06
+  =Julia/1.12.2=), with =eb-local check= verification and zero
+  conda-forge runtime dependencies.
 
 * Sources
 
@@ -157,8 +167,11 @@ can tell.
 |------+------|
 | =workflow/Snakefile= | measurement DAG (timings, walks, sweep, atlases, library) |
 | =workflow/production.smk= | seeding and brine DAG |
+| =workflow/rgsafemath_proof.smk= | EESSI 2026.06 + =stackhands= =rgsafemath= Part 1 (3-arm ABC-CBA + ASan) and Part 2 (8-binding paired ABBA) DAG |
 | =config/config.yaml=, =config/smoke.yaml= | sizes, repetitions, sigma grid, seeds, stride |
 | =config/production.yaml=, =config/production-smoke.yaml= | seeding and brine matrix |
+| =config/rgsafemath_proof.yaml=, =config/stackhands-tools.yaml= | =rgsafemath= proof parameters, EESSI module sets, and SHA-256 pinned =stackhands= tools |
+| =profiles/terra/=, =profiles/snellius/=, =profiles/elja-slurm/= | Snakemake Slurm profiles for =workflow/rgsafemath_proof.smk= |
 | =config/ecosystem-lock.json= | immutable source revisions |
 | =scripts/= | source lock, fetchers, sweep, atlases, library, parity, aggregation, cluster drivers (=elja_submit.sh=, =elja_production.sh=) |
 | =templates/= | LAMMPS and PLUMED inputs for seeding and brine |
@@ -181,6 +194,7 @@ can tell.
 | =results/production/=, =results/brine/= | exclusive Slurm node, one job per temperature | outputs of =scripts/elja_production.sh submit= and =submit-brine= |
 | =results/reference/elja-production= | exclusive =64cpu_256mem= | seeding committor.txt and the pgfplots figure/table the Applications section reads |
 | =results/reference/snellius-genoa-30707801-rgsafemath= | SURF Snellius AMD EPYC 9654 (Zen 4), =genoa=, Slurm 30707801, EESSI/2026.06 (=eb-local= 3.15.1) | three-arm interleaved ABC-CBA =rgsafemath= proof (OFF vs v0.6.0 vs post-0.6.0) at =seams-core= =6459a4ac=: =test_ozaki=, 85-frame CHILL+ corpus (=bench_ozaki= at 1T and 8T), and 10-case =repro_stress= exactness/speedup archive |
+| =results/reference/zen5-rgsafemath-v070= | AMD Ryzen 9 9950X (Zen 5), Slurm (=profiles/terra=), EESSI/2026.06 (=eb-local= 3.17.2) + EESSI/2025.06 =Julia/1.12.2= | full Part 1 three-arm ABC-CBA (=off= vs =v0.6.0= vs =v0.7.0= at 1T and 8T, =test_ozaki=, =repro_stress=, AVX-512F ASan+UBSan =smooth_cv_asan=) and Part 2 paired ABBA across all 8 bindings (CLI, Python, Lua, Rust, Fortran, R, PLUMED, Julia) with exact parity and clean =eb-local check= |
 
 * Changelog
 

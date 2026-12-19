@@ -1,0 +1,120 @@
+{
+  "binding": "plumed",
+  "language": "PLUMED (dseams-plumed)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 1.0634519330613543,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.0023145550440493,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_plumed.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 1697.8973038494587,
+      "off_r2_ms": 1693.4057148173451,
+      "latest_r1_ms": 1687.5698547810316,
+      "latest_r2_ms": 1695.901932194829,
+      "off_ms": 1695.651509333402,
+      "latest_ms": 1691.7358934879303,
+      "speedup_latest_vs_off": 1.0023145550440493,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+      "counts": {
+        "nice": 12288,
+        "nmax": 12288,
+        "nclus": 3,
+        "nic": 12288,
+        "nih": 0,
+        "nmixed": 0,
+        "chillice": 12288,
+        "chillmax": 12288,
+        "chillinterfacial": 0,
+        "sixrings": 24576
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      },
+      "latest_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 1712.184657342732,
+      "off_r2_ms": 1713.3835898712277,
+      "latest_r1_ms": 1695.7737626507878,
+      "latest_r2_ms": 1696.52958214283,
+      "off_ms": 1712.7841236069798,
+      "latest_ms": 1696.1516723968089,
+      "speedup_latest_vs_off": 1.0098059928724816,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+      "counts": {
+        "nice": 12288,
+        "nmax": 12288,
+        "nclus": 3,
+        "nic": 12288,
+        "nih": 0,
+        "nmixed": 0,
+        "chillice": 12288,
+        "chillmax": 12288,
+        "chillinterfacial": 0,
+        "sixrings": 24576
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      },
+      "latest_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 1774.2393789812922,
+      "off_r2_ms": 1754.405813291669,
+      "latest_r1_ms": 1660.8272325247526,
+      "latest_r2_ms": 1657.2777824476361,
+      "off_ms": 1764.3225961364806,
+      "latest_ms": 1659.0525074861944,
+      "speedup_latest_vs_off": 1.0634519330613543,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+      "counts": {
+        "nice": 12288,
+        "nmax": 12288,
+        "nclus": 3,
+        "nic": 12288,
+        "nih": 0,
+        "nmixed": 0,
+        "chillice": 12288,
+        "chillmax": 12288,
+        "chillinterfacial": 0,
+        "sixrings": 24576
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      },
+      "latest_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "binding": "rust",
+  "language": "Rust (dseams-rs)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 4.801471530164604,
+    "ozaki2_faster": true,
+    "fp64_speedup": 0.9998140546301422,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_rust.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 30.009671,
+      "off_r2_ms": 28.926789,
+      "latest_r1_ms": 30.741617,
+      "latest_r2_ms": 28.205804,
+      "off_ms": 29.46823,
+      "latest_ms": 29.473710500000003,
+      "speedup_latest_vs_off": 0.9998140546301422,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "water": 11231,
+        "interfacial": 841
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "seams_version": "2.18.6"
+      },
+      "latest_extra": {
+        "seams_version": "2.18.6"
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 37.016704,
+      "off_r2_ms": 37.164715,
+      "latest_r1_ms": 27.240875,
+      "latest_r2_ms": 27.792159,
+      "off_ms": 37.0907095,
+      "latest_ms": 27.516517,
+      "speedup_latest_vs_off": 1.3479434733691043,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "water": 11231,
+        "interfacial": 841
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "seams_version": "2.18.6"
+      },
+      "latest_extra": {
+        "seams_version": "2.18.6"
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 148.868246,
+      "off_r2_ms": 160.391736,
+      "latest_r1_ms": 32.619164,
+      "latest_r2_ms": 31.790253,
+      "off_ms": 154.62999100000002,
+      "latest_ms": 32.204708499999995,
+      "speedup_latest_vs_off": 4.801471530164604,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "water": 11231,
+        "interfacial": 841
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "seams_version": "2.18.6"
+      },
+      "latest_extra": {
+        "seams_version": "2.18.6"
+      }
+    }
+  }
+}

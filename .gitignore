@@ -1,5 +1,6 @@
 .pixi/
 .snakemake/
+.tools/
 sources/
 build-*/
 python-site/
