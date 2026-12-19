@@ -5,7 +5,7 @@
 # Part 1 (seams-core C++ three-arm interleaved ABC-CBA):
 #   - off:    seams-core with_rgsafemath=disabled (standalone C++20)
 #   - v060:   seams-core with_rgsafemath=enabled  (rgsafemath v0.6.0)
-#   - latest: seams-core with_rgsafemath=enabled  (rgsafemath v0.8.0)
+#   - latest: seams-core with_rgsafemath=enabled  (rgsafemath v0.9.0)
 #   Includes build_arm (with libseams/libseams_lang/libyodaLib/seams CLI install
 #   + eb-local check), test_arm, bench_ozaki (1T & 8T), repro_stress, provenance,
 #   and AVX-512F ASan+UBSan verify_smooth_cv_asan.
@@ -44,10 +44,10 @@ SEAMS_CORE = abs_cfg(config["seams_core_dir"])
 RGSM_V060 = abs_cfg(config["rgsafemath_v060_dir"])
 RGSM_LATEST = abs_cfg(config["rgsafemath_latest_dir"])
 SEAMS_CORE_REPO = config.get("seams_core_repo", "https://github.com/d-SEAMS/seams-core.git")
-SEAMS_CORE_REF = config.get("seams_core_ref", "main")
+SEAMS_CORE_REF = config["seams_core_ref"]
 RGSM_REPO = config.get("rgsafemath_repo", "https://github.com/OmniPotentRPC/rgsafemath.git")
 RGSM_V060_REF = config.get("rgsafemath_v060_ref", "v0.6.0")
-RGSM_LATEST_REF = config.get("rgsafemath_latest_ref", "v0.8.0")
+RGSM_LATEST_REF = config.get("rgsafemath_latest_ref", "v0.9.0")
 THREADS_LIST = [int(t) for t in config.get("threads", [1, 8])]
 RUSTFLAGS = config.get("rustflags", "-C target-cpu=native")
 CMAKE_IGNORE = config.get("cmake_ignore_prefix_path", "")
@@ -65,7 +65,7 @@ PLUMED_FIXTURE = config.get("plumed_fixture", "input/traj/cubic-real-7.fixture.l
 PLUMED_FIXTURE_FRAMES = int(config.get("plumed_fixture_frames", 3))
 BINDING_REPS = int(config.get("binding_reps", 5))
 BINDING_THREADS = int(config.get("binding_threads", 1))
-BINDING_MODES = list(config.get("binding_modes", ["fp64", "dot2", "ozaki-ii"]))
+BINDING_MODES = list(config.get("binding_modes", ["fp64", "dot2", "ozaki-i", "ozaki-ii"]))
 BINDING_SUM_MODE = config.get("binding_sum_mode", "repro")
 BINDINGS_CFG = config.get("bindings", {})
 
@@ -298,6 +298,8 @@ rule build_arm:
         common_meson=COMMON_MESON,
         rgsm_dir=lambda wc: arm_rgsafemath_dir(wc.arm, RGSM_V060, RGSM_LATEST),
         rgsm_opt=lambda wc: arm_rgsafemath_opt(wc.arm),
+        expected_math=lambda wc: {"off": "disabled", "v060": RGSM_V060_REF.lstrip("v"),
+                                  "latest": RGSM_LATEST_REF.lstrip("v")}[wc.arm],
     threads: 4
     resources:
         mem_mb=4096,
@@ -327,6 +329,7 @@ rule build_arm:
               --native-file "{input.meson_native}" \
               --prefix "$ARM_PFX" --libdir lib \
               -Dbuildtype=release {params.common_meson} \
+              --force-fallback-for=rgsafemath \
               -Dwith_rgsafemath={params.rgsm_opt}
 
           ninja -j {threads} -C "$ARM_BLD" \
@@ -336,6 +339,9 @@ rule build_arm:
 
           meson install -C "$ARM_BLD" --no-rebuild --skip-subprojects=backward-cpp
 
+          math_version=$(PKG_CONFIG_PATH="$ARM_PFX/lib/pkgconfig" pkg-config --variable=rgsafemath_version seams)
+          echo "Engine {wildcards.arm}: rgsafemath $math_version"
+          test "$math_version" = "{params.expected_math}"
           for libpat in 'libreadcon_core.so*' 'libreadcon_db.so*' 'liblinkcell*.so*'; do
               if ! compgen -G "$ARM_PFX/lib/$libpat" >/dev/null 2>&1; then
                   find "$ARM_BLD/subprojects" -maxdepth 4 -name "$libpat" \
@@ -564,6 +570,7 @@ rule prepare_binding_sources:
         f_repo=BINDINGS_CFG["fortran"]["repo"],
         f_ref=BINDINGS_CFG["fortran"]["ref"],
         r_dir=abs_cfg(BINDINGS_CFG["r"]["dir"]),
+        rgsm_headers=RGSM_LATEST,
         r_repo=BINDINGS_CFG["r"]["repo"],
         r_ref=BINDINGS_CFG["r"]["ref"],
         plumed_dir=abs_cfg(BINDINGS_CFG["plumed"]["dir"]),
@@ -614,6 +621,7 @@ rule prepare_binding_sources:
           (
               cd "{params.r_dir}"
               if ! sh tools/vendored-tree.sh >/dev/null 2>&1; then
+                  RGSAFEMATH_SRC="{params.rgsm_headers}" \
                   SEAMS_CORE_SRC="{params.seams_core}" \
                   READCON_SRC="{params.seams_core}/subprojects/readcon-core" \
                   R_HOME="$(R RHOME)" \
@@ -734,6 +742,8 @@ rule bench_binding_python:
 
           for arm in off latest; do
               PFX="{params.build_dir}/$arm/prefix"
+              rg_opt=enabled
+              if [ "$arm" = off ]; then rg_opt=disabled; fi
               BLD="{params.build_dir}/bindings/python/$arm/build"
               SITE="{params.build_dir}/bindings/python/$arm/site"
               rm -rf "$BLD" "$SITE"
@@ -746,6 +756,7 @@ rule bench_binding_python:
                       -Dbuildtype=release \
                       -Dwith_chemfiles=disabled \
                       -Dwith_readcon=enabled \
+                      -Dwith_rgsafemath="$rg_opt" \
                       -Dpython.platlibdir="$SITE" \
                       -Dpython.purelibdir="$SITE" \
                       -Dcpp_link_args="-Wl,-rpath,$PFX/lib"
@@ -886,6 +897,8 @@ EOF
                   -Dlua_version=5.4 \
                   -Dwith_chemfiles=disabled \
                   -Dwith_readcon=disabled \
+                  --force-fallback-for=rgsafemath \
+                  -Dwith_rgsafemath="$rg_opt" \
                   -Dseams-core:with_rgsafemath="$rg_opt" \
                   -Dseams-core:with_tests=false \
                   -Dseams-core:with_cli=false \
@@ -1058,6 +1071,8 @@ rule bench_binding_fortran:
 
           for arm in off latest; do
               PFX="{params.build_dir}/$arm/prefix"
+              rg_opt=enabled
+              if [ "$arm" = off ]; then rg_opt=disabled; fi
               F_BLD="{params.build_dir}/bindings/fortran/$arm/build"
               rm -rf "$F_BLD"
               PKG_CONFIG_PATH="$PFX/lib/pkgconfig:$BASE_PC_PATH" \
@@ -1065,6 +1080,7 @@ rule bench_binding_fortran:
                   meson setup "$F_BLD" "{params.f_src}" \
                       --native-file "{input.meson_native}" \
                       -Dbuildtype=release \
+                      -Dwith_rgsafemath="$rg_opt" \
                       -Dfortran_link_args="-Wl,-rpath,$PFX/lib"
               ninja -j {threads} -C "$F_BLD"
               meson test -C "$F_BLD" fortran_capi fortran_check fortran_high
@@ -1147,6 +1163,9 @@ rule bench_binding_r:
                         PKG_CONFIG_LIBDIR="$PFX/lib/pkgconfig:$BASE_PC_LIBDIR" \
                         pkg-config --modversion seams)
               if [ "$ENG_VER" = "$PKG_VER" ]; then
+                  rg_opt=enabled
+                  if [ "$arm" = off ]; then rg_opt=disabled; fi
+                  DSEAMS_WITH_RGSAFEMATH="$rg_opt" \
                   DSEAMS_SYSTEM_ENGINE=1 \
                   DSEAMS_NO_DOWNLOAD=1 \
                   SEAMS_READCON_LIBDIR="$PFX/lib" \

@@ -12,7 +12,7 @@ authors = ["Rohit Goswami <rgoswami@ieee.org>"]
 [dependencies]
 python = "3.12.*"
 compilers = ">=1.9.0,<2"
-rust = ">=1.85"
+rust = ">=1.89"
 eigen = "3.4.0.*"
 libblas = ">=3.11.0,<4"
 liblapack = ">=3.11.0,<4"

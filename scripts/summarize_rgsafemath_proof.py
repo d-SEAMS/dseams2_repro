@@ -25,8 +25,8 @@ def main() -> int:
     parser.add_argument("--bindings-dir", default="", help="Optional Part 2 bindings JSON directory")
     parser.add_argument(
         "--latest-label",
-        default="v0.8.0",
-        help="Display label for the latest rgsafemath arm (e.g. v0.8.0)",
+        default="v0.9.0",
+        help="Display label for the latest rgsafemath arm (e.g. v0.9.0)",
     )
     args = parser.parse_args()
 

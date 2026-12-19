@@ -8,20 +8,20 @@ log_dir: "logs/rgsafemath-proof"
 # Core repositories (Part 1 + shared engine prefix for Part 2)
 seams_core_dir: "sources/seams-core"
 seams_core_repo: "https://github.com/d-SEAMS/seams-core.git"
-seams_core_ref: "v2.18.8"
+seams_core_ref: "6fec01fe985d65244665b758d5ee8045f519bd1b"
 
 rgsafemath_repo: "https://github.com/OmniPotentRPC/rgsafemath.git"
 rgsafemath_v060_dir: "sources/rgsafemath-v060"
 rgsafemath_v060_ref: "v0.6.0"
 rgsafemath_latest_dir: "sources/rgsafemath-latest"
-rgsafemath_latest_ref: "v0.8.0"
+rgsafemath_latest_ref: "v0.9.0"
 
 # Part 1 settings
 threads: [1, 8]
 rustflags: "-C target-cpu=native"
 cmake_ignore_prefix_path: "/usr;/usr/local"
 
-# Part 2 multi-language binding & CLI paired ABBA settings (off vs v0.8.0)
+# Part 2 multi-language binding & CLI paired ABBA settings (off vs v0.9.0)
 enable_bindings: true
 # EESSI 2026.06 has no Julia module yet; EESSI 2025.06 ships standalone Julia/1.12.2
 # (GLIBCXX_3.4.33) which cleanly dlopens EESSI 2026.06 libseams.so/libseams_lang.so.
@@ -35,30 +35,30 @@ plumed_fixture: "input/traj/cubic-real-7.fixture.lammpstrj"
 plumed_fixture_frames: 3
 binding_reps: 5
 binding_threads: 1
-binding_modes: ["fp64", "dot2", "ozaki-ii"]
+binding_modes: ["fp64", "dot2", "ozaki-i", "ozaki-ii"]
 binding_sum_mode: "repro"
 
 bindings:
   python:
     dir: "sources/PydSEAMSlib"
     repo: "https://github.com/d-SEAMS/PydSEAMSlib.git"
-    ref: "v2.18.8"
+    ref: "7956fcaa395334088efca3240605ff466466d65e"
   lua:
     dir: "sources/yodaStruct"
     repo: "https://github.com/d-SEAMS/yodaStruct.git"
-    ref: "v2.18.8"
+    ref: "b6a783c7865dd985f25da0b0202632d388ecc963"
   rust:
     dir: "sources/dseams-rs"
     repo: "https://github.com/d-SEAMS/dseams-rs.git"
-    ref: "v2.18.8"
+    ref: "e79aeddba9879b1184f945565a12dca3970791eb"
   fortran:
     dir: "sources/dseams-fortran"
     repo: "https://github.com/d-SEAMS/dseams-fortran.git"
-    ref: "v2.18.8"
+    ref: "fc688334ba6602613a120fe2cd38c25fec61a33a"
   r:
     dir: "sources/dseams-r"
     repo: "https://github.com/d-SEAMS/dseams-r.git"
-    ref: "v2.18.8"
+    ref: "bc19198735e13ebae76685bbf4224824196fcf27"
   plumed:
     dir: "sources/dseams-plumed"
     repo: "https://github.com/d-SEAMS/dseams-plumed.git"
@@ -66,7 +66,7 @@ bindings:
   julia:
     dir: "sources/Dseams.jl"
     repo: "https://github.com/d-SEAMS/Dseams.jl.git"
-    ref: "v2.18.8"
+    ref: "673bee84a6a5bbda46d125c59998132469a0179d"
 
 # EESSI 2026.06 module sets (loaded strictly via stackhands `eb-local dev --pure --strict`)
 eessi_modules:
