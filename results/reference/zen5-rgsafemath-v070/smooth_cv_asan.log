@@ -1,0 +1,9 @@
+Filters: ~[published_inputs] "~*naive-sum ring counts*"
+Randomness seeded to: 3575497422
+bcc steps 2484 root 0 budget 2954 headroom 470 rings 41371 ring_root 0
+interface skin 0.0 steps 197 root 437 budget 584 headroom 387 rings 113 ring_root 437 ring_budget 21024 ring_headroom 20911 soft 1850 hard 1850
+interface skin 0.5 steps 525 root 448 budget 1463 headroom 938 rings 905 ring_root 271 ring_budget 52668 ring_headroom 51763 soft 3337 hard 3337
+interface skin 1.0 steps 1909 root 445 budget 6174 headroom 4265 rings 12679 ring_root 477 ring_budget 222264 ring_headroom 209585 soft 19553 hard 19553
+===============================================================================
+All tests passed (71030 assertions in 45 test cases)
+

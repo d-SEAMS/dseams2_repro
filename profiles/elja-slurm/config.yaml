@@ -1,0 +1,17 @@
+# Snakemake Slurm profile for IRHPC Elja (EESSI 2026.06 via stackhands).
+# Elja runs slurmdbd (sacct enabled), so executor: slurm polls sacct reliably.
+# Usage:
+#   uv run --no-project --with snakemake --with snakemake-executor-plugin-slurm --with pyyaml \
+#     snakemake -s workflow/rgsafemath_proof.smk --profile profiles/elja-slurm
+executor: slurm
+jobs: 3
+printshellcmds: true
+rerun-incomplete: true
+latency-wait: 60
+slurm-status-command: sacct
+slurm-init-seconds-before-status-checks: 10
+slurm-keep-successful-logs: true
+default-resources:
+  slurm_partition: 64cpu_256mem
+  mem_mb: 16384
+  runtime: 45

@@ -1,0 +1,102 @@
+{
+  "binding": "python",
+  "language": "Python (PydSEAMSlib)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 7.687513788823707,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.2082198783468068,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_python.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 19.02348268777132,
+      "off_r2_ms": 18.55113636702299,
+      "latest_r1_ms": 15.492795035243034,
+      "latest_r2_ms": 15.60636144131422,
+      "off_ms": 18.787309527397156,
+      "latest_ms": 15.549578238278627,
+      "speedup_latest_vs_off": 1.2082198783468068,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+      "counts": {
+        "cubic": 143,
+        "hexagonal": 167,
+        "water": 10063,
+        "interfacial": 1431,
+        "clathrate": 53,
+        "interClathrate": 431
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "pydseams_version": "2.18.5"
+      },
+      "latest_extra": {
+        "pydseams_version": "2.18.5"
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 26.5181427821517,
+      "off_r2_ms": 26.596060022711754,
+      "latest_r1_ms": 15.897472389042377,
+      "latest_r2_ms": 15.541087836027145,
+      "off_ms": 26.557101402431726,
+      "latest_ms": 15.719280112534761,
+      "speedup_latest_vs_off": 1.6894604086388627,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+      "counts": {
+        "cubic": 143,
+        "hexagonal": 167,
+        "water": 10063,
+        "interfacial": 1431,
+        "clathrate": 53,
+        "interClathrate": 431
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "pydseams_version": "2.18.5"
+      },
+      "latest_extra": {
+        "pydseams_version": "2.18.5"
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 148.02756160497665,
+      "off_r2_ms": 145.88842168450356,
+      "latest_r1_ms": 19.287030212581158,
+      "latest_r2_ms": 18.945874646306038,
+      "off_ms": 146.9579916447401,
+      "latest_ms": 19.116452429443598,
+      "speedup_latest_vs_off": 7.687513788823707,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+      "counts": {
+        "cubic": 143,
+        "hexagonal": 167,
+        "water": 10063,
+        "interfacial": 1431,
+        "clathrate": 53,
+        "interClathrate": 431
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "pydseams_version": "2.18.5"
+      },
+      "latest_extra": {
+        "pydseams_version": "2.18.5"
+      }
+    }
+  }
+}

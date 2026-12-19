@@ -1,0 +1,96 @@
+{
+  "binding": "julia",
+  "language": "Julia (Dseams.jl)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 4.621402758994392,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.0414293253559865,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_julia.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 31.581616,
+      "off_r2_ms": 37.751734,
+      "latest_r1_ms": 29.444778,
+      "latest_r2_ms": 37.130407,
+      "off_ms": 34.666675,
+      "latest_ms": 33.2875925,
+      "speedup_latest_vs_off": 1.0414293253559865,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "interfacial": 841,
+        "water": 11231
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "julia_version": "1.12.2"
+      },
+      "latest_extra": {
+        "julia_version": "1.12.2"
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 47.806401,
+      "off_r2_ms": 36.893197,
+      "latest_r1_ms": 28.844079,
+      "latest_r2_ms": 28.985077,
+      "off_ms": 42.349799000000004,
+      "latest_ms": 28.914578,
+      "speedup_latest_vs_off": 1.4646521557395722,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "interfacial": 841,
+        "water": 11231
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "julia_version": "1.12.2"
+      },
+      "latest_extra": {
+        "julia_version": "1.12.2"
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 139.904881,
+      "off_r2_ms": 149.881949,
+      "latest_r1_ms": 30.440303,
+      "latest_r2_ms": 32.26508,
+      "off_ms": 144.893415,
+      "latest_ms": 31.3526915,
+      "speedup_latest_vs_off": 4.621402758994392,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "interfacial": 841,
+        "water": 11231
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "julia_version": "1.12.2"
+      },
+      "latest_extra": {
+        "julia_version": "1.12.2"
+      }
+    }
+  }
+}
