@@ -1,0 +1,131 @@
+"""Tests for the engine and binding comparison reports."""
+
+import copy
+import json
+import math
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import run_binding_abba as binding
+from summarize_engine_math import PRODUCTS, abba, corpus
+from summarize_rgsafemath_proof import validate_binding, validate_trials
+
+
+def benchmark(threads=1):
+    row = {"file": "ice", "frame": 1, "nop": 2}
+    for mode in PRODUCTS:
+        row[mode] = {"hash": "123", "hist": "1:2", "same_labels": True}
+    return {
+        "threads": threads,
+        "reps": 5,
+        "warmup_discarded": 1,
+        "reductions": {"repro_bit_identical_across_permutations": True},
+        "labels": [row],
+        "kernels": [
+            {"file": "ice", "frame": 1, "kernel": f"chill_plus_{mode}", "median_ms": 3.0}
+            for mode in PRODUCTS
+        ],
+    }
+
+
+class EngineProof(unittest.TestCase):
+    def test_symmetrical_samples(self):
+        data = [benchmark() for _ in range(4)]
+        for run, ms in zip(data, [8, 4, 2, 1]):
+            run["kernels"][0]["median_ms"] = ms
+        self.assertEqual(abba([8, 4, 2, 1])["speedup"], 1.5)
+        self.assertEqual(corpus(data)["frames"], 1)
+        for value in (0, -1, math.inf, math.nan):
+            with self.assertRaises(ValueError):
+                abba([1, 1, 1, value])
+
+    def test_every_arm_and_thread_count(self):
+        runs = {(arm, t): [benchmark(t), benchmark(t)]
+                for arm in ("off", "v060", "latest") for t in (1, 8)}
+        self.assertEqual(validate_trials(runs)["trials_checked"], 12)
+        for key in runs:
+            for rep in (0, 1):
+                with self.subTest(key=key, repetition=rep):
+                    data = copy.deepcopy(runs)
+                    data[key][rep]["labels"][0]["ozaki-ii"]["hist"] = "3:2"
+                    with self.assertRaises(ValueError):
+                        validate_trials(data)
+
+    def test_missing_or_duplicate_frame(self):
+        for key in ("labels", "kernels"):
+            for duplicate in (False, True):
+                data = [benchmark() for _ in range(4)]
+                records = data[-1][key]
+                if duplicate:
+                    records.append(copy.deepcopy(records[0]))
+                else:
+                    records.pop()
+                with self.assertRaises(ValueError):
+                    corpus(data)
+
+    def test_permutation(self):
+        runs = {("latest", 1): [benchmark(), benchmark()]}
+        runs[("latest", 1)][1]["reductions"]["repro_bit_identical_across_permutations"] = False
+        with self.assertRaisesRegex(ValueError, "permutation"):
+            validate_trials(runs)
+
+
+class BindingProof(unittest.TestCase):
+    def compare(self, mismatch):
+        seen = []
+
+        def worker(cmd, env, label):
+            product = env["SEAMS_PRODUCT"]
+            seen.append((cmd[0], product))
+            self.assertEqual(env["SEAMS_SUM"], "repro")
+            return {
+                "median_ms": 4 if cmd == ["off"] else 2,
+                "labels_sha256": "002" if mismatch and len(seen) == 18 else "001",
+                "counts": {"ice": 2},
+                "total_atoms": 2,
+            }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "proof.json"
+            argv = [
+                "run_binding_abba.py", "--binding", "test", "--language", "test",
+                "--off-cmd", '["off"]', "--latest-cmd", '["latest"]',
+                "--latest-env", '{"SEAMS_PRODUCT": "fp64"}', "--check-repro",
+                "--out", str(path),
+            ]
+            with patch.object(sys, "argv", argv), patch.object(binding, "run_worker", worker):
+                self.assertEqual(binding.main(), int(mismatch))
+            data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(seen, [(arm, mode) for mode in PRODUCTS
+                               for arm in ("off", "latest", "latest", "off")]
+                         + [("latest", "repro")] * 2)
+        return data
+
+    def test_repro_is_unpaired(self):
+        data = self.compare(False)
+        validate_binding(data, True)
+        self.assertEqual(data["modes"]["dot2"]["speedup_latest_vs_off"], 2)
+        self.assertNotIn("speedup_latest_vs_off", data["repro"])
+        del data["repro"]
+        with self.assertRaisesRegex(ValueError, "missing reproducible"):
+            validate_binding(data, True)
+
+    def test_second_repro_classification_is_checked(self):
+        data = self.compare(True)
+        self.assertEqual(data["status"], "parity_mismatch")
+        self.assertFalse(data["repro"]["cross_mode_parity"])
+
+    def test_empty_worker(self):
+        output = {"median_ms": 1, "labels_sha256": "001", "counts": {}, "total_atoms": 0}
+        with patch.object(binding.subprocess, "run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = json.dumps(output)
+            with self.assertRaisesRegex(ValueError, "empty classification"):
+                binding.run_worker(["worker"], {}, "ice")
+
+
+if __name__ == "__main__":
+    unittest.main()
