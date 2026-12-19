@@ -90,10 +90,14 @@ def corpus(runs):
         "products": list(PRODUCTS),
         "label_records_sha256": hashlib.sha256(canonical.encode()).hexdigest(),
         "kernel_totals_ms": kernels,
-        "reduction_ms": {
-            name: abba([run["reductions"][name + "_median_ms"] for run in runs])
-            for name in ("left", "pairwise", "neumaier", "repro")
-        },
+    }
+
+
+def reductions(runs):
+    """The synthetic reduction timings have no file or frame index."""
+    return {
+        name: abba([run["reductions"][name + "_median_ms"] for run in runs])
+        for name in ("left", "pairwise", "neumaier", "repro")
     }
 
 
@@ -144,12 +148,11 @@ def main():
     args = parser.parse_args()
     order = ("base", args.candidate, args.candidate, "base")
     stems = [f"{i}-{arm}" for i, arm in enumerate(order, 1)]
+    runs = [json.loads((args.corpus / f"{stem}.json").read_text()) for stem in stems]
     data = {
         "baseline": args.baseline_ref,
         "candidate": args.candidate_ref,
-        "corpus": corpus([
-            json.loads((args.corpus / f"{stem}.json").read_text()) for stem in stems
-        ]),
+        "corpus": {**corpus(runs), "reduction_ms": reductions(runs)},
         "fixtures": {
             name: kernels([args.kernels / f"{name}-{stem}.tsv" for stem in stems])
             for name in FIXTURES
