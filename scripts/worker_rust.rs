@@ -43,9 +43,7 @@ fn main() {
         systems.push(sys);
     }
 
-    // Use CHILL (OVITO rule) so libseams dispatches through chill::classifyBonds
-    // (honors SEAMS_PRODUCT / SEAMS_SUM via rgsafemath) rather than the fp64-only
-    // chillPlusFromCsr fast path.
+    // Keep the OVITO rule fixed across arithmetic modes.
     let opts = seams::ChillOptions {
         cutoff: 3.5,
         species: atom_type,

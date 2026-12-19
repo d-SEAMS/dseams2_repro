@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import statistics
 import subprocess
@@ -31,7 +32,17 @@ def run_worker(cmd: list[str], extra_env: dict[str, str], label: str) -> dict:
             f"STDOUT:\n{proc.stdout}\n"
             f"STDERR:\n{proc.stderr}"
         )
-    return parse_last_json(proc.stdout, label)
+    result = parse_last_json(proc.stdout, label)
+    median = float(result["median_ms"])
+    if not math.isfinite(median) or median <= 0:
+        raise ValueError(f"{label}: invalid median time {median}")
+    if not result["labels_sha256"] or not result["counts"] or result["total_atoms"] <= 0:
+        raise ValueError(f"{label}: empty classification result")
+    return result
+
+
+def same_labels(result: dict, reference: dict) -> bool:
+    return all(result[k] == reference[k] for k in ("labels_sha256", "counts", "total_atoms"))
 
 
 def check_eb_log(path: Path | None) -> dict:
@@ -50,13 +61,23 @@ def main() -> int:
     parser.add_argument("--latest-cmd", required=True, help="JSON list of argv for latest rgsafemath arm")
     parser.add_argument("--off-env", default="{}", help="JSON dict of extra env vars for off arm")
     parser.add_argument("--latest-env", default="{}", help="JSON dict of extra env vars for latest rgsafemath arm")
-    parser.add_argument("--modes", nargs="+", default=["fp64", "dot2", "ozaki-ii"])
+    parser.add_argument("--modes", nargs="+", default=["fp64", "dot2", "ozaki-i", "ozaki-ii"])
+    parser.add_argument(
+        "--check-repro", action="store_true",
+        help="Check the latest engine's reproducible product against the FP64 control",
+    )
     parser.add_argument("--sum-mode", default="repro")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--eb-check", default="")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
+    if args.check_repro and "fp64" not in args.modes:
+        parser.error("--check-repro requires an fp64 control")
+    if "repro" in args.modes:
+        parser.error("the off arm has no reproducible product, use --check-repro")
+    if args.threads <= 0 or len(set(args.modes)) != len(args.modes):
+        parser.error("thread count must be positive and modes must be unique")
     off_cmd = json.loads(args.off_cmd)
     latest_cmd = json.loads(args.latest_cmd)
     off_env_base = json.loads(args.off_env)
@@ -71,47 +92,35 @@ def main() -> int:
     }
 
     mode_results = {}
-    ref_digest = None
-    ref_counts = None
+    reference = None
     all_modes_parity = True
 
     for mode in args.modes:
         mode_env = {**common_env, "SEAMS_PRODUCT": mode}
         abba_seq = [
-            ("off", "r1", off_cmd, {**mode_env, **off_env_base}),
-            ("latest", "r1", latest_cmd, {**mode_env, **latest_env_base}),
-            ("latest", "r2", latest_cmd, {**mode_env, **latest_env_base}),
-            ("off", "r2", off_cmd, {**mode_env, **off_env_base}),
+            ("off", "r1", off_cmd, {**off_env_base, **mode_env}),
+            ("latest", "r1", latest_cmd, {**latest_env_base, **mode_env}),
+            ("latest", "r2", latest_cmd, {**latest_env_base, **mode_env}),
+            ("off", "r2", off_cmd, {**off_env_base, **mode_env}),
         ]
         runs = {"off": [], "latest": []}
         for arm, rep_tag, cmd, env_map in abba_seq:
             res = run_worker(cmd, env_map, f"{args.binding}/{mode}/{arm}/{rep_tag}")
             runs[arm].append(res)
 
-        digests = {r["labels_sha256"] for arm in ("off", "latest") for r in runs[arm]}
-        counts_set = {
-            json.dumps(r["counts"], sort_keys=True)
-            for arm in ("off", "latest")
-            for r in runs[arm]
-        }
-        arm_parity = len(digests) == 1 and len(counts_set) == 1
-        digest_val = next(iter(digests))
-        counts_val = runs["off"][0]["counts"]
-
-        if ref_digest is None:
-            ref_digest = digest_val
-            ref_counts = counts_val
-        cross_mode_parity = (
-            arm_parity
-            and digest_val == ref_digest
-            and json.dumps(counts_val, sort_keys=True) == json.dumps(ref_counts, sort_keys=True)
+        control = runs["off"][0]
+        if reference is None:
+            reference = control
+        arm_parity = all(
+            same_labels(r, control) for arm in ("off", "latest") for r in runs[arm]
         )
+        cross_mode_parity = arm_parity and same_labels(control, reference)
         if not cross_mode_parity:
             all_modes_parity = False
 
         off_ms = statistics.mean(float(r["median_ms"]) for r in runs["off"])
         latest_ms = statistics.mean(float(r["median_ms"]) for r in runs["latest"])
-        speedup = off_ms / latest_ms if latest_ms > 0 else 0.0
+        speedup = off_ms / latest_ms
 
         mode_results[mode] = {
             "off_r1_ms": float(runs["off"][0]["median_ms"]),
@@ -123,11 +132,27 @@ def main() -> int:
             "speedup_latest_vs_off": speedup,
             "arm_parity": arm_parity,
             "cross_mode_parity": cross_mode_parity,
-            "labels_sha256": digest_val,
-            "counts": counts_val,
-            "total_atoms": runs["off"][0].get("total_atoms", 0),
+            "labels_sha256": control["labels_sha256"],
+            "counts": control["counts"],
+            "total_atoms": control["total_atoms"],
             "off_extra": runs["off"][0].get("extra", {}),
             "latest_extra": runs["latest"][0].get("extra", {}),
+        }
+
+    repro = None
+    if args.check_repro:
+        env = {**latest_env_base, **common_env, "SEAMS_PRODUCT": "repro", "SEAMS_SUM": "repro"}
+        samples = [
+            run_worker(latest_cmd, env, f"{args.binding}/repro/latest/r{i}") for i in (1, 2)
+        ]
+        match = all(same_labels(r, mode_results["fp64"]) for r in samples)
+        all_modes_parity &= match
+        repro = {
+            "cross_mode_parity": match,
+            "labels_sha256": samples[0]["labels_sha256"],
+            "counts": samples[0]["counts"],
+            "total_atoms": samples[0]["total_atoms"],
+            "latest_ms": [float(r["median_ms"]) for r in samples],
         }
 
     eb_info = check_eb_log(Path(args.eb_check) if args.eb_check else None)
@@ -154,9 +179,11 @@ def main() -> int:
         "modes": mode_results,
     }
 
+    if repro is not None:
+        payload["repro"] = repro
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+    out_path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
     if not all_modes_parity:
         sys.stderr.write(f"PARITY MISMATCH in {args.binding}!\n")

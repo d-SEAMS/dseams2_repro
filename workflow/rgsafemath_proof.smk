@@ -691,7 +691,7 @@ rule bench_binding_cli:
           python3 "{input.harness}" \
               --binding cli --language "CLI (seams)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -780,7 +780,7 @@ rule bench_binding_python:
           python3 "{input.harness}" \
               --binding python --language "Python (PydSEAMSlib)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -939,7 +939,7 @@ EOF
               --binding lua --language "Lua (yodaStruct)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
               --off-env "$OFF_ENV" --latest-env "$LAT_ENV" \
-              --modes {params.modes} --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1022,7 +1022,7 @@ rule bench_binding_rust:
           python3 "{input.harness}" \
               --binding rust --language "Rust (dseams-rs)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1104,7 +1104,7 @@ rule bench_binding_fortran:
           python3 "{input.harness}" \
               --binding fortran --language "Fortran (dseams-fortran)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1203,7 +1203,7 @@ rule bench_binding_r:
           python3 "{input.harness}" \
               --binding r --language "R (dseams-r)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1279,7 +1279,7 @@ rule bench_binding_plumed:
           python3 "{input.harness}" \
               --binding plumed --language "PLUMED (dseams-plumed)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1355,7 +1355,7 @@ if ENABLE_JULIA:
                   --binding julia --language "Julia (Dseams.jl)" \
                   --off-cmd "$CMD" --latest-cmd "$CMD" \
                   --off-env "$OFF_ENV" --latest-env "$LAT_ENV" \
-                  --modes {params.modes} --sum-mode "{params.sum_mode}" \
+                  --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
                   --threads "{params.threads}" --eb-check "{output.eb_check}" \
                   --out "{output.json_out}"
             }} > "{log}" 2>&1

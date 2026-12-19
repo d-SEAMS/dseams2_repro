@@ -99,9 +99,7 @@ contains
     d2 = 31_int64
     cnts = 0_int64
     natoms = 0_int64
-    ! Use CHILL (OVITO rule) so libseams dispatches through chill::classifyBonds
-    ! (honors SEAMS_PRODUCT / SEAMS_SUM via rgsafemath) rather than the fp64-only
-    ! chillPlusFromCsr fast path.
+    ! Keep the OVITO rule fixed across arithmetic modes.
     do idx = 1, nf
       call farr(idx)%chill(lab, counts=c, cutoff=3.5_seams_real, &
         typ=int(atype, seams_int), graph=SEAMS_GRAPH_CUTOFF, &

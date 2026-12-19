@@ -28,9 +28,7 @@ run_once <- function() {
   all_labels <- integer(0)
   counts <- list()
   for (fr in frames) {
-    # Use OVITO CHILL+ rule so libseams_lang dispatches through chill::applyChillPlus ->
-    # chill::getCorrelPlus -> chill::classifyBonds (honors SEAMS_PRODUCT / SEAMS_SUM
-    # via rgsafemath) rather than the fp64-only chillPlusFromCsr fast path.
+    # Keep the OVITO rule fixed across arithmetic modes.
     ice <- chill_plus(fr, cutoff = 3.5, type = atom_type, graph = "cutoff", rule = "ovito-chill+")
     all_labels <- c(all_labels, as.integer(ice$label))
     tab <- table(ice$name)

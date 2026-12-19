@@ -37,9 +37,7 @@ function run_once()
     counts = Dict{String, Int}()
     total = 0
     for sys in systems
-        # Use CHILL (OVITO rule=1) via libseams C API so seams_chill dispatches through
-        # chill::classifyBonds (honors SEAMS_PRODUCT / SEAMS_SUM via rgsafemath) rather
-        # than the fp64-only chillPlusFromCsr fast path.
+        # Keep the OVITO rule fixed across arithmetic modes.
         labels, cnts = seams_chill(sys; cutoff=3.5, type=atom_type, graph=0, rule=1)
         SHA.update!(ctx, reinterpret(UInt8, labels))
         total += length(labels)

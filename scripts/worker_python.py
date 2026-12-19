@@ -40,9 +40,7 @@ def main() -> int:
         agg: dict[str, int] = {}
         total_atoms = 0
         for fr in frames:
-            # Use OVITO rule so PydSEAMSlib dispatches through chill::applyChillPlus ->
-            # chill::getCorrelPlus -> chill::classifyBonds (honors SEAMS_PRODUCT / SEAMS_SUM
-            # via rgsafemath) rather than the fp64-only chillPlusFromCsr fast path.
+            # Keep the OVITO rule fixed across arithmetic modes.
             counts = fr.chill_plus(graph="cutoff", rule="ovito")
             labels = np.asarray(fr.ice_labels, dtype=np.int32)
             h.update(labels.tobytes())

@@ -70,9 +70,7 @@ def run_corpus_once(seams_bin: str, fixtures: list[tuple[str, int, int]]) -> dic
                 "3.5",
                 "--type",
                 str(atom_type),
-                # Use OVITO CHILL+ rule so seams CLI dispatches through chill::applyChillPlus ->
-                # chill::getCorrelPlus -> chill::classifyBonds (honors SEAMS_PRODUCT / SEAMS_SUM
-                # via rgsafemath) rather than the fp64-only chillPlusFromCsr fast path.
+                # Keep the OVITO rule fixed across arithmetic modes.
                 "--graph",
                 "cutoff",
                 "--rule",
