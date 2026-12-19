@@ -10,6 +10,13 @@ by [towncrier](https://towncrier.readthedocs.io/).
 
 <!-- towncrier release notes start -->
 
+## [2.9.0] - 2026-12-19
+
+### Added
+
+- Updated `workflow/rgsafemath_proof.smk`, `config/rgsafemath_proof.yaml`, `workflow/production.smk`, `config/production.yaml`, `scripts/summarize_rgsafemath_proof.py`, `scripts/run_binding_abba.py`, and `scripts/zenodo_draft.py` to d-SEAMS `v2.18.8`, `rgsafemath` `v0.8.0`, and `dseams-plumed` `v0.5.5`. Archived the verified AMD Ryzen 9 9950X (Zen 5) EESSI 2026.06 stackhands campaign under `results/reference/zen5-rgsafemath-v080/` covering Part 1 (three-arm ABC-CBA `off` vs `v0.6.0` vs `v0.8.0` at 1T/8T, `test_ozaki`, `repro_stress`, and AVX-512F ASan+UBSan `smooth_cv_asan`) and Part 2 (paired ABBA across all 8 user interfaces with 100% label parity and clean `eb-local check`).
+
+
 ## [2.8.0] - 2026-12-19
 
 ### Added
