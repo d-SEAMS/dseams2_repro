@@ -1,0 +1,108 @@
+{
+  "binding": "cli",
+  "language": "CLI (seams)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 3.83862782634821,
+    "ozaki2_faster": true,
+    "fp64_speedup": 0.9614875312883131,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_cli.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 84.81434360146523,
+      "off_r2_ms": 87.5682570040226,
+      "latest_r1_ms": 78.99712305516005,
+      "latest_r2_ms": 100.29027797281742,
+      "off_ms": 86.19130030274391,
+      "latest_ms": 89.64370051398873,
+      "speedup_latest_vs_off": 0.9614875312883131,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "c99f12b4d24b09262ae2c0f77796bd3d4ab29c6b1f8330623d91220d5655400d",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 12431,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 24576,
+      "off_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": false
+      },
+      "latest_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": true
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 104.70783058553934,
+      "off_r2_ms": 104.63660582900047,
+      "latest_r1_ms": 80.29758464545012,
+      "latest_r2_ms": 86.20067778974771,
+      "off_ms": 104.6722182072699,
+      "latest_ms": 83.24913121759892,
+      "speedup_latest_vs_off": 1.2573370637787766,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "c99f12b4d24b09262ae2c0f77796bd3d4ab29c6b1f8330623d91220d5655400d",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 12431,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 24576,
+      "off_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": false
+      },
+      "latest_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": true
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 356.62487149238586,
+      "off_r2_ms": 354.3730080127716,
+      "latest_r1_ms": 93.34032237529755,
+      "latest_r2_ms": 91.88156202435493,
+      "off_ms": 355.49893975257874,
+      "latest_ms": 92.61094219982624,
+      "speedup_latest_vs_off": 3.83862782634821,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "c99f12b4d24b09262ae2c0f77796bd3d4ab29c6b1f8330623d91220d5655400d",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 12431,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 24576,
+      "off_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": false
+      },
+      "latest_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": true
+      }
+    }
+  }
+}

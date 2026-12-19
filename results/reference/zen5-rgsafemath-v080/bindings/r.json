@@ -1,0 +1,108 @@
+{
+  "binding": "r",
+  "language": "R (dseams-r)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 4.440280451241022,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.11360624749293,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_r.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 37.52946854,
+      "off_r2_ms": 37.60695457,
+      "latest_r1_ms": 34.09051895,
+      "latest_r2_ms": 33.38074684,
+      "off_ms": 37.568211555000005,
+      "latest_ms": 33.735632895,
+      "speedup_latest_vs_off": 1.11360624749293,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 143,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.18.8"
+      },
+      "latest_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.18.8"
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 47.24478722,
+      "off_r2_ms": 47.29938507,
+      "latest_r1_ms": 34.2707634,
+      "latest_r2_ms": 34.84559059,
+      "off_ms": 47.272086145,
+      "latest_ms": 34.558176995,
+      "speedup_latest_vs_off": 1.3678987219678718,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 143,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.18.8"
+      },
+      "latest_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.18.8"
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 180.37390709,
+      "off_r2_ms": 179.28814888,
+      "latest_r1_ms": 38.2065773,
+      "latest_r2_ms": 42.79327393,
+      "off_ms": 179.831027985,
+      "latest_ms": 40.499925614999995,
+      "speedup_latest_vs_off": 4.440280451241022,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 143,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.18.8"
+      },
+      "latest_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.18.8"
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "binding": "lua",
+  "language": "Lua (yodaStruct)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 4.024845595961149,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.0709932279909709,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_lua.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 37.944,
+      "off_r2_ms": 37.968,
+      "latest_r1_ms": 35.605,
+      "latest_r2_ms": 35.275,
+      "off_ms": 37.956,
+      "latest_ms": 35.44,
+      "speedup_latest_vs_off": 1.0709932279909709,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+      "counts": {
+        "clathrate": 52,
+        "cubic": 141,
+        "hexagonal": 191,
+        "interClathrate": 430,
+        "interfacial": 695,
+        "water": 10779
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "lua_version": "Lua 5.4"
+      },
+      "latest_extra": {
+        "lua_version": "Lua 5.4"
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 45.809,
+      "off_r2_ms": 45.401,
+      "latest_r1_ms": 36.049,
+      "latest_r2_ms": 36.102,
+      "off_ms": 45.605000000000004,
+      "latest_ms": 36.0755,
+      "speedup_latest_vs_off": 1.2641543429751496,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+      "counts": {
+        "clathrate": 52,
+        "cubic": 141,
+        "hexagonal": 191,
+        "interClathrate": 430,
+        "interfacial": 695,
+        "water": 10779
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "lua_version": "Lua 5.4"
+      },
+      "latest_extra": {
+        "lua_version": "Lua 5.4"
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 157.172,
+      "off_r2_ms": 156.935,
+      "latest_r1_ms": 38.986,
+      "latest_r2_ms": 39.056,
+      "off_ms": 157.05349999999999,
+      "latest_ms": 39.021,
+      "speedup_latest_vs_off": 4.024845595961149,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+      "counts": {
+        "clathrate": 52,
+        "cubic": 141,
+        "hexagonal": 191,
+        "interClathrate": 430,
+        "interfacial": 695,
+        "water": 10779
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "lua_version": "Lua 5.4"
+      },
+      "latest_extra": {
+        "lua_version": "Lua 5.4"
+      }
+    }
+  }
+}

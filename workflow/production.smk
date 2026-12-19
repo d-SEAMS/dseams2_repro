@@ -14,7 +14,7 @@ configfile: "config/production.yaml"
 R = config.get("results_root", "results/production")
 MODULE = os.path.abspath(config.get("module", "build-plumed/libdseams_plumed.so"))
 PLUMED_SRC = config.get("plumed_source", "sources/dseams-plumed")
-PLUMED_REF = config.get("plumed_ref", "v0.5.4")
+PLUMED_REF = config.get("plumed_ref", "v0.5.5")
 RUNS = [
     f"T{T}_s{s}_{p}_r{r}"
     for T, s, p, r in itertools.product(

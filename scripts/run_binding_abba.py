@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paired ABBA (off, v0.7.0, v0.7.0, off) benchmark & parity harness for d-SEAMS bindings."""
+"""Paired ABBA (off, latest, latest, off) benchmark & parity harness for d-SEAMS bindings."""
 
 from __future__ import annotations
 
@@ -43,13 +43,13 @@ def check_eb_log(path: Path | None) -> dict:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Run paired ABBA binding proof (off vs v0.7.0)")
+    parser = argparse.ArgumentParser(description="Run paired ABBA binding proof (off vs latest rgsafemath)")
     parser.add_argument("--binding", required=True)
     parser.add_argument("--language", required=True)
     parser.add_argument("--off-cmd", required=True, help="JSON list of argv for off arm")
-    parser.add_argument("--latest-cmd", required=True, help="JSON list of argv for v0.7.0 arm")
+    parser.add_argument("--latest-cmd", required=True, help="JSON list of argv for latest rgsafemath arm")
     parser.add_argument("--off-env", default="{}", help="JSON dict of extra env vars for off arm")
-    parser.add_argument("--latest-env", default="{}", help="JSON dict of extra env vars for v0.7.0 arm")
+    parser.add_argument("--latest-env", default="{}", help="JSON dict of extra env vars for latest rgsafemath arm")
     parser.add_argument("--modes", nargs="+", default=["fp64", "dot2", "ozaki-ii"])
     parser.add_argument("--sum-mode", default="repro")
     parser.add_argument("--threads", type=int, default=1)

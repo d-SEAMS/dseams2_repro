@@ -1,0 +1,88 @@
+
+=== PART 1: BENCH_OZAKI PAIRED ABC-CBA SUMMARY (REAL SEAMS-CORE KERNELS) ===
+Metric                                T    OFF(ms)  v0.6.0(ms)  v0.8.0(ms)  v060/OFF  v080/OFF v080/v060
+chill_plus_fp64                       1      5.309       5.220       5.131     1.02x     1.03x     1.02x
+chill_plus_dot2                       1     27.491      16.684      13.571     1.65x     2.03x     1.23x
+chill_plus_ozaki-i                    1    114.986     105.937     102.245     1.09x     1.12x     1.04x
+chill_plus_ozaki-ii                   1    202.442      19.215      18.639    10.54x    10.86x     1.03x
+steinhardt_q3_q12_fp64                1      6.923       6.861       6.724     1.01x     1.03x     1.02x
+short_dot14_dot2 (20k)                1      2.366       1.324       0.958     1.79x     2.47x     1.38x
+short_dot14_ozaki2 (20k)              1     35.918       1.242       1.196    28.91x    30.03x     1.04x
+ozaki2_gemm_32                        1      0.683       0.039       0.039    17.40x    17.40x     1.00x  (err off=5.77e-15 v60=1.78e-15 v080=1.78e-15)
+ozaki2_gemm_64                        1      3.146       0.171       0.170    18.37x    18.46x     1.00x  (err off=1.42e-14 v60=4.44e-15 v080=4.44e-15)
+ozaki2_gemm_128                       1     15.892       0.874       0.863    18.17x    18.42x     1.01x  (err off=3.55e-14 v60=1.24e-14 v080=1.24e-14)
+ozaki2_gemm_256                       1    108.782       4.750       4.701    22.90x    23.14x     1.01x  (err off=7.82e-14 v60=2.84e-14 v080=2.84e-14)
+ozaki2_gemm_512                       1    579.187      29.210      28.984    19.83x    19.98x     1.01x  (err off=1.67e-13 v60=6.04e-14 v080=6.04e-14)
+reductions_65536_neumaier             1     0.0578      0.0068      0.0065     8.50x     8.92x     1.05x
+reductions_65536_repro                1     3.4219      0.1120      0.1050    30.55x    32.60x     1.07x
+chill_plus_fp64                       8     41.796      39.526      32.024     1.06x     1.31x     1.23x
+chill_plus_dot2                       8     59.394      50.346      36.549     1.18x     1.63x     1.38x
+chill_plus_ozaki-i                    8     79.179      83.612      68.534     0.95x     1.16x     1.22x
+chill_plus_ozaki-ii                   8    105.460      44.716      29.273     2.36x     3.60x     1.53x
+steinhardt_q3_q12_fp64                8     73.148      27.046      26.457     2.70x     2.76x     1.02x
+short_dot14_dot2 (20k)                8      2.615       1.385       1.041     1.89x     2.51x     1.33x
+short_dot14_ozaki2 (20k)              8     34.225       1.243       1.299    27.54x    26.35x     0.96x
+ozaki2_gemm_32                        8      0.764       0.022       0.022    34.67x    34.91x     1.01x  (err off=5.77e-15 v60=1.78e-15 v080=1.78e-15)
+ozaki2_gemm_64                        8      2.971       0.087       0.087    34.17x    34.31x     1.00x  (err off=1.42e-14 v60=4.44e-15 v080=4.44e-15)
+ozaki2_gemm_128                       8     12.688       0.377       0.402    33.67x    31.58x     0.94x  (err off=3.55e-14 v60=1.24e-14 v080=1.24e-14)
+ozaki2_gemm_256                       8     57.339       1.870       1.955    30.66x    29.33x     0.96x  (err off=7.82e-14 v60=2.84e-14 v080=2.84e-14)
+ozaki2_gemm_512                       8    279.587      13.230      11.024    21.13x    25.36x     1.20x  (err off=1.67e-13 v60=6.04e-14 v080=6.04e-14)
+reductions_65536_neumaier             8     0.0532      0.0071      0.0071     7.50x     7.51x     1.00x
+reductions_65536_repro                8     2.5190      0.1152      0.1174    21.87x    21.46x     0.98x
+
+=== PART 1: LABEL & HASH PARITY CHECK (CHILL+ CORPUS) ===
+{
+  "frames": 85,
+  "off_exact_match": 85,
+  "v060_exact_match": 85,
+  "latest_exact_match": 85,
+  "repro_perm_off": true,
+  "repro_perm_v060": true,
+  "repro_perm_latest": true,
+  "smooth_cv_asan_ok": true,
+  "eb_check": {
+    "off": true,
+    "v060": true,
+    "latest": true
+  }
+}
+
+=== PART 1: REPROSUM STRESS & EXACTNESS PROOF (SEAMS::PRODUCT::REPROSUM) ===
+Case                          N v60==v080 OFF==v080    OFF(ms)  v0.6.0(ms)  v0.8.0(ms)  v080/OFF v080/v060    OFF_err   v080_err
+uniform_0_1               65536     True     True     5.3595      0.0332      0.0152   352.63x     2.18x          -          -
+uniform_0_1             1000000     True     True    97.6395      0.5239      0.2492   391.78x     2.10x          -          -
+narrow_signed             65536     True     True     5.3880      0.1047      0.0525   102.58x     1.99x          -          -
+narrow_signed           1000000     True     True    95.9657      1.8114      0.8632   111.18x     2.10x          -          -
+wide_mixed_exp_500        65536     True     True     5.2990      0.0954      0.0436   121.40x     2.19x          -          -
+wide_mixed_exp_500      1000000     True     True    99.0122      1.5503      0.6079   162.88x     2.55x          -          -
+adversarial_cancel        65536     True     True     2.5319      0.1606      0.0443    57.10x     3.62x   0.00e+00   0.00e+00
+adversarial_cancel      1000000     True    False    48.4472      2.4422      0.7176    67.51x     3.40x   5.34e-07   2.91e-11
+hard_cancel_cascade       65536     True    False     3.1187      0.1905      0.1993    15.64x     0.96x   8.19e-09   0.00e+00
+hard_cancel_cascade     1000000     True    False    56.2215      3.1818      2.9928    18.79x     1.06x   1.25e-07   0.00e+00
+
+=== PART 2: MULTI-LANGUAGE BINDINGS & CLI PAIRED ABBA (OFF vs v0.8.0) ===
+Binding                  Mode        Parity    OFF(ms)  v0.8.0(ms)  v080/OFF   eb-check
+CLI (seams)              fp64         EXACT     86.191      89.644     0.96x       PASS  [no-reg]
+CLI (seams)              dot2         EXACT    104.672      83.249     1.26x       PASS
+CLI (seams)              ozaki-ii     EXACT    355.499      92.611     3.84x       PASS  [faster]
+Python (PydSEAMSlib)     fp64         EXACT     19.208      15.958     1.20x       PASS  [no-reg]
+Python (PydSEAMSlib)     dot2         EXACT     28.815      16.356     1.76x       PASS
+Python (PydSEAMSlib)     ozaki-ii     EXACT    149.831      20.317     7.37x       PASS  [faster]
+Lua (yodaStruct)         fp64         EXACT     37.956      35.440     1.07x       PASS  [no-reg]
+Lua (yodaStruct)         dot2         EXACT     45.605      36.075     1.26x       PASS
+Lua (yodaStruct)         ozaki-ii     EXACT    157.053      39.021     4.02x       PASS  [faster]
+Rust (dseams-rs)         fp64         EXACT     30.125      28.178     1.07x       PASS  [no-reg]
+Rust (dseams-rs)         dot2         EXACT     38.954      29.304     1.33x       PASS
+Rust (dseams-rs)         ozaki-ii     EXACT    160.684      34.691     4.63x       PASS  [faster]
+Fortran (dseams-fortran) fp64         EXACT     28.990      27.419     1.06x       PASS  [no-reg]
+Fortran (dseams-fortran) dot2         EXACT     37.604      28.157     1.34x       PASS
+Fortran (dseams-fortran) ozaki-ii     EXACT    147.870      31.279     4.73x       PASS  [faster]
+R (dseams-r)             fp64         EXACT     37.568      33.736     1.11x       PASS  [no-reg]
+R (dseams-r)             dot2         EXACT     47.272      34.558     1.37x       PASS
+R (dseams-r)             ozaki-ii     EXACT    179.831      40.500     4.44x       PASS  [faster]
+PLUMED (dseams-plumed)   fp64         EXACT   1662.713    1670.949     1.00x       PASS  [no-reg]
+PLUMED (dseams-plumed)   dot2         EXACT   1674.058    1675.121     1.00x       PASS
+PLUMED (dseams-plumed)   ozaki-ii     EXACT   1786.301    1681.130     1.06x       PASS  [faster]
+Julia (Dseams.jl)        fp64         EXACT     27.415      25.779     1.06x       PASS  [no-reg]
+Julia (Dseams.jl)        dot2         EXACT     35.966      27.731     1.30x       PASS
+Julia (Dseams.jl)        ozaki-ii     EXACT    145.543      31.606     4.60x       PASS  [faster]
