@@ -23,8 +23,15 @@ def main() -> int:
     parser.add_argument("res_dir", help="Results directory (e.g. results/rgsafemath-proof)")
     parser.add_argument("threads", nargs="*", type=int, default=[1, 8])
     parser.add_argument("--bindings-dir", default="", help="Optional Part 2 bindings JSON directory")
+    parser.add_argument(
+        "--latest-label",
+        default="v0.8.0",
+        help="Display label for the latest rgsafemath arm (e.g. v0.8.0)",
+    )
     args = parser.parse_args()
 
+    latest_label = args.latest_label
+    short_lat = latest_label.replace(".", "")
     res = Path(args.res_dir)
     threads_list = args.threads if args.threads else [1, 8]
 
@@ -40,7 +47,9 @@ def main() -> int:
         return statistics.mean(fn(d) for d in runs[(b, t)])
 
     summary: dict = {
+        "latest_label": latest_label,
         "part1": {
+            "latest_label": latest_label,
             "bench_ozaki": [],
             "label_parity": {},
             "repro_stress": [],
@@ -59,8 +68,8 @@ def main() -> int:
 
     print("\n=== PART 1: BENCH_OZAKI PAIRED ABC-CBA SUMMARY (REAL SEAMS-CORE KERNELS) ===")
     print(
-        f"{'Metric':36s} {'T':>2s} {'OFF(ms)':>10s} {'v0.6.0(ms)':>11s} {'v0.7.0(ms)':>11s}"
-        f" {'v060/OFF':>9s} {'v070/OFF':>9s} {'v070/v060':>9s}"
+        f"{'Metric':36s} {'T':>2s} {'OFF(ms)':>10s} {'v0.6.0(ms)':>11s} {f'{latest_label}(ms)':>11s}"
+        f" {'v060/OFF':>9s} {f'{short_lat}/OFF':>9s} {f'{short_lat}/v060':>9s}"
     )
     for t in threads_list:
         k_names = [
@@ -130,7 +139,7 @@ def main() -> int:
             print(
                 f"{f'ozaki2_gemm_{n}':36s} {t:2d} {off_v:10.3f} {v60_v:11.3f} {lat_v:11.3f}"
                 f" {off_v / v60_v:8.2f}x {off_v / lat_v:8.2f}x {v60_v / lat_v:8.2f}x"
-                f"  (err off={off_err:.2e} v60={v60_err:.2e} v070={lat_err:.2e})"
+                f"  (err off={off_err:.2e} v60={v60_err:.2e} {short_lat}={lat_err:.2e})"
             )
             entry = {
                 "metric": f"ozaki2_gemm_{n}",
@@ -213,9 +222,9 @@ def main() -> int:
     for r in rows:
         by_key[(r["case"], int(r["n"]), r["build"])].append(r)
     print(
-        f"{'Case':22s} {'N':>8s} {'v60==v70':>8s} {'OFF==v70':>8s} {'OFF(ms)':>10s}"
-        f" {'v0.6.0(ms)':>11s} {'v0.7.0(ms)':>11s} {'v070/OFF':>9s} {'v070/v060':>9s}"
-        f" {'OFF_err':>10s} {'v070_err':>10s}"
+        f"{'Case':22s} {'N':>8s} {f'v60=={short_lat}':>9s} {f'OFF=={short_lat}':>9s} {'OFF(ms)':>10s}"
+        f" {'v0.6.0(ms)':>11s} {f'{latest_label}(ms)':>11s} {f'{short_lat}/OFF':>9s} {f'{short_lat}/v060':>9s}"
+        f" {'OFF_err':>10s} {f'{short_lat}_err':>10s}"
     )
     for case in (
         "uniform_0_1",
@@ -269,10 +278,10 @@ def main() -> int:
         order = ["cli", "python", "lua", "rust", "fortran", "r", "plumed", "julia"]
         found_files = [bdir / f"{name}.json" for name in order if (bdir / f"{name}.json").is_file()]
         if found_files:
-            print("\n=== PART 2: MULTI-LANGUAGE BINDINGS & CLI PAIRED ABBA (OFF vs v0.7.0) ===")
+            print(f"\n=== PART 2: MULTI-LANGUAGE BINDINGS & CLI PAIRED ABBA (OFF vs {latest_label}) ===")
             print(
                 f"{'Binding':24s} {'Mode':10s} {'Parity':>7s} {'OFF(ms)':>10s}"
-                f" {'v0.7.0(ms)':>11s} {'v070/OFF':>9s} {'eb-check':>10s}"
+                f" {f'{latest_label}(ms)':>11s} {f'{short_lat}/OFF':>9s} {'eb-check':>10s}"
             )
             for path in found_files:
                 data = json.loads(path.read_text(encoding="utf-8"))

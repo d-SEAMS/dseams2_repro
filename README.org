@@ -83,9 +83,9 @@ under =profiles/=, results, and an archive tarball for deposition.
 - Cross-frontend parity of the stable workflows (CLI, Python, Lua) and a
   source inventory of every locked component.
 - Three-arm interleaved ABC-CBA =rgsafemath= efficacy proof (=off= vs
-  =v0.6.0= vs =v0.7.0=) at 1T and 8T (=bench_ozaki=, =test_ozaki=,
+  =v0.6.0= vs =v0.8.0=) at 1T and 8T (=bench_ozaki=, =test_ozaki=,
   =repro_stress=, AVX-512F ASan+UBSan =verify_smooth_cv_asan=), plus
-  paired ABBA (=off= vs =v0.7.0=) across all 8 language bindings and CLI
+  paired ABBA (=off= vs =v0.8.0=) across all 8 language bindings and CLI
   (=seams= CLI, =PydSEAMSlib= Python, =yodaStruct= Lua 5.4, =dseams-rs=
   Rust, =dseams-fortran= Fortran, =dseams-r= R, =dseams-plumed= PLUMED,
   =Dseams.jl= Julia) via =workflow/rgsafemath_proof.smk= and =stackhands=
@@ -195,6 +195,7 @@ can tell.
 | =results/reference/elja-production= | exclusive =64cpu_256mem= | seeding committor.txt and the pgfplots figure/table the Applications section reads |
 | =results/reference/snellius-genoa-30707801-rgsafemath= | SURF Snellius AMD EPYC 9654 (Zen 4), =genoa=, Slurm 30707801, EESSI/2026.06 (=eb-local= 3.15.1) | three-arm interleaved ABC-CBA =rgsafemath= proof (OFF vs v0.6.0 vs post-0.6.0) at =seams-core= =6459a4ac=: =test_ozaki=, 85-frame CHILL+ corpus (=bench_ozaki= at 1T and 8T), and 10-case =repro_stress= exactness/speedup archive |
 | =results/reference/zen5-rgsafemath-v070= | AMD Ryzen 9 9950X (Zen 5), Slurm (=profiles/terra=), EESSI/2026.06 (=eb-local= 3.17.2) + EESSI/2025.06 =Julia/1.12.2= | full Part 1 three-arm ABC-CBA (=off= vs =v0.6.0= vs =v0.7.0= at 1T and 8T, =test_ozaki=, =repro_stress=, AVX-512F ASan+UBSan =smooth_cv_asan=) and Part 2 paired ABBA across all 8 bindings (CLI, Python, Lua, Rust, Fortran, R, PLUMED, Julia) with exact parity and clean =eb-local check= |
+| =results/reference/zen5-rgsafemath-v080= | AMD Ryzen 9 9950X (Zen 5), Slurm (=profiles/terra=), EESSI/2026.06 (=eb-local= 3.17.2) + EESSI/2025.06 =Julia/1.12.2= | full Part 1 three-arm ABC-CBA (=off= vs =v0.6.0= vs =v0.8.0= at 1T and 8T on =seams-core= =v2.18.8= =956ab51a=, =test_ozaki=, =repro_stress=, AVX-512F ASan+UBSan =smooth_cv_asan=) and Part 2 paired ABBA across all 8 bindings (=v2.18.8= / =dseams-plumed= =v0.5.5=: CLI, Python, Lua, Rust, Fortran, R, PLUMED, Julia) with exact parity and clean =eb-local check= |
 
 * Changelog
 

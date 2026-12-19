@@ -1,16 +1,16 @@
 # Snakemake + stackhands (eb-local / EESSI 2026.06) DAG for the complete
-# rgsafemath v0.7.0 efficacy proof across seams-core C++ AND all d-SEAMS
+# rgsafemath efficacy proof across seams-core C++ AND all d-SEAMS
 # language bindings/CLI with zero conda-forge toolchain:
 #
 # Part 1 (seams-core C++ three-arm interleaved ABC-CBA):
 #   - off:    seams-core with_rgsafemath=disabled (standalone C++20)
 #   - v060:   seams-core with_rgsafemath=enabled  (rgsafemath v0.6.0)
-#   - latest: seams-core with_rgsafemath=enabled  (rgsafemath v0.7.0)
+#   - latest: seams-core with_rgsafemath=enabled  (rgsafemath v0.8.0)
 #   Includes build_arm (with libseams/libseams_lang/libyodaLib/seams CLI install
 #   + eb-local check), test_arm, bench_ozaki (1T & 8T), repro_stress, provenance,
 #   and AVX-512F ASan+UBSan verify_smooth_cv_asan.
 #
-# Part 2 (Multi-repo binding & CLI paired ABBA: off vs v0.7.0):
+# Part 2 (Multi-repo binding & CLI paired ABBA: off vs latest):
 #   - seams CLI, PydSEAMSlib (Python), yodaStruct (Lua 5.4), dseams-rs (Rust),
 #     dseams-fortran (Fortran), dseams-r (R), dseams-plumed (PLUMED), and
 #     Dseams.jl (Julia, conditional on EESSI/site Julia availability).
@@ -47,7 +47,7 @@ SEAMS_CORE_REPO = config.get("seams_core_repo", "https://github.com/d-SEAMS/seam
 SEAMS_CORE_REF = config.get("seams_core_ref", "main")
 RGSM_REPO = config.get("rgsafemath_repo", "https://github.com/OmniPotentRPC/rgsafemath.git")
 RGSM_V060_REF = config.get("rgsafemath_v060_ref", "v0.6.0")
-RGSM_LATEST_REF = config.get("rgsafemath_latest_ref", "v0.7.0")
+RGSM_LATEST_REF = config.get("rgsafemath_latest_ref", "v0.8.0")
 THREADS_LIST = [int(t) for t in config.get("threads", [1, 8])]
 RUSTFLAGS = config.get("rustflags", "-C target-cpu=native")
 CMAKE_IGNORE = config.get("cmake_ignore_prefix_path", "")
@@ -206,7 +206,7 @@ rule prepare_sources:
           }}
 
           sync_repo "{params.seams_core}" "{params.seams_core_repo}" "{params.seams_core_ref}"
-          (cd "{params.seams_core}" && meson subprojects download vesin minimage linkcell gpulite backward-cpp rang cxxopts readcon-core readcon-db)
+          (cd "{params.seams_core}" && meson subprojects download vesin minimage linkcell gpulite backward-cpp rang cxxopts readcon-core readcon-db && meson subprojects update --reset vesin minimage linkcell gpulite backward-cpp rang cxxopts readcon-core readcon-db)
           for sub in linkcell minimage readcon-core readcon-db; do
               if [ -f "{params.seams_core}/subprojects/$sub/Cargo.lock" ]; then
                   (cd "{params.seams_core}/subprojects/$sub" && cargo fetch --locked)
@@ -543,7 +543,7 @@ rule verify_smooth_cv_asan:
 
 
 # =============================================================================
-# PART 2: Multi-Repo Binding & CLI Paired ABBA Efficacy Proof (off vs v0.7.0)
+# PART 2: Multi-Repo Binding & CLI Paired ABBA Efficacy Proof (off vs latest)
 # =============================================================================
 
 rule prepare_binding_sources:
@@ -623,8 +623,8 @@ rule prepare_binding_sources:
           fi
 
           # Pre-fetch Meson wraps & Cargo crates on login node so compute nodes stay 100% offline.
-          (cd "{params.py_dir}" && meson subprojects download nanobind robin-map)
-          (cd "{params.lua_dir}" && meson subprojects download lua)
+          (cd "{params.py_dir}" && meson subprojects download nanobind robin-map && meson subprojects update --reset nanobind robin-map)
+          (cd "{params.lua_dir}" && meson subprojects download lua && meson subprojects update --reset lua)
           (cd "{params.rs_dir}" && cargo fetch --locked)
 
           # Pre-vendor dseams-r sentinels using our seams-core checkout (still links system engine at install).
@@ -882,7 +882,7 @@ EOF
               cp -a "{params.lua_src}" "$YS_SRC"
               rm -rf "$YS_SRC/subprojects/seams-core"
               ln -s "{params.build_dir}/$arm/src" "$YS_SRC/subprojects/seams-core"
-              # Promote seams-core's nested subprojects (including pinned rgsafemath v0.7.0,
+              # Promote seams-core's nested subprojects (including pinned rgsafemath,
               # linkcell, minimage, vesin, gpulite) into yodaStruct's top-level subprojects/
               # so Meson resolves them 100% offline without touching network wraps.
               for sub_entry in "{params.build_dir}/$arm/src/subprojects/"*; do
@@ -1412,6 +1412,7 @@ rule summarize_proof:
         out_dir=lambda wc, output: os.path.dirname(output.json_out),
         threads_arg=" ".join(str(t) for t in THREADS_LIST),
         bindings_dir=lambda wc, output: os.path.join(os.path.dirname(output.json_out), "bindings"),
+        latest_ref=RGSM_LATEST_REF,
     threads: 1
     resources:
         mem_mb=1024,
@@ -1423,6 +1424,7 @@ rule summarize_proof:
         {{
           {params.eb_dev}
           python3 "{input.script}" "{params.out_dir}" {params.threads_arg} \
-              --bindings-dir "{params.bindings_dir}" | tee "{output.txt_out}"
+              --bindings-dir "{params.bindings_dir}" \
+              --latest-label "{params.latest_ref}" | tee "{output.txt_out}"
         }} > "{log}" 2>&1
         """
