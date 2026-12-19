@@ -83,9 +83,9 @@ under =profiles/=, results, and an archive tarball for deposition.
 - Cross-frontend parity of the stable workflows (CLI, Python, Lua) and a
   source inventory of every locked component.
 - Three-arm interleaved ABC-CBA =rgsafemath= efficacy proof (=off= vs
-  =v0.6.0= vs =v0.8.0=) at 1T and 8T (=bench_ozaki=, =test_ozaki=,
+  =v0.6.0= vs =v0.9.0=) at 1T and 8T (=bench_ozaki=, =test_ozaki=,
   =repro_stress=, AVX-512F ASan+UBSan =verify_smooth_cv_asan=), plus
-  paired ABBA (=off= vs =v0.8.0=) across all 8 language bindings and CLI
+  paired ABBA (=off= vs =v0.9.0=) across all 8 language bindings and CLI
   (=seams= CLI, =PydSEAMSlib= Python, =yodaStruct= Lua 5.4, =dseams-rs=
   Rust, =dseams-fortran= Fortran, =dseams-r= R, =dseams-plumed= PLUMED,
   =Dseams.jl= Julia) via =workflow/rgsafemath_proof.smk= and =stackhands=
@@ -95,12 +95,60 @@ under =profiles/=, results, and an archive tarball for deposition.
 
 * Sources
 
-Everything the workflow builds is a locked component of
+The manuscript workflow takes its sources from
 =config/ecosystem-lock.json=: =seams-core= (the engine under test),
 =seams-base= (the baseline commit), =linkcell=, =PydSEAMSlib= and
 =yodaStruct=, each at an immutable revision. =scripts/ecosystem_sources.py
 fetch= clones them under =sources/=; =wire= points the front ends at the
 engine; =manifest= records what ran.
+
+* Engine arithmetic and binding checks
+
+The separate numerical comparison reads [[file:config/rgsafemath_proof.yaml][the arithmetic configuration]].
+It builds a control with the backend disabled, the 0.6.0 backend and
+the 0.9.0 backend. The installed =seams.pc= must identify the requested
+backend in each build. Historical campaigns in =results/reference/=
+keep the inputs and versions named in their own provenance records.
+
+The binding checks run four processes per product in the order control,
+candidate, candidate, control. They check FP64, Dot2 and both Ozaki
+products with reproducible sums. Two additional processes check
+=SEAMS_PRODUCT=repro= against the FP64 control. This product requires a
+backend that provides the reproducible dot operation. Supply a fresh
+source directory for the arithmetic workflow so its pins stay separate
+from the manuscript study.
+
+#+begin_src sh
+uv run --no-project --with snakemake==9.27.2 --with pyyaml \
+  --with snakemake-executor-plugin-cluster-generic \
+  snakemake -s workflow/rgsafemath_proof.smk --profile profiles/terra all
+#+end_src
+
+** Comparing two engine revisions
+
+[[file:scripts/run_engine_math.sh][The paired runner]] takes two prepared engine trees, a new output directory
+and two revision identifiers. It needs the same compiler and Eigen
+environment as the engines. In each tree, configure a release build in
+=build/= with tests enabled, =-march=native= and matching dependencies.
+Build =tests/bench_ozaki= and the shared libraries. Add the three external
+inputs to both copies of =input/traj= with =input/fetch.py=.
+
+#+begin_src sh
+for tree in "$baseline" "$candidate"; do
+    uv run --no-project python "$tree/input/fetch.py" \
+        mW_cubic.lammpstrj dump-l.lammpstrj dump-bcc.lammpstrj
+done
+scripts/run_engine_math.sh "$baseline" "$candidate" results/paired \
+    "$(git -C "$baseline" rev-parse HEAD)" "$(git -C "$candidate" rev-parse HEAD)"
+#+end_src
+
+The runner verifies =inputs.sha256= across both trees and records the
+individual timings in =corpus/= and =kernels/=. The resulting
+=summary.json= gives the frame and particle counts, a digest of the
+per-frame labels and histograms, and timing ratios. A ratio over one
+means the candidate took less time. The corpus comparison sums the
+per-file medians. The two fixture comparisons give nanoseconds per
+call and the numerical spread for each operation.
 
 * Quick start (exclusive Slurm node)
 
