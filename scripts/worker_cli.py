@@ -109,6 +109,7 @@ def run_corpus_once(seams_bin: str, fixtures: list[tuple[str, int, int]]) -> dic
 
 def published_frames(lines):
     """Read the integer seams_label column of a serial per-atom dump."""
+    lines = iter(lines)
     count = None
     for line in lines:
         if line.startswith("ITEM: NUMBER OF ATOMS"):

@@ -114,6 +114,12 @@ ITEM: ATOMS id type label
 """
         self.assertEqual(list(published_frames(iter(dump.splitlines()))), ["31", "8"])
 
+    def test_cli_accepts_file_wrappers(self):
+        with tempfile.NamedTemporaryFile(mode="w+", encoding="utf-8") as dump:
+            dump.write("ITEM: NUMBER OF ATOMS\n1\nITEM: ATOMS id label\n5 0\n")
+            dump.seek(0)
+            self.assertEqual(list(published_frames(dump)), ["0"])
+
     def test_invalid_codes_and_particle_swaps(self):
         signature = binding.published_signature
         with self.assertRaisesRegex(ValueError, "invalid published"):
