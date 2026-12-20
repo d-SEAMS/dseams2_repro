@@ -1,0 +1,71 @@
+#+TITLE: Paired engine timings on Zen 5
+#+FILETAGS: :dseams:rgsafemath:benchmarks:
+#+DATE: 2026-12-19
+#+DESCRIPTION: Trajectory and isolated kernel comparisons for the d-SEAMS 2.19.0 engine.
+
+* Inputs and execution
+
+Job 52880 compared =c8bfae8b8= with the signed =v2.19.0= tag at
+=bdb4223e9= on one Zen 5 core. The run used 11 repetitions and
+discarded one warmup. The 22 input files contained 498 frames and
+315,659 particle observations. The per-frame CHILL+ labels agreed
+for all four products. Their SHA-256 is
+=d3c0baaea72bf52402484dbbb9eb83ec1122951d405d9dbf493dbe92fb49b49a=.
+The row, compressed and fused paths also agreed for each particle
+on the two kernel fixtures. The ratios divide baseline time by
+candidate time. A value above one means a speedup.
+
+| Operation | Baseline (ms) | Candidate (ms) | Ratio |
+|-----------+---------------+----------------+-------|
+| =chill_plus_dot2= | 17.478 | 6.1914 | 2.823 |
+| =chill_plus_fp64= | 6.3989 | 5.1493 | 1.243 |
+| =chill_plus_ozaki-i= | 137.05 | 31.048 | 4.414 |
+| =chill_plus_ozaki-ii= | 24.923 | 10.863 | 2.294 |
+| =knn4= | 31.199 | 33.840 | 0.922 |
+| =rdf= | 1053.7 | 665.58 | 1.583 |
+| =steinhardt_q3_q12_fp64= | 8.9558 | 8.9102 | 1.005 |
+| =steinhardt_q3_q12_ozaki1= | 61.566 | 35.985 | 1.711 |
+| =steinhardt_q3_q12_pairwise= | 19.219 | 10.850 | 1.771 |
+| =left= | 0.029365 | 0.030453 | 0.964 |
+| =pairwise= | 0.022312 | 0.022804 | 0.978 |
+| =neumaier= | 0.0069035 | 0.0071640 | 0.964 |
+| =repro= | 0.11297 | 0.11758 | 0.961 |
+
+On the two fixtures, 48 by 64 by 48 Dot2 products ran 8.45 and
+8.49 times as fast. The fused kernel under =SEAMS_PRODUCT=dot2=
+took 1.06 times as long on =nucleation_three= and 1.23 times as long
+on =mW_cubic=. The baseline's fused path uses ordinary products even
+when the environment requests Dot2. The release compensates each bond.
+For ordinary products, the same fused paths ran 1.19 and 1.10 times
+as fast. The four-neighbour search slowed down on the corpus. Its
+implementation in =src/neighbours.cpp= is identical at both revisions.
+
+The two builds used EESSI 2026.06, GCC 15.2 and native CPU
+instructions. Both reported AVX-512 VNNI and no AMX. The timing
+tables preserve the order of the runs. The baseline occupies
+positions one and four. The candidate occupies two and three.
+Each corpus time sums per-file medians, then averages the two
+observations for each revision. The four named reductions in the
+last four rows cover separate operations. Kernel checksums on the
+two fixtures differed by at most 1.82e-12. The categorical checks
+compare the label assigned to each particle.
+
+* Rechecking the tables
+
+From the repository root, use the stored JSON and TSV files to
+recalculate the summary. The verifier checks the counts, histograms
+and label digests. A matching result produces no output from =cmp=.
+
+#+begin_src sh
+data=results/reference/zen5-rgsafemath-v090/paired
+uv run --no-project --python 3.12 python scripts/summarize_engine_math.py \
+    "$data/corpus" "$data/kernels" --candidate candidate \
+    --baseline-ref c8bfae8b8a5c8b7971c72b4bc806aa8df9df1efd \
+    --candidate-ref bdb4223e9639a2067e8688e9e66d5bb597ae20bd \
+    --output results/paired-check.json
+cmp "$data/summary.json" results/paired-check.json
+#+end_src
+
+To repeat the measurements on a different processor, follow
+[[file:../../../../README.org::*Comparing two engine revisions][Comparing two engine revisions]] and check =inputs.sha256= in each
+engine's =input/traj= directory. Timings vary with hardware and load.
