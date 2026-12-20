@@ -16,6 +16,36 @@ The second job also reversed the order of the interfaces and products.
 Both versions support FP64, Dot2, Ozaki-I and Ozaki-II. Only 2.19.0
 has the reproducible product, so it has no paired speed ratio.
 
+* Timings
+
+Each number is the time for 2.18.8 divided by the time for 2.19.0.
+All 28 comparisons favour 2.19.0 in both process orders on this
+machine. The [[file:summary.csv][CSV]] gives the milliseconds for each version and the two
+ratios by order. The combined ratio divides the two mean times.
+
+| Interface | FP64 | Dot2 | Ozaki-I | Ozaki-II |
+|-----------+------+------+---------+----------|
+| CLI | 1.326 | 1.312 | 2.662 | 1.222 |
+| Fortran | 1.418 | 1.356 | 2.789 | 1.402 |
+| Julia | 1.474 | 1.648 | 2.734 | 1.476 |
+| Lua | 1.031 | 1.044 | 2.122 | 1.370 |
+| Python | 2.400 | 2.301 | 4.034 | 2.064 |
+| R | 1.421 | 1.395 | 2.687 | 1.443 |
+| Rust | 1.413 | 1.455 | 2.875 | 1.413 |
+
+The [[file:../../../scripts/summarize_binding_revisions.py][summary script]] checks the file digests, worker statistics, order
+ratios and labels against the archived reference. Run it from the
+repository root with Python 3.12. Without =--check= it writes the CSV
+to standard output.
+
+#+begin_src sh
+python scripts/summarize_binding_revisions.py --check
+#+end_src
+
+#+begin_example
+28 comparisons verified
+#+end_example
+
 * Reading the raw records
 
 The [[file:abba/][A-B-B-A]] and [[file:baab/][B-A-A-B]] records contain the five times in

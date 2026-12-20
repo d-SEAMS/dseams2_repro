@@ -198,6 +198,12 @@ call and the numerical spread for each operation. The
 [[file:results/reference/zen5-rgsafemath-v090/paired/README.org][Zen 5 comparison for 2.19.0]] includes the input hashes, four raw
 runs, per-kernel timings, and the command to verify the tables.
 
+The [[file:results/reference/zen5-binding-revisions-219/README.org][binding comparison]] measures 2.18.8 and 2.19.0 in both run
+orders. It includes the raw samples, ratios for four products and
+checks against the ordered labels for each interface. Use
+=python scripts/summarize_binding_revisions.py --check= at the
+repository root. A matching archive prints =28 comparisons verified=.
+
 * Quick start (exclusive Slurm node)
 
 =scripts/elja_submit.sh= is the Slurm driver for the measurement DAG in
