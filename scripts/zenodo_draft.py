@@ -118,12 +118,12 @@ def metadata(version: str) -> dict:
                     "scheme": "url",
                 },
                 {
-                    "identifier": "https://github.com/d-SEAMS/seams-core/releases/tag/v2.18.8",
+                    "identifier": "https://github.com/d-SEAMS/seams-core/releases/tag/v2.19.0",
                     "relation": "references",
                     "scheme": "url",
                 },
                 {
-                    "identifier": "https://github.com/OmniPotentRPC/rgsafemath/releases/tag/v0.8.0",
+                    "identifier": "https://github.com/OmniPotentRPC/rgsafemath/releases/tag/v0.9.0",
                     "relation": "references",
                     "scheme": "url",
                 },
@@ -144,7 +144,7 @@ def main(argv=None):
     archive = pathlib.Path(argv[0])
     if not archive.is_file():
         raise SystemExit(f"missing archive {archive}")
-    version = os.environ.get("ZENODO_VERSION", "2.9.0")
+    version = os.environ.get("ZENODO_VERSION", "2.10.0")
     tok = token()
     status, drafts = request(
         "GET",

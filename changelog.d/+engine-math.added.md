@@ -2,5 +2,7 @@ A common C++ benchmark measures CHILL+ rows and compressed neighbour
 graphs, Steinhardt order parameters, orientation products, matrix
 multiplication and finite means across two engine builds. The paired
 runner checks input digests, per-frame labels and repeated samples.
+The Zen 5 reference includes four runs split between the 2.19.0 engine
+and its baseline across 22 trajectories, plus two isolated kernel fixtures.
 The binding workflow compares rgsafemath 0.9.0 with an explicit control
 and checks the reproducible product in fresh processes.
