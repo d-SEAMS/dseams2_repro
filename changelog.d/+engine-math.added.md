@@ -9,4 +9,4 @@ and checks the reproducible product in fresh processes. It compares the
 CLI and six bindings atom by atom on a common published CHILL+ calculation.
 Both summary commands accept `--check` to verify an archive in place.
 The three-build report checks individual timings, matrix sizes, label
-order, cancellation residuals and the test and loader logs.
+order, cancellation residuals, test records and loader logs.
