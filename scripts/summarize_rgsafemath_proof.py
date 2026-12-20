@@ -24,6 +24,7 @@ STRESS_CASES = (
     "hard_cancel_cascade",
 )
 STRESS_SIZES = (65536, 1000000)
+GEMM_SIZES = (32, 64, 128, 256, 512)
 
 
 def validate_stress(rows):
@@ -63,6 +64,30 @@ def validate_stress(rows):
             raise ValueError(f"{key}: stress error differs from the computed residual")
         by_key[key].append(row)
     return by_key
+
+
+def validate_synthetic(sample):
+    """Check the dimensions and individual measurements used in the report."""
+    rows = sample["synthetic_gemm"]
+    if tuple(row["n"] for row in rows) != (*GEMM_SIZES, 14):
+        raise ValueError("expected the ordered GEMM sizes and length-14 dots")
+    reductions = sample["reductions"]
+    if reductions["n"] != 65536:
+        raise ValueError("unexpected reduction size")
+
+    def check_times(row, modes):
+        for mode in modes:
+            time = row.get(mode + "_median_ms", 0)
+            if not math.isfinite(time) or time <= 0:
+                raise ValueError(f"invalid {mode} timing at size {row['n']}")
+
+    for row in rows[:-1]:
+        check_times(row, ("fp64", "ozaki2"))
+        error = row["max_abs_vs_fp64"]
+        if not math.isfinite(error) or error < 0:
+            raise ValueError(f"invalid GEMM error at size {row['n']}")
+    check_times(rows[-1], ("fp64", "dot2", "ozaki1", "ozaki2"))
+    check_times(reductions, ("left", "pairwise", "neumaier", "repro"))
 
 
 def validate_trials(runs):
@@ -226,6 +251,9 @@ def main() -> int:
             ]
 
     validation = validate_trials(runs)
+    for samples in runs.values():
+        for sample in samples:
+            validate_synthetic(sample)
 
     def m_avg(b, t, fn):
         return statistics.mean(fn(d) for d in runs[(b, t)])
@@ -315,7 +343,7 @@ def main() -> int:
             summary["part1"]["bench_ozaki"].append(entry)
             summary["bench_ozaki"].append(entry)
 
-        for idx, n in enumerate((32, 64, 128, 256, 512)):
+        for idx, n in enumerate(GEMM_SIZES):
             off_v = m_avg("off", t, lambda d, i=idx: d["synthetic_gemm"][i]["ozaki2_median_ms"])
             v60_v = m_avg("v060", t, lambda d, i=idx: d["synthetic_gemm"][i]["ozaki2_median_ms"])
             lat_v = m_avg("latest", t, lambda d, i=idx: d["synthetic_gemm"][i]["ozaki2_median_ms"])
