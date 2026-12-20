@@ -104,6 +104,22 @@ engine; =manifest= records what ran.
 
 * Engine arithmetic and binding checks
 
+To check the stored measurements on Linux, run the following task
+from the repository root.
+
+#+begin_src sh
+pixi run verify-arithmetic
+#+end_src
+
+The [[file:scripts/verify_arithmetic.sh][verification script]] checks the SHA-256 manifests and recalculates
+the engine reports and binding tables from the raw runs. It leaves
+the archives unchanged. The output lists the backends, the thread
+counts and the agreement of the published CHILL+ labels. Each
+comparison of 2.18.8 and 2.19.0 prints =28 comparisons verified=,
+once for the original run and once for the independent repeat.
+These checks use recorded timings. To measure a different machine,
+build the sources and run the arithmetic workflow described below.
+
 The separate numerical comparison reads [[file:config/rgsafemath_proof.yaml][the arithmetic configuration]].
 The engine, Python, Lua, Rust, Fortran and R checkouts use their signed
 =v2.19.0= tags. Julia uses the matching release commit. The workflow
