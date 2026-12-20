@@ -42,7 +42,7 @@ fixtures. The largest absolute difference in the numeric checksums
 was 1.82e-12. These results apply to the measured trajectories.
 
 The two kernel fixtures are =nucleation_three= and =mW_cubic=, in
-that order. The fused FP64 kernel ran 1.54 and 1.81 times as fast.
+that order. The fused FP64 kernel ran 1.53 and 1.81 times as fast.
 With Dot2 selected, the ratios were 1.22 and 1.30. The fused path
 in A uses ordinary products for that setting. B compensates the bond
 products. The 48 by 64 by 48 matrix product uses Dot2 in both builds
