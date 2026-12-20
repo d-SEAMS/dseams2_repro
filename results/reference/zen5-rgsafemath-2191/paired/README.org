@@ -1,0 +1,67 @@
+#+TITLE: Engine measurements for 2.19.1 on one Zen 5 core
+#+FILETAGS: :dseams:rgsafemath:benchmarks:
+#+DATE: 2026-12-20
+#+DESCRIPTION: Timings and per-particle checks for the 2.18.8 sources and the 2.19.1 release.
+
+* How the two builds compare
+
+Job 53832 compared =c8bfae8b8= (A) with =58013e6e3= (B). A differs
+from =v2.18.8= only in =CHANGELOG.md= and a test of the changelog
+format. B is the version commit for 2.19.1. Both builds used GCC 15.2
+from EESSI 2026.06 with native CPU instructions. The processor has
+AVX-512 VNNI and lacks AMX.
+
+The four runs followed A-B-B-A. Each file contributed the median of
+11 measurements following one untimed call. The table sums the file
+medians in each run and averages the two totals for each build. The
+four reductions at the foot of the table are separate measurements.
+A/B above one means the operation ran faster in B.
+
+| Operation | A (ms) | B (ms) | A/B |
+|-----------+--------+--------+-----|
+| =chill_plus_dot2= | 19.544 | 5.5912 | 3.495 |
+| =chill_plus_fp64= | 7.1076 | 4.6273 | 1.536 |
+| =chill_plus_ozaki-i= | 143.96 | 32.499 | 4.430 |
+| =chill_plus_ozaki-ii= | 27.153 | 10.837 | 2.505 |
+| =knn4= | 36.339 | 9.6803 | 3.754 |
+| =rdf= | 986.07 | 723.48 | 1.363 |
+| =steinhardt_q3_q12_fp64= | 9.9958 | 9.2650 | 1.079 |
+| =steinhardt_q3_q12_ozaki1= | 64.684 | 38.099 | 1.698 |
+| =steinhardt_q3_q12_pairwise= | 21.672 | 11.341 | 1.911 |
+| =left= | 0.031284 | 0.031790 | 0.984 |
+| =pairwise= | 0.023449 | 0.023394 | 1.002 |
+| =neumaier= | 0.0073890 | 0.0074485 | 0.992 |
+| =repro= | 0.12209 | 0.12174 | 1.003 |
+
+On 22 inputs with 498 frames and 315,659 particle observations the
+four products yielded the same CHILL+ labels in particle order.
+The digest of the label records is
+=d3c0baaea72bf52402484dbbb9eb83ec1122951d405d9dbf493dbe92fb49b49a=.
+The separate row, compressed and fused kernels also agreed on both
+fixtures. The largest absolute difference in the numeric checksums
+was 1.82e-12. These results apply to the measured trajectories.
+
+The two kernel fixtures are =nucleation_three= and =mW_cubic=, in
+that order. The fused FP64 kernel ran 1.54 and 1.81 times as fast.
+With Dot2 selected, the ratios were 1.22 and 1.30. The fused path
+in A uses ordinary products for that setting. B compensates the bond
+products. The 48 by 64 by 48 matrix product uses Dot2 in both builds
+and ran 12.41 and 11.53 times as fast.
+
+* Inspecting the measurements
+
+The [[file:corpus][JSON runs]] contain histograms and per-frame hashes. The [[file:kernels][kernel tables]]
+record the isolated timings and label checks. The following command
+checks both sets against the [[file:summary.json][stored summary]]. It exits silently on a match.
+
+#+begin_src sh
+data=results/reference/zen5-rgsafemath-2191/paired
+uv run --no-project --python 3.12 python scripts/summarize_engine_math.py \
+    "$data/corpus" "$data/kernels" --candidate candidate \
+    --baseline-ref c8bfae8b8a5c8b7971c72b4bc806aa8df9df1efd \
+    --candidate-ref 58013e6e3796890e6974c7be4d2a840f21928eb8 \
+    --output "$data/summary.json" --check
+#+end_src
+
+For a new run, see [[file:../../../../README.org::*Comparing two engine revisions][Comparing two engine revisions]]. Use
+[[file:inputs.sha256][the input manifest]] to check both =input/traj= directories.
