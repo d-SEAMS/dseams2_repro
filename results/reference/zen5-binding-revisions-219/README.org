@@ -1,0 +1,68 @@
+#+TITLE: CHILL and CHILL+ through the CLI and six bindings
+#+OPTIONS: toc:nil num:nil
+
+* What changed
+
+A uses the 2.18.8 sources with rgsafemath 0.8.0. B uses the 2.19.0
+sources with rgsafemath 0.9.0. The engine, binding and arithmetic
+library change together. The [[file:../zen5-rgsafemath-v090/README.org][backend comparison]] instead holds the
+engine at 2.19.0. These experiments answer different questions.
+
+Jobs 53437 and 53452 ran on a Zen 5 core. Each used one OpenMP thread,
+~OMP_PLACES=cores~, ~OMP_PROC_BIND=close~ and ~SEAMS_SUM=repro~.
+A worker process warms up once and measures five calls. The four
+processes in each JSON file follow the order in the directory name.
+The second job also reversed the order of the interfaces and products.
+Both versions support FP64, Dot2, Ozaki-I and Ozaki-II. Only 2.19.0
+has the reproducible product, so it has no paired speed ratio.
+
+* Reading the raw records
+
+The [[file:abba/][A-B-B-A]] and [[file:baab/][B-A-A-B]] records contain the five times in
+milliseconds, their median and mean, the timed classification and a
+separate set of hashes under =published_chill_plus=. The comparison
+uses the mean of the four process medians for each version. Each
+record preserves the worker's own digest format.
+
+| Interface | Timed work | Observations per call |
+|-----------+------------+-----------------------|
+| CLI | CHILL+ on two files, including process launch and I/O | 24,576 |
+| Python and R | OVITO CHILL+ | 12,288 |
+| Lua | Published CHILL+ | 12,288 |
+| Rust, Fortran and Julia | CHILL | 12,288 |
+
+Compare versions within a row. Timed counts can differ between rows.
+All seven workers also run published CHILL+ outside the timer on the
+same three frames. These frame hashes can be compared across rows.
+All 224 timed processes agree with the ordered labels and the
+corresponding worker's counts in the [[https://github.com/d-SEAMS/dseams2_repro/tree/v2.10.0/results/reference/zen5-rgsafemath-v090/bindings][signed reference]].
+
+* Source and loader checks
+
+The engine baseline is =c8bfae8b8=. Its only differences from
+=v2.18.8= are the changelog and a changelog test. The candidate is
+=v2.19.0=. Both use GCC 15.2.0, the same optimization settings and the
+same inputs. Use the [[https://github.com/d-SEAMS/dseams2_repro/tree/v2.10.0/scripts][v2.10.0 workers]] with each version of the
+corresponding binding. The Julia candidate is the release commit
+=23dad764f= in Dseams.jl. The other candidate bindings use =v2.19.0=.
+All six baselines use =v2.18.8=.
+
+Build the two versions in separate prefixes, including the language
+extensions. Check loaded paths in an untimed process for each
+interface and version. A library search path alone can leave an
+extension linked to its build prefix. The dynamic loaders resolved
+=libyodaLib.so= in the selected prefix. The Lua modules include their
+own statically linked engine. Their module and linkcell paths were
+checked against the corresponding build.
+
+The fixtures are in =input/traj= in the engine tag. All workers
+read three frames of =nucleation_three.lammpstrj= with atom type 1.
+The CLI also reads three frames of =cubic-real-7.fixture.lammpstrj=.
+
+| File | SHA-256 |
+|------+---------|
+| =nucleation_three.lammpstrj= | =24360775fe51fb24109dc50b457c7c7abad35c77ea159ed3b953e2c8f10ffdca= |
+| =cubic-real-7.fixture.lammpstrj= | =badbf50dcb1da7472b77933e2df7d2432298c042e6ad7907d951895b64c79f75= |
+
+From this directory, =sha256sum -c SHA256SUMS= checks all fourteen
+records. Each line ends in =OK= for a matching file.

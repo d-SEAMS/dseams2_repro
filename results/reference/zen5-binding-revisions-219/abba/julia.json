@@ -1,0 +1,566 @@
+{
+  "fp64": {
+    "abba": [
+      {
+        "median_ms": 32.416319,
+        "mean_ms": 32.328325,
+        "times_ms": [
+          34.11956,
+          31.873042,
+          30.218392,
+          32.416319,
+          33.01431
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 20.288355,
+        "mean_ms": 20.58694,
+        "times_ms": [
+          20.074271,
+          20.209837,
+          20.288355,
+          21.001374,
+          21.360863
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 21.789133,
+        "mean_ms": 21.226046,
+        "times_ms": [
+          20.073008,
+          21.894593,
+          20.148842,
+          21.789133,
+          22.224656
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 34.147933,
+        "mean_ms": 34.409666,
+        "times_ms": [
+          34.836134,
+          34.95018,
+          34.109481,
+          34.004603,
+          34.147933
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.581944530529009
+  },
+  "dot2": {
+    "abba": [
+      {
+        "median_ms": 41.013977,
+        "mean_ms": 42.159966,
+        "times_ms": [
+          41.013977,
+          45.746907,
+          44.947015,
+          40.038853,
+          39.053079
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 20.679245,
+        "mean_ms": 21.001482,
+        "times_ms": [
+          22.37482,
+          21.17438,
+          20.410035,
+          20.368928,
+          20.679245
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 20.820261,
+        "mean_ms": 20.836377,
+        "times_ms": [
+          20.924258,
+          20.51826,
+          20.820261,
+          20.727345,
+          21.191763
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 36.572858,
+        "mean_ms": 37.664984,
+        "times_ms": [
+          36.084435,
+          36.454566,
+          37.430651,
+          36.572858,
+          41.78241
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.8695845439702343
+  },
+  "ozaki-i": {
+    "abba": [
+      {
+        "median_ms": 92.836413,
+        "mean_ms": 92.979946,
+        "times_ms": [
+          93.091785,
+          90.072506,
+          88.69993,
+          100.199096,
+          92.836413
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 31.705274,
+        "mean_ms": 32.024361,
+        "times_ms": [
+          31.704362,
+          31.705274,
+          31.527037,
+          32.026371,
+          33.158763
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 31.668925,
+        "mean_ms": 31.588527,
+        "times_ms": [
+          31.68708,
+          31.668925,
+          31.834929,
+          31.465521,
+          31.286182
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 90.108895,
+        "mean_ms": 90.039987,
+        "times_ms": [
+          88.925597,
+          90.696967,
+          89.923204,
+          90.54527,
+          90.108895
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 2.8867474601138547
+  },
+  "ozaki-ii": {
+    "abba": [
+      {
+        "median_ms": 33.767554,
+        "mean_ms": 33.793782,
+        "times_ms": [
+          33.767554,
+          34.456948,
+          33.831074,
+          33.533061,
+          33.380271
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 23.837396,
+        "mean_ms": 24.096853,
+        "times_ms": [
+          24.393618,
+          24.749371,
+          23.826977,
+          23.676903,
+          23.837396
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 23.257269,
+        "mean_ms": 23.572521,
+        "times_ms": [
+          24.351087,
+          22.954407,
+          23.257269,
+          22.837416,
+          24.462428
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 36.63676,
+        "mean_ms": 36.552196,
+        "times_ms": [
+          36.63676,
+          36.247654,
+          37.859872,
+          37.109804,
+          34.906889
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 145,
+          "hexagonal": 71,
+          "interfacial": 841,
+          "water": 11231
+        },
+        "labels_sha256": "f735dcb111ec3b03be7b56d19909b020f0374fec4dd8504266a2315c4c64d9b8",
+        "extra": {
+          "julia_version": "1.12.2"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.4949530695249664
+  }
+}

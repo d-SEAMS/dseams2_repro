@@ -1,0 +1,614 @@
+{
+  "fp64": {
+    "abba": [
+      {
+        "median_ms": 103.47453970462084,
+        "mean_ms": 106.14179950207472,
+        "times_ms": [
+          126.6611348837614,
+          95.2669195830822,
+          100.74332542717457,
+          103.47453970462084,
+          104.56307791173458
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 72.58733175694942,
+        "mean_ms": 71.43347784876823,
+        "times_ms": [
+          77.60609220713377,
+          77.28393282741308,
+          69.7204302996397,
+          59.96960215270519,
+          72.58733175694942
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 60.79579330980778,
+        "mean_ms": 63.897714018821716,
+        "times_ms": [
+          62.59343400597572,
+          59.04488358646631,
+          57.78214521706104,
+          79.27231397479773,
+          60.79579330980778
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 76.66081562638283,
+        "mean_ms": 76.87368970364332,
+        "times_ms": [
+          76.66081562638283,
+          77.57378090173006,
+          74.55877028405666,
+          74.62277170270681,
+          80.95231000334024
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.3505108329171875
+  },
+  "dot2": {
+    "abba": [
+      {
+        "median_ms": 95.38024291396141,
+        "mean_ms": 93.028181232512,
+        "times_ms": [
+          102.48820390552282,
+          95.38024291396141,
+          88.9037661254406,
+          80.03268111497164,
+          98.33601210266352
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 75.56482218205929,
+        "mean_ms": 75.91383028775454,
+        "times_ms": [
+          77.64102891087532,
+          84.16470419615507,
+          75.56482218205929,
+          67.68325809389353,
+          74.51533805578947
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 66.8071610853076,
+        "mean_ms": 71.35695889592171,
+        "times_ms": [
+          65.98938535898924,
+          63.03368601948023,
+          66.8071610853076,
+          79.62745428085327,
+          81.3271077349782
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 96.92575596272945,
+        "mean_ms": 92.50495973974466,
+        "times_ms": [
+          96.92575596272945,
+          100.52183642983437,
+          97.18443360179663,
+          82.48614985495806,
+          85.40662284940481
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.3507292267998445
+  },
+  "ozaki-i": {
+    "abba": [
+      {
+        "median_ms": 332.63165317475796,
+        "mean_ms": 297.73964267224073,
+        "times_ms": [
+          335.308825597167,
+          332.63165317475796,
+          333.410294726491,
+          269.27787251770496,
+          218.06956734508276
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 86.68347634375095,
+        "mean_ms": 96.7906940728426,
+        "times_ms": [
+          86.18681784719229,
+          86.68347634375095,
+          85.87354607880116,
+          96.47407196462154,
+          128.73555812984705
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 111.8862358853221,
+        "mean_ms": 112.1781937777996,
+        "times_ms": [
+          109.7233947366476,
+          111.8862358853221,
+          113.69935423135757,
+          116.8493116274476,
+          108.73267240822315
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 215.2957720682025,
+        "mean_ms": 231.6382136195898,
+        "times_ms": [
+          297.3169032484293,
+          212.05137763172388,
+          214.63714633136988,
+          215.2957720682025,
+          218.88986881822348
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 2.7593705963116015
+  },
+  "ozaki-ii": {
+    "abba": [
+      {
+        "median_ms": 84.46654584258795,
+        "mean_ms": 89.10311758518219,
+        "times_ms": [
+          86.07725147157907,
+          84.206304512918,
+          82.11339637637138,
+          84.46654584258795,
+          108.65208972245455
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 78.40328011661768,
+        "mean_ms": 77.15812921524048,
+        "times_ms": [
+          78.40328011661768,
+          84.49271507561207,
+          84.58985760807991,
+          73.26780911535025,
+          65.03698416054249
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 66.36838149279356,
+        "mean_ms": 66.98719002306461,
+        "times_ms": [
+          66.24322477728128,
+          68.86721681803465,
+          65.95046259462833,
+          67.50666443258524,
+          66.36838149279356
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 87.51911763101816,
+        "mean_ms": 87.43759002536535,
+        "times_ms": [
+          88.17096054553986,
+          86.35580819100142,
+          86.90346404910088,
+          87.51911763101816,
+          88.23859971016645
+        ],
+        "total_atoms": 24576,
+        "counts": {
+          "clathrate": 53,
+          "cubic": 12431,
+          "hexagonal": 167,
+          "interClathrate": 431,
+          "interfacial": 1431,
+          "water": 10063
+        },
+        "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+        "extra": {
+          "flag": "--features",
+          "rgsafemath_enabled": true
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.1879787906117791
+  }
+}

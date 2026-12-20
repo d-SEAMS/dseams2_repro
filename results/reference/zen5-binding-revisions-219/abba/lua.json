@@ -1,0 +1,598 @@
+{
+  "fp64": {
+    "abba": [
+      {
+        "median_ms": 29.976,
+        "mean_ms": 30.0916,
+        "times_ms": [
+          29.799,
+          29.891,
+          29.976,
+          30.314,
+          30.478
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 29.079,
+        "mean_ms": 29.1138,
+        "times_ms": [
+          28.884,
+          29.032,
+          29.079,
+          29.152,
+          29.422
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 29.15,
+        "mean_ms": 29.1442,
+        "times_ms": [
+          28.888,
+          29.055,
+          29.15,
+          29.208,
+          29.42
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 30.267,
+        "mean_ms": 30.209,
+        "times_ms": [
+          29.832,
+          30.0,
+          30.267,
+          30.391,
+          30.555
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.034587576637071
+  },
+  "dot2": {
+    "abba": [
+      {
+        "median_ms": 30.939,
+        "mean_ms": 30.9464,
+        "times_ms": [
+          30.674,
+          30.926,
+          30.939,
+          31.085,
+          31.108
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 29.642,
+        "mean_ms": 29.3682,
+        "times_ms": [
+          28.595,
+          29.014,
+          29.642,
+          29.761,
+          29.829
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 29.475,
+        "mean_ms": 29.5074,
+        "times_ms": [
+          28.967,
+          29.238,
+          29.475,
+          29.769,
+          30.088
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 30.464,
+        "mean_ms": 31.268,
+        "times_ms": [
+          30.274,
+          30.398,
+          30.464,
+          30.573,
+          34.631
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.038669079960079
+  },
+  "ozaki-i": {
+    "abba": [
+      {
+        "median_ms": 86.992,
+        "mean_ms": 87.7348,
+        "times_ms": [
+          86.203,
+          86.851,
+          86.992,
+          88.497,
+          90.131
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 42.747,
+        "mean_ms": 42.6276,
+        "times_ms": [
+          41.597,
+          42.744,
+          42.747,
+          42.968,
+          43.082
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 43.355,
+        "mean_ms": 43.3914,
+        "times_ms": [
+          42.907,
+          43.348,
+          43.355,
+          43.543,
+          43.804
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 96.985,
+        "mean_ms": 96.6674,
+        "times_ms": [
+          95.245,
+          96.407,
+          96.985,
+          97.225,
+          97.475
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 2.136733176929688
+  },
+  "ozaki-ii": {
+    "abba": [
+      {
+        "median_ms": 47.215,
+        "mean_ms": 47.3178,
+        "times_ms": [
+          46.979,
+          47.208,
+          47.215,
+          47.518,
+          47.669
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 33.884,
+        "mean_ms": 33.8214,
+        "times_ms": [
+          33.281,
+          33.506,
+          33.884,
+          34.035,
+          34.401
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 32.859,
+        "mean_ms": 32.8648,
+        "times_ms": [
+          32.612,
+          32.742,
+          32.859,
+          32.861,
+          33.25
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 43.854,
+        "mean_ms": 45.2018,
+        "times_ms": [
+          43.387,
+          43.574,
+          43.854,
+          44.764,
+          50.43
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "clathrate": 52,
+          "cubic": 141,
+          "hexagonal": 191,
+          "interClathrate": 430,
+          "interfacial": 695,
+          "water": 10779
+        },
+        "labels_sha256": "fnv1a64:c34b2599f39c39a3",
+        "extra": {
+          "lua_version": "Lua 5.4"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 1.3644726787827939
+  }
+}
