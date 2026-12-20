@@ -2,9 +2,44 @@
 
 import copy
 import math
+import tempfile
 import unittest
+from pathlib import Path
 
+from run_binding_revisions import check_loader
 from summarize_binding_revisions import VERSIONS, compare
+
+
+class LoaderChecks(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.logs = Path(directory.name)
+        self.lib = self.logs / "build prefix" / "lib"
+
+    def test_missing_trace(self):
+        with self.assertRaisesRegex(ValueError, "expected"):
+            check_loader(self.logs, "a", self.lib, False)
+
+    def test_loaded_engine_and_search_paths(self):
+        (self.logs / "a.1").write_text(
+            "1: trying file=/other/libyodaLib.so\n"
+            f"1: calling init: {self.lib}/libyodaLib.so.2\n"
+            f"1: calling init: {self.lib}/libyodaLib.so\n"
+        )
+        check_loader(self.logs, "a", self.lib, False)
+        (self.logs / "a.2").write_text(f"2: calling init: {self.lib}-other/libseams.so\n")
+        with self.assertRaisesRegex(ValueError, "observed"):
+            check_loader(self.logs, "a", self.lib, False)
+
+    def test_lua_requires_its_module_and_linkcell(self):
+        (self.logs / "b.1").write_text(f"1: calling init: {self.lib}/dseams_core.so\n")
+        with self.assertRaisesRegex(ValueError, "liblinkcell_eh"):
+            check_loader(self.logs, "b", self.lib, True)
+        (self.logs / "b.2").write_text(
+            f"2: calling init: {self.lib}/subprojects/linkcell/liblinkcell_eh.so\n"
+        )
+        check_loader(self.logs, "b", self.lib, True)
 
 
 class BindingRevisions(unittest.TestCase):
