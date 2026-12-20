@@ -70,6 +70,37 @@ def validate_binding(data, require_repro):
             raise ValueError(f"{mode}: invalid binding timing")
 
 
+def compare_published(bindings, names, nframes):
+    """Require identical published CHILL+ labels for the configured fixture."""
+    if nframes < 1 or not names:
+        raise ValueError("specify the shared fixture size and bindings")
+    reference = None
+    products = None
+    for name in names:
+        data = bindings.get(name)
+        if not data or data.get("status") != "ok":
+            raise ValueError(f"{name}: missing binding result")
+        modes = data["modes"]
+        if products is None:
+            products = set(modes)
+        if "fp64" not in modes or set(modes) != products or "repro" not in data:
+            raise ValueError(f"{name}: inconsistent product set")
+        for product, report in [*modes.items(), ("repro", data["repro"])]:
+            key = f"{name}/{product}"
+            observed = report.get("published_chill_plus", {})
+            sizes = observed.get("frame_sizes", [])
+            hashes = observed.get("frame_sha256", [])
+            if len(sizes) != nframes or len(hashes) != nframes or any(n <= 0 for n in sizes):
+                raise ValueError(f"{key}: incomplete published CHILL+ frames")
+            if name != "cli" and sum(sizes) != report["total_atoms"]:
+                raise ValueError(f"{key}: incomplete published CHILL+ labels")
+            if reference is None:
+                reference = observed
+            elif observed != reference:
+                raise ValueError(f"{key}: published CHILL+ differs from {names[0]}/fp64")
+    return {"bindings": names, "products": sorted(products | {"repro"}), **reference}
+
+
 def check_eb_clean(path: Path) -> bool:
     if not path.is_file():
         return False
@@ -88,6 +119,8 @@ def main() -> int:
     )
     parser.add_argument("--no-bindings", action="store_true", help="Ignore binding artifacts")
     parser.add_argument("--require-repro", action="store_true", help="Require the unpaired product check")
+    parser.add_argument("--compare-published", nargs="+", help="Bindings sharing the CLI fixture")
+    parser.add_argument("--published-frames", type=int, default=0)
     args = parser.parse_args()
 
     latest_label = args.latest_label
@@ -356,6 +389,12 @@ def main() -> int:
                     ms = statistics.mean(data["repro"]["latest_ms"])
                     print(f"{lang:24s} {'repro':10s} {'EXACT':>7s} {'-':>10s}"
                           f" {ms:11.3f} {'-':>9s} {eb_clean:>10s}")
+
+    if args.compare_published:
+        proof = compare_published(summary["part2_bindings"], args.compare_published, args.published_frames)
+        summary["published_chill_plus"] = proof
+        print(f"Published CHILL+ matched across {', '.join(proof['bindings'])} "
+              f"for {sum(proof['frame_sizes'])} particles in {len(proof['frame_sizes'])} frames.")
 
     (res / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return 0

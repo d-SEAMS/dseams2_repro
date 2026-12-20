@@ -1446,7 +1446,11 @@ rule summarize_proof:
         threads_arg=" ".join(str(t) for t in THREADS_LIST),
         bindings_dir=lambda wc, output: os.path.join(os.path.dirname(output.json_out), "bindings"),
         latest_ref=RGSM_LATEST_REF,
-        binding_flags="--require-repro" if ENABLE_BINDINGS else "--no-bindings",
+        binding_flags=(
+            f"--require-repro --published-frames {BINDING_FIXTURE_FRAMES} "
+            "--compare-published cli python lua rust fortran r"
+            + (" julia" if ENABLE_JULIA else "")
+        ) if ENABLE_BINDINGS else "--no-bindings",
     threads: 1
     resources:
         mem_mb=1024,
