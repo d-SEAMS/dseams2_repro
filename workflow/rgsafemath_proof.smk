@@ -691,6 +691,7 @@ rule bench_binding_cli:
         seams_core=SEAMS_CORE,
         fix1=BINDING_FIXTURE,
         n1=BINDING_FIXTURE_FRAMES,
+        atom_type=BINDING_FIXTURE_TYPE,
         fix2=PLUMED_FIXTURE,
         n2=PLUMED_FIXTURE_FRAMES,
         reps=BINDING_REPS,
@@ -713,9 +714,9 @@ rule bench_binding_cli:
           FIX1="{params.seams_core}/{params.fix1}"
           FIX2="{params.seams_core}/{params.fix2}"
           OFF_CMD=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' \
-              python3 "{input.worker}" "{input.off_cli}" off "$FIX1" "{params.n1}" "$FIX2" "{params.n2}" "{params.reps}")
+              python3 "{input.worker}" "{input.off_cli}" off "$FIX1" "{params.n1}" "$FIX2" "{params.n2}" "{params.reps}" "{params.atom_type}")
           LAT_CMD=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' \
-              python3 "{input.worker}" "{input.latest_cli}" latest "$FIX1" "{params.n1}" "$FIX2" "{params.n2}" "{params.reps}")
+              python3 "{input.worker}" "{input.latest_cli}" latest "$FIX1" "{params.n1}" "$FIX2" "{params.n2}" "{params.reps}" "{params.atom_type}")
 
           python3 "{input.harness}" \
               --binding cli --language "CLI (seams)" \

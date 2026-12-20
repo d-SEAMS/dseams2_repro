@@ -10,6 +10,7 @@ import re
 import statistics
 import subprocess
 import sys
+import tempfile
 import time
 
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
@@ -106,17 +107,47 @@ def run_corpus_once(seams_bin: str, fixtures: list[tuple[str, int, int]]) -> dic
     return {"digest": digest, "counts": agg_counts, "total_atoms": total_atoms}
 
 
+def published_frames(lines):
+    """Read the integer seams_label column of a serial per-atom dump."""
+    count = None
+    for line in lines:
+        if line.startswith("ITEM: NUMBER OF ATOMS"):
+            count = int(next(lines))
+        elif line.startswith("ITEM: ATOMS"):
+            if not count or count < 0:
+                raise ValueError("missing particle count")
+            column = line.split()[2:].index("label")
+            yield "".join(next(lines).split()[column] for _ in range(count))
+            count = None
+
+
+def print_published(seams_bin: str, fixture: tuple[str, int, int]) -> None:
+    path, nframes, atom_type = fixture
+    with tempfile.NamedTemporaryFile(mode="r", encoding="utf-8") as dump:
+        subprocess.run(
+            [seams_bin, "--no-cite", "--frame", "1", "--last", str(nframes),
+             "--jobs", "1", "chill-plus", path, "--cutoff", "3.5", "--type",
+             str(atom_type), "--graph", "cutoff", "--rule", "chill+", "--per-atom", dump.name],
+            stdout=subprocess.DEVNULL, check=True,
+        )
+        frames = list(published_frames(dump))
+    if len(frames) != nframes:
+        raise ValueError(f"Expected {nframes} label vectors, got {len(frames)}")
+    for labels in frames:
+        print("PUBLISHED_CHILL_PLUS", labels)
+
+
 def main() -> int:
-    if len(sys.argv) != 8:
+    if len(sys.argv) not in (8, 9):
         sys.stderr.write(
-            "usage: worker_cli.py <seams_bin> <arm> <fix1> <n1> <fix2> <n2> <reps>\n"
+            "usage: worker_cli.py <seams_bin> <arm> <fix1> <n1> <fix2> <n2> <reps> [atom_type]\n"
         )
         return 2
 
     seams_bin = sys.argv[1]
     arm = sys.argv[2]
     fixtures = [
-        (sys.argv[3], int(sys.argv[4]), 1),
+        (sys.argv[3], int(sys.argv[4]), int(sys.argv[8]) if len(sys.argv) == 9 else 1),
         (sys.argv[5], int(sys.argv[6]), 1),
     ]
     reps = int(sys.argv[7])
@@ -132,6 +163,7 @@ def main() -> int:
             raise RuntimeError("Non-deterministic CLI CHILL+ output within same run")
         times_ms.append((t1 - t0) * 1000.0)
 
+    print_published(seams_bin, fixtures[0])
     print(
         json.dumps(
             {

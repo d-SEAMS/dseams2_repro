@@ -50,7 +50,7 @@ program worker_fortran
     call system_clock(t0)
     call run_once(frames, nframes, atom_type, h1, h2, agg_counts, total_atoms)
     call system_clock(t1)
-    if (h1 /= ref_h1 .or. h2 /= ref_h2) error stop 'Non-deterministic Fortran CHILL+ output'
+    if (h1 /= ref_h1 .or. h2 /= ref_h2) error stop 'Non-deterministic Fortran CHILL output'
     times(r) = real(t1 - t0, real64) * 1000.0_real64 / real(rate, real64)
   end do
 
