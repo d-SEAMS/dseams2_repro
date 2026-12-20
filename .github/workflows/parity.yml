@@ -23,6 +23,7 @@ jobs:
       - name: Check tooling
         run: |
           pixi run test
+          pixi run verify-arithmetic
           pixi run dry-run
 
       - name: Materialize the locked source graph
