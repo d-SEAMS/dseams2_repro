@@ -13,7 +13,7 @@ import statistics
 import struct
 from pathlib import Path
 
-from summarize_engine_math import abba, labels, report_json
+from summarize_engine_math import abba, kernel_timings, labels, report_json
 
 
 STRESS_CASES = (
@@ -68,6 +68,7 @@ def validate_stress(rows):
 def validate_trials(runs):
     """Compare each arm, repetition and thread count by (file, frame)."""
     reference = None
+    schedule = None
     checks = 0
     matches = {}
     permutation = {}
@@ -82,8 +83,12 @@ def validate_trials(runs):
             if not permutation[arm]:
                 raise ValueError(f"{tag}: sum changed under permutation")
             observed = labels(sample)
+            timings = kernel_timings(sample, observed)
+            profile = (sample["reps"], sample["warmup_discarded"], timings.keys())
             if reference is None:
-                reference = observed
+                reference, schedule = observed, profile
+            elif profile != schedule:
+                raise ValueError(f"{tag}: different timing settings or kernel coverage")
             elif reference != observed:
                 raise ValueError(f"{tag}: frame set or classifications changed")
             matches[arm] = len(observed)

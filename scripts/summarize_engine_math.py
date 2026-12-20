@@ -65,6 +65,31 @@ def labels(run):
     return rows
 
 
+def kernel_timings(run, frames):
+    """Index one timing per kernel and trajectory in bench_ozaki."""
+    rows = {}
+    files = {name for name, _ in frames}
+    for row in run["kernels"]:
+        if row["kernel"] == "q6_left_vs_pairwise":
+            continue  # Accuracy diagnostic, without a timer.
+        key = (row["kernel"], row["file"], row["frame"])
+        if key in rows or key[1:] not in frames:
+            raise ValueError(f"unexpected timing {key}")
+        value = row.get("median_ms", 0)
+        low, high = row.get("min_ms", value), row.get("max_ms", value)
+        if not (0 < low <= value <= high and math.isfinite(high)):
+            raise ValueError(f"invalid timing for {key}")
+        rows[key] = value
+    names = {key[0] for key in rows}
+    if not all("chill_plus_" + mode in names for mode in PRODUCTS):
+        raise ValueError("missing CHILL+ timing")
+    for name in names:
+        measured = [file for kernel, file, _ in rows if kernel == name]
+        if len(measured) != len(files) or set(measured) != files:
+            raise ValueError(f"incomplete corpus for {name}")
+    return rows
+
+
 def corpus(runs):
     reference = labels(runs[0])
     meta = {k: runs[0][k] for k in ("threads", "reps", "warmup_discarded")}
@@ -76,18 +101,8 @@ def corpus(runs):
             raise ValueError("frame, particle count, label hash or histogram differs")
         if not run["reductions"]["repro_bit_identical_across_permutations"]:
             raise ValueError("reproducible sum failed the permutation check")
-        rows = {}
-        for row in run["kernels"]:
-            if "median_ms" not in row:
-                continue
-            key = (row["kernel"], row["file"], row["frame"])
-            if key in rows or key[1:] not in reference:
-                raise ValueError(f"unexpected timing {key}")
-            value = float(row["median_ms"])
-            if not math.isfinite(value) or value <= 0:
-                raise ValueError(f"invalid timing for {key}")
-            rows[key] = value
-        if not rows or (totals and rows.keys() != totals[0].keys()):
+        rows = kernel_timings(run, reference)
+        if totals and rows.keys() != totals[0].keys():
             raise ValueError("kernel coverage differs")
         totals.append(rows)
 
@@ -95,11 +110,7 @@ def corpus(runs):
     kernels = {}
     for name in sorted({k[0] for k in totals[0]}):
         keys = sorted(k for k in totals[0] if k[0] == name)
-        if {k[1] for k in keys} != files:
-            raise ValueError(f"incomplete corpus for {name}")
         kernels[name] = abba([math.fsum(run[k] for k in keys) for run in totals])
-    if not all("chill_plus_" + mode in kernels for mode in PRODUCTS):
-        raise ValueError("missing CHILL+ timing")
     canonical = json.dumps(sorted(reference.items()), separators=(",", ":"))
     return {
         **meta,
