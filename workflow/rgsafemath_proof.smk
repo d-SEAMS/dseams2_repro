@@ -526,8 +526,9 @@ rule verify_smooth_cv_asan:
         asan_meson=ASAN_MESON,
     threads: 4
     resources:
-        mem_mb=5120,
-        runtime=10,
+        # The four published frames reach 13.7 GiB without sanitizer metadata.
+        mem_mb=20480,
+        runtime=90,
     shell:
         r"""
         set -euo pipefail

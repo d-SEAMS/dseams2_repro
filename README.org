@@ -129,6 +129,11 @@ The =published_chill_plus= section of =summary.json= gives the size and
 SHA-256 of each frame's label vector. The verifier detects a swap of
 different labels even if all population counts match.
 
+The sanitizer job includes the four published inputs and the exact
+printed ring counts. On Zen 5 the unsanitized 2.19.0 executable reached
+13.7 GiB on those frames. The Slurm profile requests 20 GiB for the
+sanitizer rule, including its shadow memory and build.
+
 Compare timings within each interface. The CLI times two trajectories
 including file I/O. Python and R time the OVITO rule for CHILL+, Lua
 times published CHILL+, and Rust, Fortran and Julia time CHILL. The
