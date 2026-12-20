@@ -129,6 +129,34 @@ the 0.9.0 backend. The installed =seams.pc= must identify the requested
 backend in each build. Historical campaigns in =results/reference/=
 keep the inputs and versions named in their own provenance records.
 
+** Identifying the installed arithmetic
+
+The CLI and each binding read the product and the sum on first use.
+Run each combination in its own process. For example, this command
+selects a compensated dot product and Neumaier summation. It prints
+the settings from the executable. The second command queries the
+library selected by =PKG_CONFIG_PATH=.
+
+#+begin_src sh
+SEAMS_PRODUCT=dot2 SEAMS_SUM=neumaier seams --features | grep -E '^(rgsafemath version|SEAMS_PRODUCT|SEAMS_SUM):'
+pkg-config --variable=rgsafemath_version seams
+#+end_src
+
+For the 0.9.0 build the two commands give the following lines.
+
+#+begin_example
+rgsafemath version: 0.9.0
+SEAMS_PRODUCT: dot2
+SEAMS_SUM: neumaier
+0.9.0
+#+end_example
+
+The control library reports =disabled=. A bundled wheel can contain
+its own engine. Use the binding measurements to check the library
+loaded by each process.
+
+** Comparing the labels
+
 The binding checks run four processes per product in the order control,
 candidate, candidate, control. They check FP64, Dot2 and both Ozaki
 products with reproducible sums. Two additional processes check
