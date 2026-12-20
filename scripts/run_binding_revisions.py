@@ -128,9 +128,7 @@ def worker(name, version, source, candidate):
 
 def measure(name, order, roots, output, versions):
     ref = read_record(BACKENDS, f"bindings/{name}.json", checksums(BACKENDS))["modes"]["fp64"]
-    workers = {
-        arm: worker(name, versions[arm], tree, roots["b"]) for arm, tree in roots.items()
-    }
+    workers = {arm: worker(name, versions[arm], tree, roots["b"]) for arm, tree in roots.items()}
     logs = output / "loaders" / order / name
     logs.mkdir(parents=True)
     for arm, (cmd, env, expected) in workers.items():

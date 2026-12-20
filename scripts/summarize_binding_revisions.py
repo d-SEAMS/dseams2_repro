@@ -88,7 +88,7 @@ def compare(records, reference, interface, product, versions=VERSIONS):
     ratios = []
     for order in ORDERS:
         batch = records[order][product]
-        # The original 2.18.8..2.19.0 archive predates per-batch version stamps.
+        # Only the 2.18.8..2.19.0 archive permits batches without version stamps.
         if batch.get("versions", VERSIONS) != versions:
             raise ValueError(f"{order} has a different release pair")
         medians = {"a": [], "b": []}
