@@ -13,6 +13,7 @@ import statistics
 import struct
 from pathlib import Path
 
+from run_binding_abba import PRODUCTS, SUMS, same_labels
 from summarize_engine_math import abba, kernel_timings, labels, report_json
 
 
@@ -128,13 +129,25 @@ def validate_trials(runs):
     }
 
 
-def validate_binding(data, require_repro, expected_modes=None):
+def validate_binding(data, require_repro, expected_modes=None, require_sums=False):
     """Check all the reported products, including the unpaired repro product."""
     if not data["all_modes_parity"] or not data["modes"]:
         raise ValueError("no matching binding results")
     if expected_modes is not None and set(data["modes"]) != set(expected_modes):
         raise ValueError("binding results do not cover the requested products")
     fp64 = data["modes"]["fp64"]
+    if require_sums or "sum_checks" in data:
+        checks = data.get("sum_checks")
+        if not isinstance(checks, dict) or set(checks) != {*PRODUCTS, "repro"}:
+            raise ValueError("incomplete product set in sum checks")
+        for product, results in checks.items():
+            if not isinstance(results, dict) or set(results) != set(SUMS):
+                raise ValueError(f"{product}: incomplete sum checks")
+            for reduction, result in results.items():
+                if (not isinstance(result, dict)
+                        or not {"labels_sha256", "counts", "total_atoms"} <= result.keys()
+                        or not same_labels(result, fp64)):
+                    raise ValueError(f"{product}/{reduction}: classifications differ from FP64")
     if require_repro and "repro" not in data:
         raise ValueError("missing reproducible product")
     for mode, result in list(data["modes"].items()) + (
@@ -230,6 +243,7 @@ def main() -> int:
     )
     parser.add_argument("--no-bindings", action="store_true", help="Ignore binding artifacts")
     parser.add_argument("--require-repro", action="store_true", help="Require the unpaired product check")
+    parser.add_argument("--require-sums", action="store_true", help="Require all product and sum checks")
     parser.add_argument("--expected-modes", nargs="+", help="Products timed for every binding")
     parser.add_argument("--expected-bindings", nargs="+", help="Require these reports and their test and loader records")
     parser.add_argument("--compare-published", nargs="+", help="Bindings sharing the CLI fixture")
@@ -478,7 +492,7 @@ def main() -> int:
                     reason = data.get("reason", status)
                     print(f"{lang:24s} {'-':10s} {status:>7s} {'-':>10s} {'-':>11s} {'-':>9s} {'skip':>10s}  ({reason})")
                     continue
-                validate_binding(data, args.require_repro, args.expected_modes)
+                validate_binding(data, args.require_repro, args.expected_modes, args.require_sums)
                 eb_clean = "PASS" if data.get("eb_check", {}).get("clean") else "FAIL"
                 eff = data.get("efficacy", {})
                 for mode, mdata in data.get("modes", {}).items():
@@ -501,6 +515,10 @@ def main() -> int:
                     print(f"{lang:24s} {'repro':10s} {'EXACT':>7s} {'-':>10s}"
                           f" {ms:11.3f} {'-':>9s} {eb_clean:>10s}")
 
+    if args.require_sums and not any(
+        x.get("status") == "ok" for x in summary["part2_bindings"].values()
+    ):
+        raise ValueError("no reports for product and sum checks")
     if args.expected_bindings:
         validate_evidence(res, bdir, summary["part2_bindings"], args.expected_bindings)
     if args.compare_published:

@@ -722,7 +722,7 @@ rule bench_binding_cli:
           python3 "{input.harness}" \
               --binding cli --language "CLI (seams)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -811,7 +811,7 @@ rule bench_binding_python:
           python3 "{input.harness}" \
               --binding python --language "Python (PydSEAMSlib)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -970,7 +970,7 @@ EOF
               --binding lua --language "Lua (yodaStruct)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
               --off-env "$OFF_ENV" --latest-env "$LAT_ENV" \
-              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1053,7 +1053,7 @@ rule bench_binding_rust:
           python3 "{input.harness}" \
               --binding rust --language "Rust (dseams-rs)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1135,7 +1135,7 @@ rule bench_binding_fortran:
           python3 "{input.harness}" \
               --binding fortran --language "Fortran (dseams-fortran)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1234,7 +1234,7 @@ rule bench_binding_r:
           python3 "{input.harness}" \
               --binding r --language "R (dseams-r)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1310,7 +1310,7 @@ rule bench_binding_plumed:
           python3 "{input.harness}" \
               --binding plumed --language "PLUMED (dseams-plumed)" \
               --off-cmd "$OFF_CMD" --latest-cmd "$LAT_CMD" \
-              --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+              --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
               --threads "{params.threads}" --eb-check "{output.eb_check}" \
               --out "{output.json_out}"
         }} > "{log}" 2>&1
@@ -1386,7 +1386,7 @@ if ENABLE_JULIA:
                   --binding julia --language "Julia (Dseams.jl)" \
                   --off-cmd "$CMD" --latest-cmd "$CMD" \
                   --off-env "$OFF_ENV" --latest-env "$LAT_ENV" \
-                  --modes {params.modes} --check-repro --sum-mode "{params.sum_mode}" \
+                  --modes {params.modes} --check-repro --check-sums --sum-mode "{params.sum_mode}" \
                   --threads "{params.threads}" --eb-check "{output.eb_check}" \
                   --out "{output.json_out}"
             }} > "{log}" 2>&1
@@ -1438,6 +1438,7 @@ rule summarize_proof:
         binding_checks=active_eb_check_bindings(OUT, ENABLE_BINDINGS, ENABLE_JULIA),
         script="scripts/summarize_rgsafemath_proof.py",
         validation="scripts/summarize_engine_math.py",
+        harness="scripts/run_binding_abba.py",
     output:
         json_out=f"{OUT}/summary.json",
         txt_out=f"{OUT}/summary.txt",
@@ -1452,7 +1453,7 @@ rule summarize_proof:
         binding_flags=(
             f"--expected-modes {' '.join(BINDING_MODES)} "
             f"--expected-bindings {' '.join(active_binding_names(ENABLE_JULIA))} "
-            f"--require-repro --published-frames {BINDING_FIXTURE_FRAMES} "
+            f"--require-repro --require-sums --published-frames {BINDING_FIXTURE_FRAMES} "
             "--compare-published cli python lua rust fortran r"
             + (" julia" if ENABLE_JULIA else "")
         ) if ENABLE_BINDINGS else "--no-bindings",

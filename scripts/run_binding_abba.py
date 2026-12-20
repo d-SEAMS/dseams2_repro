@@ -14,6 +14,10 @@ import sys
 from pathlib import Path
 
 
+PRODUCTS = ("fp64", "dot2", "ozaki-i", "ozaki-ii")
+SUMS = ("left", "pairwise", "neumaier", "repro")
+
+
 def parse_last_json(stdout: str, label: str) -> dict:
     lines = [ln.strip() for ln in stdout.splitlines() if ln.strip()]
     for ln in reversed(lines):
@@ -82,17 +86,23 @@ def main() -> int:
     parser.add_argument("--latest-cmd", required=True, help="JSON list of argv for latest rgsafemath arm")
     parser.add_argument("--off-env", default="{}", help="JSON dict of extra env vars for off arm")
     parser.add_argument("--latest-env", default="{}", help="JSON dict of extra env vars for latest rgsafemath arm")
-    parser.add_argument("--modes", nargs="+", default=["fp64", "dot2", "ozaki-i", "ozaki-ii"])
+    parser.add_argument("--modes", nargs="+", default=PRODUCTS)
     parser.add_argument(
         "--check-repro", action="store_true",
         help="Check the latest engine's reproducible product against the FP64 control",
     )
-    parser.add_argument("--sum-mode", default="repro")
+    parser.add_argument("--sum-mode", choices=SUMS, default="repro")
+    parser.add_argument(
+        "--check-sums", action="store_true",
+        help="Compare all five products and four sums on the enabled engine with the FP64 control",
+    )
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--eb-check", default="")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
 
+    if args.check_sums and not args.check_repro:
+        parser.error("--check-sums requires --check-repro")
     if args.check_repro and "fp64" not in args.modes:
         parser.error("--check-repro requires an fp64 control")
     if "repro" in args.modes:
@@ -113,6 +123,7 @@ def main() -> int:
     }
 
     mode_results = {}
+    observed = {}
     reference = None
     all_modes_parity = True
 
@@ -130,6 +141,7 @@ def main() -> int:
             runs[arm].append(res)
 
         control = runs["off"][0]
+        observed[mode, args.sum_mode] = runs["latest"][0]
         if reference is None:
             reference = control
         arm_parity = all(
@@ -169,6 +181,7 @@ def main() -> int:
         samples = [
             run_worker(latest_cmd, env, f"{args.binding}/repro/latest/r{i}") for i in (1, 2)
         ]
+        observed["repro", "repro"] = samples[0]
         match = all(same_labels(r, mode_results["fp64"]) for r in samples)
         all_modes_parity &= match
         repro = {
@@ -181,6 +194,27 @@ def main() -> int:
 
         if "published_chill_plus" in samples[0]:
             repro["published_chill_plus"] = samples[0]["published_chill_plus"]
+
+    if args.check_sums:
+        # Reuse the measured classifications. Run the other combinations
+        # outside the timed sequence and retain only the label evidence.
+        sum_checks = {}
+        for product in (*PRODUCTS, "repro"):
+            sum_checks[product] = {}
+            for reduction in SUMS:
+                result = observed.get((product, reduction))
+                label = f"{args.binding}/{product}/{reduction}"
+                if result is None:
+                    env = {**latest_env_base, **common_env,
+                           "SEAMS_PRODUCT": product, "SEAMS_SUM": reduction}
+                    result = run_worker(latest_cmd, env, label)
+                if not same_labels(result, mode_results["fp64"]):
+                    sys.stderr.write(f"{label}: classifications differ from FP64\n")
+                    all_modes_parity = False
+                sum_checks[product][reduction] = {
+                    key: result[key] for key in
+                    ("labels_sha256", "counts", "total_atoms", "published_chill_plus") if key in result
+                }
 
     eb_info = check_eb_log(Path(args.eb_check) if args.eb_check else None)
 
@@ -208,6 +242,8 @@ def main() -> int:
 
     if repro is not None:
         payload["repro"] = repro
+    if args.check_sums:
+        payload["sum_checks"] = sum_checks
     out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n", encoding="utf-8")
