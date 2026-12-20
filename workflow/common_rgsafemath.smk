@@ -37,10 +37,14 @@ def all_binding_targets(out_dir, enable_bindings, enable_julia):
     return [f"{out_dir}/bindings/{name}.json" for name in names]
 
 
-def active_eb_check_bindings(out_dir, enable_bindings, enable_julia):
-    if not enable_bindings:
-        return []
+def active_binding_names(enable_julia):
     names = ["cli", "python", "lua", "rust", "fortran", "r", "plumed"]
     if enable_julia:
         names.append("julia")
-    return [f"{out_dir}/bindings/eb_check_{name}.txt" for name in names]
+    return names
+
+
+def active_eb_check_bindings(out_dir, enable_bindings, enable_julia):
+    if not enable_bindings:
+        return []
+    return [f"{out_dir}/bindings/eb_check_{name}.txt" for name in active_binding_names(enable_julia)]

@@ -169,6 +169,25 @@ def check_eb_clean(path: Path) -> bool:
     return "eb-local check: no problems" in path.read_text(encoding="utf-8", errors="replace")
 
 
+def validate_evidence(res, bdir, reports, expected):
+    """Match the configured participants to their test and loader records."""
+    for marker in ["smooth_cv_asan.ok", *(f"test_ozaki_{arm}.ok" for arm in ("off", "v060", "latest"))]:
+        if not (res / marker).is_file():
+            raise ValueError(f"missing test record {marker}")
+    for arm in ("off", "v060", "latest"):
+        if not check_eb_clean(res / f"eb_check_{arm}.txt"):
+            raise ValueError(f"{arm}: missing or failed engine loader check")
+    for name in expected:
+        data = reports.get(name)
+        if not data or data.get("binding") != name or data.get("status") != "ok":
+            raise ValueError(f"missing or unsuccessful binding {name}")
+        log = f"eb_check_{name}.txt"
+        check = data.get("eb_check", {})
+        if not (check.get("checked") and check.get("clean") and check.get("log") == log
+                and check_eb_clean(bdir / log)):
+            raise ValueError(f"{name}: missing or failed binding loader check")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Summarize rgsafemath Part 1 + Part 2 proof")
     parser.add_argument("res_dir", help="Results directory (e.g. results/rgsafemath-proof)")
@@ -182,6 +201,7 @@ def main() -> int:
     parser.add_argument("--no-bindings", action="store_true", help="Ignore binding artifacts")
     parser.add_argument("--require-repro", action="store_true", help="Require the unpaired product check")
     parser.add_argument("--expected-modes", nargs="+", help="Products timed for every binding")
+    parser.add_argument("--expected-bindings", nargs="+", help="Require these reports and their test and loader records")
     parser.add_argument("--compare-published", nargs="+", help="Bindings sharing the CLI fixture")
     parser.add_argument("--published-frames", type=int, default=0)
     args = parser.parse_args()
@@ -413,6 +433,8 @@ def main() -> int:
             for path in found_files:
                 data = json.loads(path.read_text(encoding="utf-8"))
                 key = data.get("binding", path.stem)
+                if key != path.stem:
+                    raise ValueError(f"{path}: wrong binding name {key}")
                 summary["part2_bindings"][key] = data
                 lang = data.get("language", key)
                 status = data.get("status", "unknown")
@@ -445,6 +467,8 @@ def main() -> int:
                     print(f"{lang:24s} {'repro':10s} {'EXACT':>7s} {'-':>10s}"
                           f" {ms:11.3f} {'-':>9s} {eb_clean:>10s}")
 
+    if args.expected_bindings:
+        validate_evidence(res, bdir, summary["part2_bindings"], args.expected_bindings)
     if args.compare_published:
         proof = compare_published(summary["part2_bindings"], args.compare_published, args.published_frames)
         summary["published_chill_plus"] = proof

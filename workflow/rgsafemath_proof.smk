@@ -1431,9 +1431,11 @@ rule summarize_proof:
             r=[1, 2],
         ),
         stress=f"{OUT}/repro_stress.csv",
+        tests=expand(f"{OUT}/test_ozaki_{{arm}}.ok", arm=ARMS),
         eb_checks=expand(f"{OUT}/eb_check_{{arm}}.txt", arm=ARMS),
         asan=f"{OUT}/smooth_cv_asan.ok",
         bindings=all_binding_targets(OUT, ENABLE_BINDINGS, ENABLE_JULIA),
+        binding_checks=active_eb_check_bindings(OUT, ENABLE_BINDINGS, ENABLE_JULIA),
         script="scripts/summarize_rgsafemath_proof.py",
         validation="scripts/summarize_engine_math.py",
     output:
@@ -1449,6 +1451,7 @@ rule summarize_proof:
         latest_ref=RGSM_LATEST_REF,
         binding_flags=(
             f"--expected-modes {' '.join(BINDING_MODES)} "
+            f"--expected-bindings {' '.join(active_binding_names(ENABLE_JULIA))} "
             f"--require-repro --published-frames {BINDING_FIXTURE_FRAMES} "
             "--compare-published cli python lua rust fortran r"
             + (" julia" if ENABLE_JULIA else "")
