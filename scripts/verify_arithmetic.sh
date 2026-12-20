@@ -17,10 +17,15 @@ check_backend() {
         --expected-bindings cli python lua rust fortran r plumed julia \
         --compare-published cli python lua rust fortran r julia \
         --published-frames 3 --require-repro --check "$@"
-    python scripts/summarize_engine_math.py "$archive/paired/corpus" \
-        "$archive/paired/kernels" --candidate candidate \
-        --baseline-ref "$baseline" --candidate-ref "$revision" \
-        --output "$archive/paired/summary.json" --check
+}
+
+check_engine() {
+    local archive="$reference/$1" outer=$2 inner=$3
+    echo "Checking $archive"
+    python scripts/summarize_engine_math.py "$archive/corpus" \
+        "$archive/kernels" --candidate candidate \
+        --baseline-ref "$outer" --candidate-ref "$inner" \
+        --output "$archive/summary.json" --check
 }
 
 check_pair() {
@@ -29,6 +34,20 @@ check_pair() {
         --campaign "$reference/$2" --check
 }
 
-check_backend zen5-rgsafemath-v090 bdb4223e9639a2067e8688e9e66d5bb597ae20bd
+v2190=bdb4223e9639a2067e8688e9e66d5bb597ae20bd
+measured=58013e6e3796890e6974c7be4d2a840f21928eb8
+patch=zen5-rgsafemath-2191
+check_backend zen5-rgsafemath-v090 "$v2190"
+check_engine zen5-rgsafemath-v090/paired "$baseline" "$v2190"
+check_engine "$patch/paired" "$baseline" "$measured"
+for order in original abba baab; do
+    dir="$patch/maintenance/$order"
+    cmp "$reference/$patch/paired/inputs.sha256" "$reference/$dir/inputs.sha256"
+    if [[ $order == baab ]]; then
+        check_engine "$dir" "$measured" "$v2190"
+    else
+        check_engine "$dir" "$v2190" "$measured"
+    fi
+done
 check_pair 2.18.8..2.19.0 zen5-binding-revisions-219
 check_pair 2.18.8..2.19.0 zen5-binding-revisions-219/replay
