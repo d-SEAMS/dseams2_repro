@@ -11,7 +11,8 @@ from unittest.mock import patch
 
 import run_binding_abba as binding
 from summarize_engine_math import PRODUCTS, abba, corpus, kernels
-from summarize_rgsafemath_proof import validate_binding, validate_trials
+from summarize_rgsafemath_proof import compare_published, validate_binding, validate_trials
+from worker_cli import published_frames
 
 
 def benchmark(threads=1):
@@ -97,6 +98,44 @@ class EngineProof(unittest.TestCase):
         runs[("latest", 1)][1]["reductions"]["repro_bit_identical_across_permutations"] = False
         with self.assertRaisesRegex(ValueError, "permutation"):
             validate_trials(runs)
+
+
+class PublishedChillPlus(unittest.TestCase):
+    def test_cli_preserves_frame_and_atom_order(self):
+        dump = """ITEM: NUMBER OF ATOMS
+2
+ITEM: ATOMS id type label
+11 1 3
+4 1 1
+ITEM: NUMBER OF ATOMS
+1
+ITEM: ATOMS id type label
+9 1 8
+"""
+        self.assertEqual(list(published_frames(iter(dump.splitlines()))), ["31", "8"])
+
+    def test_invalid_codes_and_particle_swaps(self):
+        signature = binding.published_signature
+        with self.assertRaisesRegex(ValueError, "invalid published"):
+            signature("PUBLISHED_CHILL_PLUS 129", "example")
+        expected = signature("PUBLISHED_CHILL_PLUS 31\nPUBLISHED_CHILL_PLUS 8", "example")
+        self.assertEqual(expected["frame_sizes"], [2, 1])
+        changed = signature("PUBLISHED_CHILL_PLUS 13\nPUBLISHED_CHILL_PLUS 8", "example")
+        self.assertNotEqual(changed["frame_sha256"][0], expected["frame_sha256"][0])
+        report = {"labels_sha256": "same", "counts": {"ice": 3}, "total_atoms": 3,
+                  "published_chill_plus": expected}
+        self.assertFalse(binding.same_labels(report, {**report, "published_chill_plus": changed}))
+        result = {"status": "ok", "modes": {"fp64": report}, "repro": dict(report)}
+        data = {"cli": result, "rust": copy.deepcopy(result)}
+        names = ["cli", "rust"]
+        self.assertEqual(compare_published(data, names, 2)["frame_sizes"], [2, 1])
+        with self.assertRaisesRegex(ValueError, "incomplete published"):
+            compare_published(data, names, 3)
+        with self.assertRaisesRegex(ValueError, "missing binding"):
+            compare_published(data, names + ["r"], 2)
+        data["rust"]["repro"]["published_chill_plus"] = changed
+        with self.assertRaisesRegex(ValueError, "rust/repro: published"):
+            compare_published(data, names, 2)
 
 
 class BindingProof(unittest.TestCase):
