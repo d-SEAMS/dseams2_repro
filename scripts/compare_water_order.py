@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import statistics
 import subprocess
-import sys
 from time import perf_counter_ns
 
 VERSIONS = {"a": "2.19.0", "b": "2.19.1"}
