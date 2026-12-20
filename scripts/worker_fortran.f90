@@ -1,4 +1,4 @@
-! Worker for dseams-fortran CHILL+ parity & timing benchmark.
+! Time CHILL and compare the published CHILL+ labels across bindings.
 program worker_fortran
   use, intrinsic :: iso_fortran_env, only: int64, real64
   use seams
@@ -11,6 +11,7 @@ program worker_fortran
   real(real64), allocatable :: times(:), sorted(:)
   real(real64) :: median_ms, mean_ms, tmp
   type(seams_frame), allocatable :: frames(:)
+  integer(seams_int), allocatable :: published(:)
   character(len=:), allocatable :: err, ver
   character(len=16), parameter :: lnames(9) = [ &
     'cubic           ', 'hexagonal       ', 'water           ', &
@@ -63,6 +64,14 @@ program worker_fortran
   end do
   median_ms = sorted(reps / 2 + 1)
   mean_ms = sum(times) / real(reps, real64)
+
+  do f = 1, nframes
+    call frames(f)%chill_plus(published, cutoff=3.5_seams_real, &
+      typ=int(atom_type, seams_int), graph=SEAMS_GRAPH_CUTOFF, &
+      rule=SEAMS_CHILL_PUBLISHED, stat=stat, errmsg=err)
+    if (stat /= SEAMS_OK) error stop 'frame%chill_plus failed'
+    write(*, '(a,*(i0))') 'PUBLISHED_CHILL_PLUS ', published
+  end do
 
   write(*, '(a,f0.6,a,f0.6,a)', advance='no') &
     '{"median_ms":', median_ms, ',"mean_ms":', mean_ms, ',"times_ms":['

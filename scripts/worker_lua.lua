@@ -45,6 +45,20 @@ for r = 1, reps do
   times[r] = (t1 - t0) * 1000.0
 end
 
+-- The integer codes follow seams_label in the C API.
+local codes = {
+  cubic = 0, hexagonal = 1, water = 2, interfacial = 3, clathrate = 4,
+  interClathrate = 5, unclassified = 6, reCubic = 7, reHex = 8
+}
+for f = 1, nframes do
+  local labels = dseams.chill_plus(clouds[f], {type = atom_type, cutoff = 3.5})
+  local digits = {}
+  for i = 1, #labels do
+    digits[i] = assert(codes[tostring(labels[i])], "unknown ice label")
+  end
+  print("PUBLISHED_CHILL_PLUS " .. table.concat(digits))
+end
+
 table.sort(times)
 local median_ms = times[math.floor(#times / 2) + 1]
 local sum_ms = 0.0

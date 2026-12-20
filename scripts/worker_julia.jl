@@ -1,5 +1,5 @@
 #!/usr/bin/env julia
-# Worker for Dseams.jl (Julia) CHILL+ parity & timing benchmark.
+# The timed workload is CHILL. Published CHILL+ supplies the common labels.
 # Runs when enable_julia=true on clusters whose EESSI/site stack ships Julia.
 
 using SHA
@@ -58,8 +58,14 @@ for _ in 1:reps
     t0 = time_ns()
     cur_digest, _, _ = run_once()
     t1 = time_ns()
-    cur_digest == ref_digest || error("Non-deterministic Julia CHILL+ output")
+    cur_digest == ref_digest || error("Non-deterministic Julia CHILL output")
     push!(times_ms, (t1 - t0) / 1e6)
+end
+
+for index in 1:nframes
+    frame = read_frame(fixture; frame=index, type=atom_type)
+    ice = chill_plus(frame; cutoff=3.5, type=atom_type, graph="cutoff")
+    println("PUBLISHED_CHILL_PLUS ", join(ice.labels))
 end
 
 med = median(times_ms)

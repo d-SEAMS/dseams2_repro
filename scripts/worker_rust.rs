@@ -73,10 +73,24 @@ fn main() {
         let (cur_digest, _, _) = run_once(&mut systems);
         let dt_ms = t0.elapsed().as_secs_f64() * 1000.0;
         if cur_digest != ref_digest {
-            eprintln!("Non-deterministic Rust CHILL+ output");
+            eprintln!("Non-deterministic Rust CHILL output");
             std::process::exit(3);
         }
         times.push(dt_ms);
+    }
+
+    let published = seams::ChillOptions {
+        rule: seams::ChillRule::Published,
+        ..opts
+    };
+    for sys in &mut systems {
+        let ice = sys.chill_plus(&published).expect("published CHILL+");
+        let labels: String = ice
+            .labels
+            .iter()
+            .map(|&v| char::from_digit(v as u32, 9).expect("ice label"))
+            .collect();
+        println!("PUBLISHED_CHILL_PLUS {labels}");
     }
 
     let mut sorted = times.clone();

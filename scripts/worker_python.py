@@ -59,6 +59,10 @@ def main() -> int:
             raise RuntimeError("Non-deterministic Python CHILL+ output")
         times_ms.append((t1 - t0) * 1000.0)
 
+    for fr in frames:
+        fr.chill_plus(graph="cutoff", rule="published")
+        print("PUBLISHED_CHILL_PLUS", "".join(map(str, fr.ice_labels)))
+
     print(
         json.dumps(
             {

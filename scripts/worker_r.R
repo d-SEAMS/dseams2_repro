@@ -57,6 +57,11 @@ for (r in seq_len(reps)) {
   times_ms[[r]] <- as.numeric(difftime(t1, t0, units = "secs")) * 1000.0
 }
 
+for (fr in frames) {
+  ice <- chill_plus(fr, cutoff = 3.5, type = atom_type, graph = "cutoff", rule = "chill+")
+  cat("PUBLISHED_CHILL_PLUS ", paste0(ice$label, collapse = ""), "\n", sep = "")
+}
+
 payload <- list(
   median_ms = stats::median(times_ms),
   mean_ms = mean(times_ms),
