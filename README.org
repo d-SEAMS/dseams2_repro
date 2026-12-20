@@ -121,6 +121,19 @@ backend that provides the reproducible dot operation. Supply a fresh
 source directory for the arithmetic workflow so its pins stay separate
 from the manuscript study.
 
+For a direct comparison, the CLI and all six bindings classify the
+same three frames of =nucleation_three.lammpstrj= outside the timers.
+They use published CHILL+, atom type 1 and a 3.5 angstrom cutoff.
+The shared check encodes each label as one byte in trajectory order.
+The =published_chill_plus= section of =summary.json= gives the size and
+SHA-256 of each frame's label vector. The verifier detects a swap of
+different labels even if all population counts match.
+
+Compare timings within each interface. The CLI times two trajectories
+including file I/O. Python and R time the OVITO rule for CHILL+, Lua
+times published CHILL+, and Rust, Fortran and Julia time CHILL. The
+PLUMED driver uses its own collective variables and cubic ice fixture.
+
 #+begin_src sh
 uv run --no-project --with snakemake==9.27.2 --with pyyaml \
   --with snakemake-executor-plugin-cluster-generic \
