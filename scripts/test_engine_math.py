@@ -346,6 +346,75 @@ class BindingProof(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "requested products"):
             validate_binding(data, True, PRODUCTS)
 
+    def sum_report(self, mismatch=False):
+        calls = []
+        changed = ("ozaki-i", "neumaier")
+
+        def worker(cmd, env, label):
+            pair = (env["SEAMS_PRODUCT"], env["SEAMS_SUM"])
+            calls.append((cmd[0], *pair))
+            digest = "swapped" if mismatch and pair == changed else "ordered"
+            return {
+                "median_ms": 3.0 if cmd == ["off"] else 1.0,
+                "labels_sha256": "same",
+                "counts": {"water": 1, "ice": 1},
+                "total_atoms": 2,
+                "published_chill_plus": {"frame_sizes": [2], "frame_sha256": [digest]},
+            }
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "proof.json"
+            argv = [
+                "run_binding_abba.py", "--binding", "test", "--language", "test",
+                "--off-cmd", '["off"]', "--latest-cmd", '["latest"]',
+                "--latest-env", '{"SEAMS_SUM": "left", "SEAMS_PRODUCT": "fp64"}',
+                "--sum-mode", "pairwise", "--check-repro", "--check-sums", "--out", str(path),
+            ]
+            with patch.object(sys, "argv", argv), patch.object(binding, "run_worker", worker):
+                self.assertEqual(binding.main(), int(mismatch))
+            data = json.loads(path.read_text(encoding="utf-8"))
+        return data, calls
+
+    def test_all_reductions_reuse_measured_labels_without_retiming(self):
+        data, calls = self.sum_report()
+        expected = {(p, s) for p in (*PRODUCTS, "repro")
+                    for s in ("left", "pairwise", "neumaier", "repro")}
+        self.assertEqual(calls[:16], [(arm, p, "pairwise") for p in PRODUCTS
+                                      for arm in ("off", "latest", "latest", "off")])
+        self.assertEqual(calls[16:18], [("latest", "repro", "repro")] * 2)
+        measured = {(p, "pairwise") for p in PRODUCTS} | {("repro", "repro")}
+        self.assertCountEqual(calls[18:], [("latest", *pair) for pair in expected - measured])
+        self.assertEqual(len(calls), 33)
+        self.assertEqual(set((p, s) for p, row in data["sum_checks"].items() for s in row), expected)
+        for row in data["sum_checks"].values():
+            for record in row.values():
+                self.assertEqual(set(record), {"labels_sha256", "counts", "total_atoms",
+                                               "published_chill_plus"})
+        validate_binding(data, True, PRODUCTS, require_sums=True)
+
+    def test_reduction_checks_reject_missing_or_corrupt_records(self):
+        data, _ = self.sum_report()
+        for keys in [("sum_checks",), ("sum_checks", "dot2"),
+                     ("sum_checks", "repro", "neumaier")]:
+            with self.subTest(keys=keys):
+                broken = copy.deepcopy(data)
+                section = broken
+                for key in keys[:-1]:
+                    section = section[key]
+                del section[keys[-1]]
+                with self.assertRaisesRegex(ValueError, "incomplete"):
+                    validate_binding(broken, True, PRODUCTS, require_sums=True)
+        data["sum_checks"]["repro"]["left"]["published_chill_plus"]["frame_sha256"] = ["swapped"]
+        with self.assertRaisesRegex(ValueError, "repro/left"):
+            validate_binding(data, True, PRODUCTS)
+
+    def test_reduction_change_detects_an_exchange_of_labels(self):
+        data, _ = self.sum_report(mismatch=True)
+        self.assertEqual(data["status"], "parity_mismatch")
+        self.assertFalse(data["all_modes_parity"])
+        self.assertEqual(data["sum_checks"]["ozaki-i"]["neumaier"]
+                         ["published_chill_plus"]["frame_sha256"], ["swapped"])
+
     def test_second_repro_classification_is_checked(self):
         data = self.compare(True)
         self.assertEqual(data["status"], "parity_mismatch")
