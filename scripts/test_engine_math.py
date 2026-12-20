@@ -11,7 +11,12 @@ from unittest.mock import patch
 
 import run_binding_abba as binding
 from summarize_engine_math import PRODUCTS, abba, corpus, kernels
-from summarize_rgsafemath_proof import compare_published, validate_binding, validate_trials
+from summarize_rgsafemath_proof import (
+    compare_published,
+    validate_binding,
+    validate_stress,
+    validate_trials,
+)
 from worker_cli import published_frames
 
 
@@ -142,6 +147,50 @@ ITEM: ATOMS id type label
         data["rust"]["repro"]["published_chill_plus"] = changed
         with self.assertRaisesRegex(ValueError, "rust/repro: published"):
             compare_published(data, names, 2)
+
+
+class StressProof(unittest.TestCase):
+    def setUp(self):
+        cases = ("uniform_0_1", "narrow_signed", "wide_mixed_exp_500",
+                 "adversarial_cancel", "hard_cancel_cascade")
+        self.rows = []
+        for arm in ("off", "v060", "latest", "latest", "v060", "off"):
+            for n in (65536, 1000000):
+                for case in cases:
+                    error = -1
+                    if case == "adversarial_cancel":
+                        error = n / 4 * 1.00000001
+                    elif case == "hard_cancel_cascade":
+                        error = n / 8 * 1e-12
+                    self.rows.append({
+                        "build": arm, "case": case, "n": str(n), "val": "0",
+                        "bits": "0x0000000000000000", "rev_bit_same": "1",
+                        "median_ms": "0.45", "abs_err": f"{error:.6e}",
+                    })
+
+    def test_repeated_stress_measurements(self):
+        samples = validate_stress(self.rows)
+        self.assertEqual(len(samples), 30)
+        self.assertTrue(all(len(rows) == 2 for rows in samples.values()))
+        with self.assertRaisesRegex(ValueError, "expected 60"):
+            validate_stress(self.rows[:-1])
+        self.rows[0], self.rows[-11] = self.rows[-11], self.rows[0]
+        with self.assertRaisesRegex(ValueError, "stress order"):
+            validate_stress(self.rows)
+
+    def test_bad_second_measurement(self):
+        for patch_fields, reason in (
+            ({"bits": "0x8000000000000000"}, "encoding"),
+            ({"rev_bit_same": "0"}, "reversal"),
+            ({"median_ms": "nan"}, "timing"),
+            ({"median_ms": "0"}, "timing"),
+            ({"abs_err": "0"}, "residual"),
+            ({"val": "-0", "bits": "0x8000000000000000"}, "between samples"),
+        ):
+            with self.subTest(patch_fields=patch_fields):
+                rows = self.rows[:-1] + [{**self.rows[-1], **patch_fields}]
+                with self.assertRaisesRegex(ValueError, reason):
+                    validate_stress(rows)
 
 
 class BindingProof(unittest.TestCase):
