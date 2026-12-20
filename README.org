@@ -129,6 +129,14 @@ The =published_chill_plus= section of =summary.json= gives the size and
 SHA-256 of each frame's label vector. The verifier detects a swap of
 different labels even if all population counts match.
 
+The [[file:results/reference/zen5-rgsafemath-v090/README.org][Zen 5 backend comparison]] includes the raw timing runs, ten source
+pins and a checksum manifest. All seven interfaces agreed on all
+three label vectors for the five products. With 0.9.0, one-thread
+CHILL+ Dot2 took 5.76 ms against 11.56 ms in the control. With
+eight threads the control was faster. The [[file:results/reference/zen5-rgsafemath-v090/paired/README.org][paired engine comparison]]
+holds the backend enabled and measures the effect of changing
+engine revisions.
+
 The sanitizer job includes the four published inputs and the exact
 printed ring counts. On Zen 5 the unsanitized 2.19.0 executable reached
 13.7 GiB on those frames. The Slurm profile requests 20 GiB for the
@@ -267,6 +275,7 @@ can tell.
 | =results/reference/snellius-genoa-30707801-rgsafemath= | SURF Snellius AMD EPYC 9654 (Zen 4), =genoa=, Slurm 30707801, EESSI/2026.06 (=eb-local= 3.15.1) | three-arm interleaved ABC-CBA =rgsafemath= proof (OFF vs v0.6.0 vs post-0.6.0) at =seams-core= =6459a4ac=: =test_ozaki=, 85-frame CHILL+ corpus (=bench_ozaki= at 1T and 8T), and 10-case =repro_stress= exactness/speedup archive |
 | =results/reference/zen5-rgsafemath-v070= | AMD Ryzen 9 9950X (Zen 5), Slurm (=profiles/terra=), EESSI/2026.06 (=eb-local= 3.17.2) + EESSI/2025.06 =Julia/1.12.2= | full Part 1 three-arm ABC-CBA (=off= vs =v0.6.0= vs =v0.7.0= at 1T and 8T, =test_ozaki=, =repro_stress=, AVX-512F ASan+UBSan =smooth_cv_asan=) and Part 2 paired ABBA across all 8 bindings (CLI, Python, Lua, Rust, Fortran, R, PLUMED, Julia) with exact parity and clean =eb-local check= |
 | =results/reference/zen5-rgsafemath-v080= | AMD Ryzen 9 9950X (Zen 5), Slurm (=profiles/terra=), EESSI/2026.06 (=eb-local= 3.17.2) + EESSI/2025.06 =Julia/1.12.2= | full Part 1 three-arm ABC-CBA (=off= vs =v0.6.0= vs =v0.8.0= at 1T and 8T on =seams-core= =v2.18.8= =956ab51a=, =test_ozaki=, =repro_stress=, AVX-512F ASan+UBSan =smooth_cv_asan=) and Part 2 paired ABBA across all 8 bindings (=v2.18.8= / =dseams-plumed= =v0.5.5=: CLI, Python, Lua, Rust, Fortran, R, PLUMED, Julia) with exact parity and clean =eb-local check= |
+| [[file:results/reference/zen5-rgsafemath-v090/README.org][zen5-rgsafemath-v090]] | AMD Ryzen 9 9950X (Zen 5), EESSI 2026.06 and Julia 1.12.2 | Three arithmetic builds of 2.19.0, eight interface checks, fixed-order CHILL+ labels, cancellation tests, ASan and UBSan. The [[file:results/reference/zen5-rgsafemath-v090/paired/README.org][paired runs]] compare engine revisions. |
 
 * Changelog
 

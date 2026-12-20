@@ -10,3 +10,6 @@ CLI and six bindings atom by atom on a common published CHILL+ calculation.
 Both summary commands accept `--check` to verify an archive in place.
 The three-build report checks individual timings, matrix sizes, label
 order, cancellation residuals, test records and loader logs.
+The Zen 5 archive includes all twelve runs of the three builds at
+one and eight threads, the eight interface reports, sanitizer logs
+and the checksums for the individual records.
