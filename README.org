@@ -129,6 +129,23 @@ The =published_chill_plus= section of =summary.json= gives the size and
 SHA-256 of each frame's label vector. The verifier detects a swap of
 different labels even if all population counts match.
 
+With [[https://github.com/d-SEAMS/dseams2_repro/commit/4dc4ae1][the full arithmetic check]], each binding report has a
+=sum_checks= table indexed by product and sum. The enabled engine
+runs FP64, Dot2, Ozaki-I, Ozaki-II and the reproducible product
+with each of =left=, =pairwise=, =neumaier= and =repro=. The rule
+uses =--check-sums= to reuse the five measured classifications and
+launch the fifteen other combinations in separate processes. Only
+the paired runs enter the speed ratios.
+
+The summary step uses =--require-sums= to check that all twenty
+records in each report agree with its FP64 control. For example,
+=sum_checks.dot2.neumaier.published_chill_plus.frame_sha256= in
+=bindings/python.json= holds the three label digests for that
+combination. PLUMED has a separate cubic fixture and compares its
+own counts and digest. The signed 2.10.0 archive records the five
+products with the reproducible sum. Its replay command uses the
+fields present in that archive.
+
 The [[file:results/reference/zen5-rgsafemath-v090/README.org][Zen 5 backend comparison]] includes the raw timing runs, ten source
 pins and a checksum manifest. All seven interfaces agreed on all
 three label vectors for the five products. With 0.9.0, one-thread
