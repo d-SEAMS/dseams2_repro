@@ -77,17 +77,26 @@ had the same contents. The two Ozaki-I timings differ by less than
 0.5% between the libraries in this test. The four frames and the
 timed operations differ from those in the full benchmark.
 
+Job 53995 ran the [[file:order/replay.csv][same comparison]] from the archived source.
+All 640 measurements matched the first run on inputs, site count,
+product, order and output digest. In this repeat the Ozaki-I ratios
+were 1.0087 for order 3 and 1.0027 for order 12.
+
 Run the [[file:order/summarize.py][summary check]] from the repository root to print the digest and
 recompute the table. To repeat the experiment, set =A= and =B= to
 the Linux engine trees with ABI-compatible native builds and =OUT=
 to a new directory. The [[file:order/run.sh][replay script]] checks the input files and
 resolves the locations of both =libyodaLib.so= and =liblinkcell_eh.so=
-before every call. An executable with an embedded search path that
-selects the same installation for both libraries fails that check.
+before every call. The script uses =readelf= to check the executable.
+If the compiler wrapper forces =DT_RPATH=, =patchelf= converts the
+search path to =DT_RUNPATH= on the driver. That lets the process
+select the engine through =LD_LIBRARY_PATH=. A driver that resolves
+both runs to one installation fails the loader check.
 
 #+begin_src sh
 dir=results/reference/zen5-rgsafemath-2191/maintenance/order
 python "$dir/summarize.py"
+python "$dir/summarize.py" "$dir/replay.csv"
 bash "$dir/run.sh" "$A" "$B" "$OUT"
 #+end_src
 
