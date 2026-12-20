@@ -13,6 +13,7 @@ from statistics import mean
 
 PRODUCTS = ("fp64", "dot2", "ozaki-i", "ozaki-ii")
 FIXTURES = ("nucleation_three", "mW_cubic")
+LABEL_ROUTES = ("labels_rows", "labels_csr", "labels_fused")
 
 
 def abba(values):
@@ -35,6 +36,14 @@ def labels(run):
         if key in rows or item["nop"] <= 0:
             raise ValueError(f"invalid frame {key}")
         reference = item["fp64"]
+        classes = {}
+        for pair in reference["hist"].split(","):
+            label, count = map(int, pair.split(":"))
+            if label in classes or count <= 0:
+                raise ValueError(f"{key} has an invalid histogram")
+            classes[label] = count
+        if sum(classes.values()) != item["nop"] or not reference["hash"]:
+            raise ValueError(f"{key} has incomplete particle labels")
         for mode in PRODUCTS:
             result = item[mode]
             if (not result["same_labels"] or result["hash"] != reference["hash"]
@@ -132,8 +141,12 @@ def kernels(paths):
             raise ValueError(f"{key}: nonfinite output")
         out[key]["values"] = numeric
         out[key]["max_abs_difference"] = max(numeric) - min(numeric)
-    if set(digests) != {"labels_rows", "labels_fused"}:
-        raise ValueError("missing label check")
+    for route in LABEL_ROUTES:
+        for mode in ("fp64", "dot2"):
+            if f"{route}/{mode}/left" not in results:
+                raise ValueError(f"missing label check for {route}/{mode}")
+    if len(set(digests.values())) != 1:
+        raise ValueError("label mismatch between neighbour representations")
     return {"median_ns": out, "labels_sha256": digests}
 
 

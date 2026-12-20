@@ -92,6 +92,9 @@ void bonds(const Cloud &cloud, const std::vector<std::vector<int>> &rows,
   labels("rows", copy);
   copy = cloud;
   measure("chill_csr", 2, [&] { chill::classifyBondsCsr(copy, offsets, columns, rule); }, sum);
+  // Use the same row classifier for the untimed check of CSR correlations.
+  chill::getIceTypePlusNoPrint(copy, rows, false);
+  labels("csr", copy);
   copy = cloud;
   measure("chill_fused", 2, [&] { chill::chillPlusFromCsr(copy, offsets, columns, true); }, sum);
   labels("fused", copy);

@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import run_binding_abba as binding
-from summarize_engine_math import PRODUCTS, abba, corpus
+from summarize_engine_math import PRODUCTS, abba, corpus, kernels
 from summarize_rgsafemath_proof import validate_binding, validate_trials
 
 
@@ -65,6 +65,32 @@ class EngineProof(unittest.TestCase):
                     records.pop()
                 with self.assertRaises(ValueError):
                     corpus(data)
+
+    def test_histogram_accounts_for_every_particle(self):
+        for hist in ("1:1", "1:1,1:1", "1:3,2:-1"):
+            sample = benchmark()
+            for product in PRODUCTS:
+                sample["labels"][0][product]["hist"] = hist
+            with self.assertRaises(ValueError):
+                corpus([sample] * 4)
+
+    def test_fixtures_compare_rows_csr_and_fused_labels(self):
+        lines = ["kernel\tproduct\treduction\tmedian_ns\tvalue\n",
+                 "chill_rows\tfp64\tleft\t100\t0.5\n"]
+        for route in ("rows", "fused", "csr"):
+            for mode in ("fp64", "dot2"):
+                lines.append(f"labels_{route}\t{mode}\tleft\t0\t1,2,\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "fixture.tsv"
+            path.write_text("".join(lines))
+            self.assertEqual(len(kernels([path] * 4)["labels_sha256"]), 3)
+            path.write_text("".join(lines[:-1]))
+            with self.assertRaisesRegex(ValueError, "missing label check"):
+                kernels([path] * 4)
+            path.write_text("".join(s.replace("1,2,", "2,1,") if "csr" in s else s
+                                    for s in lines))
+            with self.assertRaisesRegex(ValueError, "neighbour representations"):
+                kernels([path] * 4)
 
     def test_permutation(self):
         runs = {("latest", 1): [benchmark(), benchmark()]}
