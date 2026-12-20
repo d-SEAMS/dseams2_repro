@@ -47,6 +47,50 @@ the CHILL+ labels across 498 frames and 315,659 particle observations
 in the four common modes recorded by =bench_ozaki=. The per-particle
 label digest is =d3c0baaea72bf52402484dbbb9eb83ec1122951d405d9dbf493dbe92fb49b49a=.
 
+* Isolating the Steinhardt calculation
+
+The [[file:order/measure.cpp][driver]] computes four neighbours per site once per input and
+times only the Steinhardt call. It reads the first frame of each
+of the four largest fixtures, 16,640 sites in total. Each call uses
+left sums. Each process records the median of eleven calls per file
+following one warmup. The table reports the median of eight such
+four-file totals per release. A and B have the same meaning as above.
+
+| Product | Order | A (ms) | B (ms) | A/B |
+|---------+-------+--------+--------+-----|
+| =dot2= | 3 | 4.2605 | 4.2466 | 1.0033 |
+| =dot2= | 12 | 5.3245 | 5.3290 | 0.9992 |
+| =fp64= | 3 | 3.6253 | 3.6673 | 0.9886 |
+| =fp64= | 12 | 4.5093 | 4.5756 | 0.9855 |
+| =ozaki-i= | 3 | 12.4855 | 12.5421 | 0.9955 |
+| =ozaki-i= | 12 | 21.2061 | 21.1485 | 1.0027 |
+| =ozaki-ii= | 3 | 6.1943 | 6.2127 | 0.9970 |
+| =ozaki-ii= | 12 | 11.3880 | 11.4431 | 0.9952 |
+| =repro= | 3 | 10.3082 | 10.2424 | 1.0064 |
+| =repro= | 12 | 20.0017 | 20.0176 | 0.9992 |
+
+The [[file:order/runs.csv][individual measurements]] in job 53933 cover five products, two
+orders, four input files and sixteen processes in alternating blocks
+of A-B-B-A and B-A-A-B. Each process wrote the local and averaged
+values as 2,662,400 bytes of binary64 on x86-64. All sixteen streams
+had the same contents. The two Ozaki-I timings differ by less than
+0.5% between the libraries in this test. The four frames and the
+timed operations differ from those in the full benchmark.
+
+Run the [[file:order/summarize.py][summary check]] from the repository root to print the digest and
+recompute the table. To repeat the experiment, set =A= and =B= to
+the Linux engine trees with ABI-compatible native builds and =OUT=
+to a new directory. The [[file:order/run.sh][replay script]] checks the input files and
+resolves the locations of both =libyodaLib.so= and =liblinkcell_eh.so=
+before every call. An executable with an embedded search path that
+selects the same installation for both libraries fails that check.
+
+#+begin_src sh
+dir=results/reference/zen5-rgsafemath-2191/maintenance/order
+python "$dir/summarize.py"
+bash "$dir/run.sh" "$A" "$B" "$OUT"
+#+end_src
+
 * Rechecking the measurements
 
 The [[file:../../../../scripts/run_engine_math.sh][driver]] puts its first source argument in positions one and four.

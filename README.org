@@ -250,6 +250,22 @@ both sides of the backend upgrade. The default =2.18.8..2.19.0= also
 reads the original archive. Each new batch records the two versions,
 including for workers whose individual output omits that information.
 
+** Isolating the Steinhardt calculation
+
+The [[file:results/reference/zen5-rgsafemath-2191/paired/README.org][comparison with the 2.18.8 sources]] and the [[file:results/reference/zen5-rgsafemath-2191/maintenance/README.org][comparison with 2.19.0]]
+use the same 22 input files. The first measures the change in both
+the backend and the engine. The second holds rgsafemath at 0.9.0.
+For the latter, the four-neighbour search took 43.74 ms in 2.19.0
+and 11.41 ms in 2.19.1. The Steinhardt orders 3 and 12 with Ozaki-I
+took 8.1% longer in the combined benchmark.
+
+A [[file:results/reference/zen5-rgsafemath-2191/maintenance/order/runs.csv][separate measurement]] holds the executable fixed and switches the
+two shared libraries. On four large first frames, the ratios of
+the median times for 2.19.0 and 2.19.1 were 0.9955 for order 3 and
+1.0027 for order 12 under Ozaki-I. For all five products, all sixteen
+processes wrote identical local and neighbour-averaged values.
+The [[file:results/reference/zen5-rgsafemath-2191/maintenance/README.org][measurement notes]] give the loader checks and replay command.
+
 * Quick start (exclusive Slurm node)
 
 =scripts/elja_submit.sh= is the Slurm driver for the measurement DAG in
