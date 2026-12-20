@@ -7,3 +7,6 @@ and its baseline across 22 trajectories, plus two isolated kernel fixtures.
 The binding workflow compares rgsafemath 0.9.0 with an explicit control
 and checks the reproducible product in fresh processes. It compares the
 CLI and six bindings atom by atom on a common published CHILL+ calculation.
+Both summary commands accept `--check` to verify an archive in place.
+The three-build report checks individual timings, matrix sizes, label
+order, cancellation residuals and the test and loader logs.
