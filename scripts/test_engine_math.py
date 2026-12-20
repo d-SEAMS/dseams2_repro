@@ -14,6 +14,7 @@ from summarize_engine_math import PRODUCTS, abba, corpus, kernels
 from summarize_rgsafemath_proof import (
     compare_published,
     validate_binding,
+    validate_evidence,
     validate_stress,
     validate_trials,
 )
@@ -191,6 +192,37 @@ class StressProof(unittest.TestCase):
                 rows = self.rows[:-1] + [{**self.rows[-1], **patch_fields}]
                 with self.assertRaisesRegex(ValueError, reason):
                     validate_stress(rows)
+
+
+class EvidenceProof(unittest.TestCase):
+    def test_records_match_requested_bindings(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bdir = root / "bindings"
+            bdir.mkdir()
+            clean = "eb-local check: no problems\n"
+            for arm in ("off", "v060", "latest"):
+                (root / f"test_ozaki_{arm}.ok").touch()
+                (root / f"eb_check_{arm}.txt").write_text(clean, encoding="utf-8")
+            log = bdir / "eb_check_plumed.txt"
+            report = {
+                "binding": "plumed", "status": "ok",
+                "eb_check": {"checked": True, "clean": True, "log": log.name},
+            }
+            reports = {"plumed": report}
+            expected = ["plumed"]
+            with self.assertRaisesRegex(ValueError, "smooth_cv_asan"):
+                validate_evidence(root, bdir, reports, expected)
+            (root / "smooth_cv_asan.ok").touch()
+            with self.assertRaisesRegex(ValueError, "unsuccessful binding"):
+                validate_evidence(root, bdir, {}, expected)
+            with self.assertRaisesRegex(ValueError, "binding loader"):
+                validate_evidence(root, bdir, reports, expected)
+            log.write_text(clean, encoding="utf-8")
+            validate_evidence(root, bdir, reports, expected)
+            log.write_text("unresolved dependency\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "binding loader"):
+                validate_evidence(root, bdir, reports, expected)
 
 
 class BindingProof(unittest.TestCase):
