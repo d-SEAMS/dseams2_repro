@@ -12,7 +12,7 @@ import math
 import statistics
 from pathlib import Path
 
-from summarize_engine_math import labels
+from summarize_engine_math import abba, labels
 
 
 def validate_trials(runs):
@@ -48,10 +48,12 @@ def validate_trials(runs):
     }
 
 
-def validate_binding(data, require_repro):
+def validate_binding(data, require_repro, expected_modes=None):
     """Check all the reported products, including the unpaired repro product."""
     if not data["all_modes_parity"] or not data["modes"]:
         raise ValueError("no matching binding results")
+    if expected_modes is not None and set(data["modes"]) != set(expected_modes):
+        raise ValueError("binding results do not cover the requested products")
     fp64 = data["modes"]["fp64"]
     if require_repro and "repro" not in data:
         raise ValueError("missing reproducible product")
@@ -65,7 +67,17 @@ def validate_binding(data, require_repro):
         if mode == "repro":
             timings = result["latest_ms"]
         else:
+            if not result["arm_parity"]:
+                raise ValueError(f"{mode}: control and candidate differ")
+            measurements = abba([
+                result["off_r1_ms"], result["latest_r1_ms"],
+                result["latest_r2_ms"], result["off_r2_ms"],
+            ])
             timings = [result["off_ms"], result["latest_ms"]]
+            if timings != [measurements["baseline"], measurements["candidate"]]:
+                raise ValueError(f"{mode}: means differ from the four measurements")
+            if result["speedup_latest_vs_off"] != timings[0] / timings[1]:
+                raise ValueError(f"{mode}: speedup differs from paired timings")
         if len(timings) != 2 or not all(math.isfinite(t) and t > 0 for t in timings):
             raise ValueError(f"{mode}: invalid binding timing")
 
@@ -119,6 +131,7 @@ def main() -> int:
     )
     parser.add_argument("--no-bindings", action="store_true", help="Ignore binding artifacts")
     parser.add_argument("--require-repro", action="store_true", help="Require the unpaired product check")
+    parser.add_argument("--expected-modes", nargs="+", help="Products timed for every binding")
     parser.add_argument("--compare-published", nargs="+", help="Bindings sharing the CLI fixture")
     parser.add_argument("--published-frames", type=int, default=0)
     args = parser.parse_args()
@@ -367,7 +380,7 @@ def main() -> int:
                     reason = data.get("reason", status)
                     print(f"{lang:24s} {'-':10s} {status:>7s} {'-':>10s} {'-':>11s} {'-':>9s} {'skip':>10s}  ({reason})")
                     continue
-                validate_binding(data, args.require_repro)
+                validate_binding(data, args.require_repro, args.expected_modes)
                 eb_clean = "PASS" if data.get("eb_check", {}).get("clean") else "FAIL"
                 eff = data.get("efficacy", {})
                 for mode, mdata in data.get("modes", {}).items():

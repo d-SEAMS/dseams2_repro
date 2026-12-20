@@ -1447,6 +1447,7 @@ rule summarize_proof:
         bindings_dir=lambda wc, output: os.path.join(os.path.dirname(output.json_out), "bindings"),
         latest_ref=RGSM_LATEST_REF,
         binding_flags=(
+            f"--expected-modes {' '.join(BINDING_MODES)} "
             f"--require-repro --published-frames {BINDING_FIXTURE_FRAMES} "
             "--compare-published cli python lua rust fortran r"
             + (" julia" if ENABLE_JULIA else "")
