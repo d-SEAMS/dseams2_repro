@@ -6,9 +6,11 @@
 * Reading the comparison
 
 A denotes the 2.19.0 release at =bdb4223e9=. B denotes the 2.19.1
-version commit at =58013e6e3=. Revision =3fa479606= changes only
-the coverage runner in =.github/workflows/ci_test.yml=. The release
-sources match the measured ones.
+version commit at =58013e6e3=. Job 54168 compared the measured
+tree with [[https://github.com/d-SEAMS/seams-core/compare/58013e6e3...07e48f6ce][revision 07e48f6ce]]. Only the coverage workflow and the
+coverage task in =pixi.toml= differ. The engine, bindings, tests and
+dependency sources match. The commands below use the exact measured
+revision so that their checks agree with the recorded hashes.
 
 The [[file:original/summary.json][initial comparison]] in job 53867 used A-B-B-A. The two A
 measurements for the radial distribution function (RDF) differed by
