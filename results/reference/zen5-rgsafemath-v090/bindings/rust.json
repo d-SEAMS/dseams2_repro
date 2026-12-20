@@ -1,0 +1,196 @@
+{
+  "binding": "rust",
+  "language": "Rust (dseams-rs)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 4.212536592095919,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.0195609791240947,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_rust.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 18.392333,
+      "off_r2_ms": 18.54421,
+      "latest_r1_ms": 17.855535,
+      "latest_r2_ms": 18.372355,
+      "off_ms": 18.4682715,
+      "latest_ms": 18.113945,
+      "speedup_latest_vs_off": 1.0195609791240947,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "water": 11231,
+        "interfacial": 841
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "seams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "seams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 22.660873,
+      "off_r2_ms": 22.351296,
+      "latest_r1_ms": 19.019702,
+      "latest_r2_ms": 19.137405,
+      "off_ms": 22.5060845,
+      "latest_ms": 19.078553499999998,
+      "speedup_latest_vs_off": 1.1796536094835492,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "water": 11231,
+        "interfacial": 841
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "seams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "seams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "ozaki-i": {
+      "off_r1_ms": 29.304115,
+      "off_r2_ms": 29.191561,
+      "latest_r1_ms": 28.854593,
+      "latest_r2_ms": 28.929866,
+      "off_ms": 29.247838,
+      "latest_ms": 28.8922295,
+      "speedup_latest_vs_off": 1.0123081017337205,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "water": 11231,
+        "interfacial": 841
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "seams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "seams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 90.026172,
+      "off_r2_ms": 89.264036,
+      "latest_r1_ms": 21.148086,
+      "latest_r2_ms": 21.413018,
+      "off_ms": 89.645104,
+      "latest_ms": 21.280552,
+      "speedup_latest_vs_off": 4.212536592095919,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+      "counts": {
+        "cubic": 145,
+        "hexagonal": 71,
+        "water": 11231,
+        "interfacial": 841
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "seams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "seams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    }
+  },
+  "repro": {
+    "cross_mode_parity": true,
+    "labels_sha256": "fnv1a64:fa85bf8a3601ddd5",
+    "counts": {
+      "cubic": 145,
+      "hexagonal": 71,
+      "water": 11231,
+      "interfacial": 841
+    },
+    "total_atoms": 12288,
+    "latest_ms": [
+      26.258803,
+      25.848655
+    ],
+    "published_chill_plus": {
+      "frame_sizes": [
+        4096,
+        4096,
+        4096
+      ],
+      "frame_sha256": [
+        "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+        "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+        "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+      ]
+    }
+  }
+}

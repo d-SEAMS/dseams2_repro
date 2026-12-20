@@ -1,0 +1,18 @@
+Host: Terra
+SlurmJob: 52886 Partition: cpu
+Date: 2026-12-20T05:17:19Z
+Toolchain: stackhands (eb-local 3.17.2 (x86_64-linux-musl, safe, zig 0.17.1, 09a5699)) + EESSI (x86_64/amd/zen5)
+Model name:                              AMD Ryzen 9 9950X 16-Core Processor
+Thread(s) per core:                      2
+Core(s) per socket:                      16
+Socket(s):                               1
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze
+seams_core_sha: bdb4223e9639a2067e8688e9e66d5bb597ae20bd
+rgsafemath_v060_ref: v0.6.0 sha=7efea44375480da914993e4f7228bdd5e5f5434b
+rgsafemath_latest_ref: v0.9.0 sha=376331cceb006e2deeba98ffb9bf7a2da59703eb
+CC: /cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/amd/zen5/software/buildenv/default-foss-2026.1/bin/rpath_wrappers/gcc_wrapper/gcc (gcc (GCC) 15.2.0)
+CXX: /cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/amd/zen5/software/buildenv/default-foss-2026.1/bin/rpath_wrappers/gxx_wrapper/g++ (g++ (GCC) 15.2.0)
+FC: /cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/amd/zen5/software/buildenv/default-foss-2026.1/bin/rpath_wrappers/gfortran_wrapper/gfortran (GNU Fortran (GCC) 15.2.0)
+RUSTC: /cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/amd/zen5/software/Rust/1.95.0-GCCcore-15.2.0/bin/rustc (rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball))
+MESON: /cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/amd/zen5/software/Meson/1.10.2-GCCcore-15.2.0/bin/meson (1.10.2)
+PKG_CONFIG: eigen3=3.4.1 mpfr=4.2.2 catch2=3.14.0

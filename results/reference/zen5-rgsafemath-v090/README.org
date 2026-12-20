@@ -1,0 +1,145 @@
+#+TITLE: d-SEAMS 2.19.0 with three arithmetic backends on Zen 5
+#+FILETAGS: :dseams:rgsafemath:benchmarks:
+#+DATE: 2026-12-20
+#+DESCRIPTION: Timings, ordered CHILL+ labels and independent checks on the signed engine and six bindings.
+
+* Which comparison to use
+
+The [[file:paired/README.org][paired engine measurements]] compare engine revisions. The tables
+here hold the engine at [[https://github.com/d-SEAMS/seams-core/tree/v2.19.0][v2.19.0]] and vary the arithmetic backend.
+The control disables rgsafemath. The other two builds use 0.6.0
+and 0.9.0. A ratio divides the control time by the time with
+0.9.0 at the same thread count. Ratios below one mean a slowdown.
+
+The [[file:sources.txt][source manifest]] lists all ten commits. The [[file:provenance.txt][toolchain record]]
+describes the AMD Ryzen 9 9950X and EESSI installation. Slurm job
+52809 built the three engines and ran their arithmetic tests.
+Job 52885 measured the engine and checked reproducible sums.
+Job 52884 measured the interfaces. Job 52886 gathered the
+provenance, ran the sanitizer check and assembled the report.
+Job 53221 checked the source pins and recomputed the report.
+The text logs replace absolute home, work and scratch directories
+with placeholders. The JSON and CSV measurements retain their
+original bytes.
+
+* Engine timings
+
+For each thread count, run the control, 0.6.0 and 0.9.0 builds in
+that order and repeat in reverse. The time for one trajectory
+kernel is the median of eleven calls on its first frame with
+one warmup discarded. Sum those medians across 22 trajectories and
+take the mean of the two runs for each build. The reduction rows
+each cover 65,536 numbers. The matrix row uses square matrices.
+Times are in milliseconds for one thread. The two ratio columns
+give results for one and eight threads.
+
+| Kernel | Control | 0.6.0 | 0.9.0 | Ratio (1) | Ratio (8) |
+|--------+---------+-------+-------+-----------+-----------|
+| CHILL+ FP64 | 4.9565 | 5.0616 | 4.8383 | 1.02 | 0.73 |
+| CHILL+ Dot2 | 11.5605 | 9.9776 | 5.7600 | 2.01 | 0.80 |
+| CHILL+ Ozaki-I | 29.9698 | 30.5568 | 29.0628 | 1.03 | 0.85 |
+| CHILL+ Ozaki-II | 142.5588 | 10.6666 | 10.3749 | 13.74 | 4.70 |
+| Steinhardt FP64 | 8.1034 | 8.5896 | 8.1115 | 1.00 | 1.27 |
+| Steinhardt pairwise | 10.2409 | 10.4817 | 9.9737 | 1.03 | 0.97 |
+| Steinhardt Ozaki-I | 34.0236 | 34.4502 | 33.5135 | 1.02 | 1.40 |
+| Neumaier sum | 0.0493 | 0.0071 | 0.0067 | 7.38 | 8.09 |
+| Reproducible sum | 2.3896 | 0.1143 | 0.1077 | 22.18 | 23.11 |
+| 512 by 512 Ozaki-II | 551.0376 | 28.8505 | 28.4686 | 19.36 | 29.50 |
+
+The one-thread CHILL+ Dot2 time falls from 11.56 to 5.76 ms.
+Ozaki-II benefits at both thread counts. With eight threads, the
+control ran CHILL+ faster for FP64, Dot2 and Ozaki-I. Its times
+for these kernels were 73%, 80% and 85% of those with 0.9.0.
+These are measurements on a shared machine. Two runs per build
+describe the observed differences but give little information
+about variability.
+
+The label check visits all 498 frames, including frames outside
+the timed calls. All 12 trials agreed on the particle counts,
+label histograms and ordered label hashes. The reproducible sum
+was invariant under permutation in each trial. The [[file:repro_stress.csv][stress measurements]]
+cover five input distributions and two lengths. For 7 of the 10
+inputs, the control and 0.9.0 produced the same binary64 result.
+The corresponding count for 0.6.0 and 0.9.0 was 10.
+
+All three differences favour 0.9.0 against the analytic reference.
+The million-term adversarial sum has absolute error 2.91e-11
+with 0.9.0 and 5.34e-7 in the control. The two cancellation
+cascades have residuals 8.192e-9 and 1.25e-7. The control returns
+zero in both cases. Both rgsafemath versions recover the residuals.
+
+* Measurements within each interface
+
+All workers use one thread and reproducible sums. For each product,
+run the control, 0.9.0 twice and the control again. Divide the
+sum of the two control medians by the sum of the two 0.9.0
+medians. Each process times five repetitions.
+Two independent processes also check the reproducible product.
+Only the enabled engine supports it, so it has no control ratio.
+
+| Interface | FP64 | Dot2 | Ozaki-I | Ozaki-II |
+|-----------+------+------+---------+----------|
+| CLI | 0.91 | 1.12 | 1.01 | 3.31 |
+| Python | 1.35 | 1.64 | 1.36 | 9.05 |
+| Lua | 1.19 | 1.11 | 1.01 | 3.50 |
+| Rust | 1.02 | 1.18 | 1.01 | 4.21 |
+| Fortran | 1.02 | 1.11 | 1.06 | 4.36 |
+| R | 1.08 | 1.20 | 1.06 | 4.52 |
+| Julia | 1.01 | 1.25 | 1.04 | 4.22 |
+| PLUMED | 1.01 | 1.00 | 1.00 | 1.04 |
+
+Across the six bindings, Dot2 ratios range from 1.11 to 1.64
+and Ozaki-II ratios from 3.50 to 9.05. For example, the two
+Python medians for Ozaki-II were 122.79 and 95.92 ms for the
+control, and 14.45 and 9.72 ms with 0.9.0. The FP64 CLI run
+was slower with the backend enabled. PLUMED times differed
+by at most 4% to the precision shown.
+
+Read each row as a separate experiment. Python and R time OVITO
+CHILL+, Lua times published CHILL+, and Rust, Fortran and Julia
+time CHILL. The CLI includes file I/O on two trajectories.
+PLUMED uses its own collective variables and a cubic ice fixture.
+
+* Comparing the particles in order
+
+Outside the timed calls the CLI and all six language bindings
+run published CHILL+ on =nucleation_three.lammpstrj= with atom
+type 1 and a 3.5 angstrom cutoff. For each frame, hash one byte
+per atom in trajectory order. The seven interfaces and all five
+products gave the same SHA-256 values. PLUMED has a separate
+parity check for its collective variables.
+
+| Frame | Atoms | SHA-256 |
+|-------+-------+---------|
+| 1 | 4,096 | =19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9= |
+| 2 | 4,096 | =f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98= |
+| 3 | 4,096 | =014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f= |
+
+The [[file:summary.txt][full table]] includes the short dot products, all five matrix
+sizes and the cancellation tests. The [[file:summary.json][machine-readable report]]
+retains the paired times and the separate samples for the
+reproducible product. The [[file:smooth_cv_asan.log][sanitizer log]] records the smooth collective
+variable tests on the four published structures. ASan and UBSan
+checked 71,106 assertions in 47 cases with leak detection disabled.
+
+* Verifying the archive
+
+From the repository root, check the files against the manifest
+and recalculate the report from the individual runs. A successful
+comparison produces no output. The [[file:paired/README.org][paired directory]] documents its
+independent comparison.
+
+#+begin_src sh
+data=results/reference/zen5-rgsafemath-v090
+(cd "$data" && sha256sum --check --quiet SHA256SUMS)
+uv run --no-project --python 3.12 python scripts/summarize_rgsafemath_proof.py \
+    "$data" 1 8 --expected-modes fp64 dot2 ozaki-i ozaki-ii \
+    --expected-bindings cli python lua rust fortran r plumed julia \
+    --require-repro --published-frames 3 \
+    --compare-published cli python lua rust fortran r julia \
+    --latest-label v0.9.0 --check | cmp - "$data/summary.txt"
+#+end_src
+
+To repeat the measurements, use the [[file:../../../README.org][repository instructions]] and the
+[[file:../../../config/rgsafemath_proof.yaml][pinned workflow configuration]]. Processor, compiler, thread placement
+and machine load affect the times.

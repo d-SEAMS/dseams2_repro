@@ -1,0 +1,214 @@
+{
+  "binding": "r",
+  "language": "R (dseams-r)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 4.51997323949312,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.079946048912698,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_r.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 20.77078819,
+      "off_r2_ms": 21.22664452,
+      "latest_r1_ms": 19.38486099,
+      "latest_r2_ms": 19.50359344,
+      "off_ms": 20.998716355,
+      "latest_ms": 19.444227214999998,
+      "speedup_latest_vs_off": 1.079946048912698,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 143,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 23.21863174,
+      "off_r2_ms": 23.99730682,
+      "latest_r1_ms": 19.24681664,
+      "latest_r2_ms": 20.09487152,
+      "off_ms": 23.60796928,
+      "latest_ms": 19.670844080000002,
+      "speedup_latest_vs_off": 1.2001502926863725,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 143,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "ozaki-i": {
+      "off_r1_ms": 31.79359436,
+      "off_r2_ms": 33.04004669,
+      "latest_r1_ms": 30.23052216,
+      "latest_r2_ms": 31.17132187,
+      "off_ms": 32.416820525,
+      "latest_ms": 30.700922015,
+      "speedup_latest_vs_off": 1.0558907810378346,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 143,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 97.87225723,
+      "off_r2_ms": 97.03826904,
+      "latest_r1_ms": 21.1250782,
+      "latest_r2_ms": 21.99697495,
+      "off_ms": 97.455263135,
+      "latest_ms": 21.561026575,
+      "speedup_latest_vs_off": 4.51997323949312,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 143,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "latest_extra": {
+        "r_version": "R version 4.6.1 (2026-06-24)",
+        "dseams_version": "2.19.0"
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    }
+  },
+  "repro": {
+    "cross_mode_parity": true,
+    "labels_sha256": "md5:fcfbd0ecbb6c27cbc81b1af3c2680963",
+    "counts": {
+      "clathrate": 53,
+      "cubic": 143,
+      "hexagonal": 167,
+      "interClathrate": 431,
+      "interfacial": 1431,
+      "water": 10063
+    },
+    "total_atoms": 12288,
+    "latest_ms": [
+      27.82344818,
+      27.4310112
+    ],
+    "published_chill_plus": {
+      "frame_sizes": [
+        4096,
+        4096,
+        4096
+      ],
+      "frame_sha256": [
+        "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+        "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+        "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+      ]
+    }
+  }
+}

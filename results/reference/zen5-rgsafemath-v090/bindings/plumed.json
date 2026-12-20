@@ -1,0 +1,174 @@
+{
+  "binding": "plumed",
+  "language": "PLUMED (dseams-plumed)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 1.044788320467345,
+    "ozaki2_faster": true,
+    "fp64_speedup": 1.0121293578188673,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_plumed.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 1799.239463172853,
+      "off_r2_ms": 1631.0833562165499,
+      "latest_r1_ms": 1750.2477876842022,
+      "latest_r2_ms": 1638.9660444110632,
+      "off_ms": 1715.1614096947014,
+      "latest_ms": 1694.6069160476327,
+      "speedup_latest_vs_off": 1.0121293578188673,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+      "counts": {
+        "nice": 12288,
+        "nmax": 12288,
+        "nclus": 3,
+        "nic": 12288,
+        "nih": 0,
+        "nmixed": 0,
+        "chillice": 12288,
+        "chillmax": 12288,
+        "chillinterfacial": 0,
+        "sixrings": 24576
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      },
+      "latest_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 1633.5249645635486,
+      "off_r2_ms": 1647.8092949837446,
+      "latest_r1_ms": 1658.551175147295,
+      "latest_r2_ms": 1632.4968682602048,
+      "off_ms": 1640.6671297736466,
+      "latest_ms": 1645.52402170375,
+      "speedup_latest_vs_off": 0.9970484223468981,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+      "counts": {
+        "nice": 12288,
+        "nmax": 12288,
+        "nclus": 3,
+        "nic": 12288,
+        "nih": 0,
+        "nmixed": 0,
+        "chillice": 12288,
+        "chillmax": 12288,
+        "chillinterfacial": 0,
+        "sixrings": 24576
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      },
+      "latest_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      }
+    },
+    "ozaki-i": {
+      "off_r1_ms": 1649.05128441751,
+      "off_r2_ms": 1648.4614228829741,
+      "latest_r1_ms": 1645.5534035339952,
+      "latest_r2_ms": 1646.1617918685079,
+      "off_ms": 1648.756353650242,
+      "latest_ms": 1645.8575977012515,
+      "speedup_latest_vs_off": 1.0017612434715124,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+      "counts": {
+        "nice": 12288,
+        "nmax": 12288,
+        "nclus": 3,
+        "nic": 12288,
+        "nih": 0,
+        "nmixed": 0,
+        "chillice": 12288,
+        "chillmax": 12288,
+        "chillinterfacial": 0,
+        "sixrings": 24576
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      },
+      "latest_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 1700.3449443727732,
+      "off_r2_ms": 1701.7486253753304,
+      "latest_r1_ms": 1626.716679893434,
+      "latest_r2_ms": 1629.5348526909947,
+      "off_ms": 1701.0467848740518,
+      "latest_ms": 1628.1257662922144,
+      "speedup_latest_vs_off": 1.044788320467345,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+      "counts": {
+        "nice": 12288,
+        "nmax": 12288,
+        "nclus": 3,
+        "nic": 12288,
+        "nih": 0,
+        "nmixed": 0,
+        "chillice": 12288,
+        "chillmax": 12288,
+        "chillinterfacial": 0,
+        "sixrings": 24576
+      },
+      "total_atoms": 12288,
+      "off_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      },
+      "latest_extra": {
+        "frames": 3,
+        "atoms_per_frame": 4096
+      }
+    }
+  },
+  "repro": {
+    "cross_mode_parity": true,
+    "labels_sha256": "089d9d430ab887900e769537d53bd22e4b0aee9868997031c13baea3a8c836c4",
+    "counts": {
+      "nice": 12288,
+      "nmax": 12288,
+      "nclus": 3,
+      "nic": 12288,
+      "nih": 0,
+      "nmixed": 0,
+      "chillice": 12288,
+      "chillmax": 12288,
+      "chillinterfacial": 0,
+      "sixrings": 24576
+    },
+    "total_atoms": 12288,
+    "latest_ms": [
+      1638.9384251087904,
+      1638.1501471623778
+    ]
+  }
+}

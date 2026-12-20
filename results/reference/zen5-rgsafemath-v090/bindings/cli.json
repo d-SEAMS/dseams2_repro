@@ -1,0 +1,214 @@
+{
+  "binding": "cli",
+  "language": "CLI (seams)",
+  "status": "ok",
+  "threads": 1,
+  "sum_mode": "repro",
+  "all_modes_parity": true,
+  "efficacy": {
+    "ozaki2_speedup": 3.3148446998828947,
+    "ozaki2_faster": true,
+    "fp64_speedup": 0.9056940546648993,
+    "fp64_no_regression": true
+  },
+  "eb_check": {
+    "checked": true,
+    "clean": true,
+    "log": "eb_check_cli.txt"
+  },
+  "modes": {
+    "fp64": {
+      "off_r1_ms": 68.86306870728731,
+      "off_r2_ms": 58.20316541939974,
+      "latest_r1_ms": 69.8101818561554,
+      "latest_r2_ms": 70.48690132796764,
+      "off_ms": 63.533117063343525,
+      "latest_ms": 70.14854159206152,
+      "speedup_latest_vs_off": 0.9056940546648993,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 12431,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 24576,
+      "off_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": false
+      },
+      "latest_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": true
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "dot2": {
+      "off_r1_ms": 60.61188504099846,
+      "off_r2_ms": 61.266493052244186,
+      "latest_r1_ms": 54.286825470626354,
+      "latest_r2_ms": 54.54400088638067,
+      "off_ms": 60.93918904662132,
+      "latest_ms": 54.41541317850351,
+      "speedup_latest_vs_off": 1.1198883824830532,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 12431,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 24576,
+      "off_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": false
+      },
+      "latest_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": true
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "ozaki-i": {
+      "off_r1_ms": 80.04812709987164,
+      "off_r2_ms": 78.70323210954666,
+      "latest_r1_ms": 80.40162548422813,
+      "latest_r2_ms": 77.3368151858449,
+      "off_ms": 79.37567960470915,
+      "latest_ms": 78.86922033503652,
+      "speedup_latest_vs_off": 1.0064215072435254,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 12431,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 24576,
+      "off_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": false
+      },
+      "latest_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": true
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    },
+    "ozaki-ii": {
+      "off_r1_ms": 199.6763050556183,
+      "off_r2_ms": 206.91303070634604,
+      "latest_r1_ms": 62.692370265722275,
+      "latest_r2_ms": 59.96475927531719,
+      "off_ms": 203.29466788098216,
+      "latest_ms": 61.32856477051973,
+      "speedup_latest_vs_off": 3.3148446998828947,
+      "arm_parity": true,
+      "cross_mode_parity": true,
+      "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+      "counts": {
+        "clathrate": 53,
+        "cubic": 12431,
+        "hexagonal": 167,
+        "interClathrate": 431,
+        "interfacial": 1431,
+        "water": 10063
+      },
+      "total_atoms": 24576,
+      "off_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": false
+      },
+      "latest_extra": {
+        "flag": "--features",
+        "rgsafemath_enabled": true
+      },
+      "published_chill_plus": {
+        "frame_sizes": [
+          4096,
+          4096,
+          4096
+        ],
+        "frame_sha256": [
+          "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+          "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+          "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+        ]
+      }
+    }
+  },
+  "repro": {
+    "cross_mode_parity": true,
+    "labels_sha256": "177e5d49ff6b33e46317f95399f41eb532f4f6d4446dec20c9ff8f0bd9943b22",
+    "counts": {
+      "clathrate": 53,
+      "cubic": 12431,
+      "hexagonal": 167,
+      "interClathrate": 431,
+      "interfacial": 1431,
+      "water": 10063
+    },
+    "total_atoms": 24576,
+    "latest_ms": [
+      73.20656906813383,
+      71.9920415431261
+    ],
+    "published_chill_plus": {
+      "frame_sizes": [
+        4096,
+        4096,
+        4096
+      ],
+      "frame_sha256": [
+        "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+        "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+        "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+      ]
+    }
+  }
+}
