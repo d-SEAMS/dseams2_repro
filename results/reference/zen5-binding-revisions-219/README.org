@@ -96,3 +96,58 @@ The CLI also reads three frames of =cubic-real-7.fixture.lammpstrj=.
 
 From this directory, =sha256sum -c SHA256SUMS= checks all fourteen
 records. Each line ends in =OK= for a matching file.
+
+* Repeating the two orders
+
+The [[file:../../../scripts/run_binding_revisions.py][release runner]] takes two prepared source and build trees. It
+runs one interface per invocation, so each language can load its own
+runtime. It uses the glibc loader trace on Linux. In each tree,
+=sources/= contains =seams-core=, =Dseams.jl= and =yodaStruct= at
+the versions listed above. The paths below are relative to
+=build-rgsafemath-proof/= in that tree. They match the layout of the
+[[file:../../../workflow/rgsafemath_proof.smk][binding build rules]]. A directory can be a symlink to a separate build.
+
+| Program | Relative path |
+|---------+---------------|
+| CLI and libraries | =latest/prefix/= including =lib/pkgconfig/seams.pc= |
+| Fortran | =bindings/fortran/latest/worker_fortran= |
+| Lua | =bindings/lua/latest/build/dseams_core.so= and its linkcell build |
+| Python | =bindings/python/latest/site/= |
+| R | =bindings/r/latest/rlib/= |
+| Rust | =bindings/rust/latest/src/target/release/examples/worker_rust= |
+
+Both arms use the candidate's Lua interpreter in
+=bindings/lua/lua54-prefix/bin/lua5.4= and Julia environment in
+=.julia-env/=. Put =julia= and =Rscript= on the path for their
+respective runs. Use a Python interpreter with the dependencies of
+=worker_python.py=. Run on one allocated CPU with the same compiler
+runtime in both arms.
+
+From the repository root, set =A= and =B= to the two tree roots and
+=OUT= to a new directory. The order of the four products also
+reverses in =baab=. Where the runtimes need different environments,
+run the corresponding loop body in that environment.
+
+#+begin_src sh
+A=/path/to/2.18.8
+B=/path/to/2.19.0
+OUT=build-binding-comparison
+for name in cli rust fortran python lua r julia; do
+    python scripts/run_binding_revisions.py "$name" abba \
+        --baseline "$A" --candidate "$B" --output "$OUT"
+done
+for name in julia r lua python fortran rust cli; do
+    python scripts/run_binding_revisions.py "$name" baab \
+        --baseline "$A" --candidate "$B" --output "$OUT"
+done
+(cd "$OUT" && sha256sum abba/*.json baab/*.json > SHA256SUMS)
+python scripts/summarize_binding_revisions.py --campaign "$OUT" > "$OUT/summary.csv"
+python scripts/summarize_binding_revisions.py --campaign "$OUT" --check
+#+end_src
+
+Each command prints the order, interface, product and measured ratio.
+The final check prints =28 comparisons verified=. Timing ratios depend
+on the host. Only the classifications are compared with the common
+reference. The runner keeps the untimed traces in =loaders/= and
+refuses to reuse the same interface and order there. These traces
+contain machine paths and are separate from the fourteen records.
