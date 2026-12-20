@@ -26,6 +26,15 @@ flags=$(PKG_CONFIG_PATH="$a/build/meson-uninstalled:${PKG_CONFIG_PATH:-}" pkg-co
 # shellcheck disable=SC2086
 "${CXX:-g++}" -std=c++20 -O3 -march=native -DNDEBUG -DEIGEN_DONT_PARALLELIZE \
     -fopenmp -ffp-contract=off -Wall "$here/measure.cpp" $flags -Wl,--enable-new-dtags -o "$out/ql"
+# A toolchain wrapper can force DT_RPATH, which takes precedence over
+# LD_LIBRARY_PATH. Convert it to RUNPATH on the benchmark executable only.
+dynamic=$(LC_ALL=C readelf -d "$out/ql")
+if [[ $dynamic == *"(RPATH)"* ]]; then
+    rpath=$(patchelf --print-rpath "$out/ql")
+    patchelf --set-rpath "$rpath" "$out/ql"
+    dynamic=$(readelf -d "$out/ql")
+    [[ $dynamic == *"(RUNPATH)"* ]]
+fi
 basepath=${LD_LIBRARY_PATH:-}
 echo 'process,sha256,input,sites,product,order,median_ms' > "$out/runs.csv"
 cd "$a"
