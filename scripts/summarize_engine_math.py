@@ -16,6 +16,16 @@ FIXTURES = ("nucleation_three", "mW_cubic")
 LABEL_ROUTES = ("labels_rows", "labels_csr", "labels_fused")
 
 
+def report_json(path, data, check):
+    """Compare an archived report without overwriting the evidence."""
+    content = json.dumps(data, indent=2, allow_nan=False) + "\n"
+    if check:
+        if path.read_text(encoding="utf-8") != content:
+            raise ValueError(f"{path}: report differs from the raw measurements")
+    else:
+        path.write_text(content, encoding="utf-8")
+
+
 def abba(values):
     """The central runs time the candidate, the outer runs the baseline."""
     a, b, c, d = values
@@ -158,6 +168,7 @@ def main():
     parser.add_argument("--baseline-ref", required=True)
     parser.add_argument("--candidate-ref", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--check", action="store_true", help="Compare against the existing output without writing")
     args = parser.parse_args()
     order = ("base", args.candidate, args.candidate, "base")
     stems = [f"{i}-{arm}" for i, arm in enumerate(order, 1)]
@@ -171,7 +182,7 @@ def main():
             for name in FIXTURES
         },
     }
-    args.output.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    report_json(args.output, data, args.check)
 
 
 if __name__ == "__main__":

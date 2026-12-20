@@ -54,7 +54,8 @@ compare the label assigned to each particle.
 
 From the repository root, use the stored JSON and TSV files to
 recalculate the summary. The verifier checks the counts, histograms
-and label digests. A matching result produces no output from =cmp=.
+and label digests. With =--check= it compares the computed report with
+the archived summary in place. A matching report produces no output.
 
 #+begin_src sh
 data=results/reference/zen5-rgsafemath-v090/paired
@@ -62,8 +63,7 @@ uv run --no-project --python 3.12 python scripts/summarize_engine_math.py \
     "$data/corpus" "$data/kernels" --candidate candidate \
     --baseline-ref c8bfae8b8a5c8b7971c72b4bc806aa8df9df1efd \
     --candidate-ref bdb4223e9639a2067e8688e9e66d5bb597ae20bd \
-    --output results/paired-check.json
-cmp "$data/summary.json" results/paired-check.json
+    --output "$data/summary.json" --check
 #+end_src
 
 To repeat the measurements on a different processor, follow

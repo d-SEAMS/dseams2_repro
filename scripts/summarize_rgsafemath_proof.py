@@ -13,7 +13,7 @@ import statistics
 import struct
 from pathlib import Path
 
-from summarize_engine_math import abba, labels
+from summarize_engine_math import abba, labels, report_json
 
 
 STRESS_CASES = (
@@ -204,6 +204,7 @@ def main() -> int:
     parser.add_argument("--expected-bindings", nargs="+", help="Require these reports and their test and loader records")
     parser.add_argument("--compare-published", nargs="+", help="Bindings sharing the CLI fixture")
     parser.add_argument("--published-frames", type=int, default=0)
+    parser.add_argument("--check", action="store_true", help="Compare against summary.json without writing")
     args = parser.parse_args()
 
     latest_label = args.latest_label
@@ -475,7 +476,7 @@ def main() -> int:
         print(f"Published CHILL+ matched across {', '.join(proof['bindings'])} "
               f"for {sum(proof['frame_sizes'])} particles in {len(proof['frame_sizes'])} frames.")
 
-    (res / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    report_json(res / "summary.json", summary, args.check)
     return 0
 
 

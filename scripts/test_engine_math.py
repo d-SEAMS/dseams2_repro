@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import run_binding_abba as binding
-from summarize_engine_math import PRODUCTS, abba, corpus, kernels
+from summarize_engine_math import PRODUCTS, abba, corpus, kernels, report_json
 from summarize_rgsafemath_proof import (
     compare_published,
     validate_binding,
@@ -195,6 +195,19 @@ class StressProof(unittest.TestCase):
 
 
 class EvidenceProof(unittest.TestCase):
+    def test_compare_preserves_the_archived_report(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "summary.json"
+            with self.assertRaises(FileNotFoundError):
+                report_json(path, {"sum": 1.0}, check=True)
+            self.assertFalse(path.exists())
+            report_json(path, {"sum": 1.0}, check=False)
+            original = path.read_bytes()
+            report_json(path, {"sum": 1.0}, check=True)
+            with self.assertRaisesRegex(ValueError, "report differs"):
+                report_json(path, {"sum": 2.0}, check=True)
+            self.assertEqual(original, path.read_bytes())
+
     def test_records_match_requested_bindings(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
