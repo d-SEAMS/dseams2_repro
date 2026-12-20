@@ -16,6 +16,7 @@ from summarize_rgsafemath_proof import (
     validate_binding,
     validate_evidence,
     validate_stress,
+    validate_synthetic,
     validate_trials,
 )
 from worker_cli import published_frames
@@ -60,6 +61,55 @@ class EngineProof(unittest.TestCase):
                     data[key][rep]["labels"][0]["ozaki-ii"]["hist"] = "3:2"
                     with self.assertRaises(ValueError):
                         validate_trials(data)
+
+    def test_trial_timings_match_each_trajectory(self):
+        runs = {(arm, t): [benchmark(t), benchmark(t)]
+                for arm in ("off", "v060", "latest") for t in (1, 8)}
+        for samples in runs.values():
+            for sample in samples:
+                sample["kernels"].append({"file": "ice", "frame": 1,
+                                          "kernel": "rdf", "median_ms": 8})
+        self.assertEqual(validate_trials(runs)["trials_checked"], 12)
+        changes = (
+            lambda s: s["kernels"].pop(),
+            lambda s: s["kernels"].append(s["kernels"][0].copy()),
+            lambda s: s["kernels"][0].update(frame=2),
+            lambda s: s["kernels"][0].update(median_ms=-1),
+            lambda s: s["kernels"][0].update(min_ms=4, max_ms=5),
+            lambda s: s["kernels"][0].update(max_ms=math.inf),
+            lambda s: s.update(reps=4),
+            lambda s: s.update(warmup_discarded=0),
+        )
+        for case, change in enumerate(changes):
+            with self.subTest(case=case):
+                broken = copy.deepcopy(runs)
+                change(broken[("latest", 8)][1])
+                with self.assertRaises(ValueError):
+                    validate_trials(broken)
+
+    def test_synthetic_timing_dimensions(self):
+        gemm = [{"n": n, "fp64_median_ms": 1, "ozaki2_median_ms": 3,
+                 "max_abs_vs_fp64": 0} for n in (32, 64, 128, 256, 512)]
+        gemm.append({"n": 14, "fp64_median_ms": 1, "dot2_median_ms": 2,
+                     "ozaki1_median_ms": 3, "ozaki2_median_ms": 4})
+        data = {"synthetic_gemm": gemm, "reductions": {
+            "n": 65536, "left_median_ms": 2, "pairwise_median_ms": 3,
+            "neumaier_median_ms": 4, "repro_median_ms": 5}}
+        validate_synthetic(data)
+        for case, change in enumerate((
+            lambda s: s["synthetic_gemm"].reverse(),
+            lambda s: s["synthetic_gemm"][1].update(n=32),
+            lambda s: s["synthetic_gemm"][2].update(ozaki2_median_ms=0),
+            lambda s: s["synthetic_gemm"][3].update(max_abs_vs_fp64=math.nan),
+            lambda s: s["synthetic_gemm"][-1].update(dot2_median_ms=-1),
+            lambda s: s["reductions"].update(n=1),
+            lambda s: s["reductions"].update(repro_median_ms=math.inf),
+        )):
+            with self.subTest(case=case):
+                broken = copy.deepcopy(data)
+                change(broken)
+                with self.assertRaises(ValueError):
+                    validate_synthetic(broken)
 
     def test_missing_or_duplicate_frame(self):
         for key in ("labels", "kernels"):
