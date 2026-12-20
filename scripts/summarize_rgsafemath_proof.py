@@ -10,9 +10,59 @@ import csv
 import json
 import math
 import statistics
+import struct
 from pathlib import Path
 
 from summarize_engine_math import abba, labels
+
+
+STRESS_CASES = (
+    "uniform_0_1",
+    "narrow_signed",
+    "wide_mixed_exp_500",
+    "adversarial_cancel",
+    "hard_cancel_cascade",
+)
+STRESS_SIZES = (65536, 1000000)
+
+
+def validate_stress(rows):
+    """Read the two samples of each sum in the ABC-CBA order of repro_stress."""
+    expected = [
+        (case, n, arm)
+        for arm in ("off", "v060", "latest", "latest", "v060", "off")
+        for n in STRESS_SIZES
+        for case in STRESS_CASES
+    ]
+    if len(rows) != len(expected):
+        raise ValueError(f"expected {len(expected)} stress rows, got {len(rows)}")
+    by_key = collections.defaultdict(list)
+    for row, key in zip(rows, expected):
+        case, n, arm = key
+        if (row["case"], int(row["n"]), row["build"]) != key:
+            raise ValueError(f"stress order differs at {key}")
+        value = float(row["val"])
+        if not math.isfinite(value) or row["bits"] != "0x" + struct.pack(">d", value).hex():
+            raise ValueError(f"{key}: stress value differs from its binary64 encoding")
+        timing = float(row["median_ms"])
+        if not math.isfinite(timing) or timing <= 0:
+            raise ValueError(f"{key}: invalid stress timing")
+        if row["rev_bit_same"] != "1":
+            raise ValueError(f"{key}: sum changed under reversal")
+        if by_key[key] and row["bits"] != by_key[key][0]["bits"]:
+            raise ValueError(f"{key}: sum changed between samples")
+        # repro_stress prints a six-place scientific error for the two
+        # cancellation fixtures. It uses -1 for the three random inputs.
+        if case == "adversarial_cancel":
+            error = abs(value - (n // 4) * (1.0 + 1e-8))
+        elif case == "hard_cancel_cascade":
+            error = abs(value - (n // 8) * 1e-12)
+        else:
+            error = -1.0
+        if float(row["abs_err"]) != float(f"{error:.6e}"):
+            raise ValueError(f"{key}: stress error differs from the computed residual")
+        by_key[key].append(row)
+    return by_key
 
 
 def validate_trials(runs):
@@ -302,23 +352,15 @@ def main() -> int:
     print(json.dumps(parity_obj, indent=2))
 
     print("\n=== PART 1: REPROSUM STRESS & EXACTNESS PROOF (SEAMS::PRODUCT::REPROSUM) ===")
-    rows = list(csv.DictReader((res / "repro_stress.csv").open(encoding="utf-8")))
-    by_key = collections.defaultdict(list)
-    for r in rows:
-        by_key[(r["case"], int(r["n"]), r["build"])].append(r)
+    with (res / "repro_stress.csv").open(encoding="utf-8", newline="") as stream:
+        by_key = validate_stress(list(csv.DictReader(stream)))
     print(
         f"{'Case':22s} {'N':>8s} {f'v60=={short_lat}':>9s} {f'OFF=={short_lat}':>9s} {'OFF(ms)':>10s}"
         f" {'v0.6.0(ms)':>11s} {f'{latest_label}(ms)':>11s} {f'{short_lat}/OFF':>9s} {f'{short_lat}/v060':>9s}"
         f" {'OFF_err':>10s} {f'{short_lat}_err':>10s}"
     )
-    for case in (
-        "uniform_0_1",
-        "narrow_signed",
-        "wide_mixed_exp_500",
-        "adversarial_cancel",
-        "hard_cancel_cascade",
-    ):
-        for n in (65536, 1000000):
+    for case in STRESS_CASES:
+        for n in STRESS_SIZES:
             b_off = {r["bits"] for r in by_key[(case, n, "off")]}
             b_060 = {r["bits"] for r in by_key[(case, n, "v060")]}
             b_lat = {r["bits"] for r in by_key[(case, n, "latest")]}
