@@ -58,3 +58,7 @@ class WaterOrder(unittest.TestCase):
             summarize(data)
         with self.assertRaisesRegex(ValueError, "order"):
             summarize(example()[:4])
+
+
+if __name__ == "__main__":
+    unittest.main()
