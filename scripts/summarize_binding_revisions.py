@@ -82,8 +82,8 @@ def compare(records, reference, interface, product):
     return a, b, *ratios, a / b
 
 
-def summarize():
-    raw = checksums(CAMPAIGN)
+def summarize(campaign=CAMPAIGN):
+    raw = checksums(campaign)
     names = {f"{order}/{name}.json" for order in ORDERS for name in INTERFACES}
     if set(raw) != names:
         raise ValueError("expected one record per interface and order")
@@ -102,7 +102,7 @@ def summarize():
             raise ValueError(f"{name} disagrees on published CHILL+ frame labels")
         records = {}
         for order in ORDERS:
-            data = read_record(CAMPAIGN, f"{order}/{name}.json", raw)
+            data = read_record(campaign, f"{order}/{name}.json", raw)
             if set(data) != set(PRODUCTS):
                 raise ValueError(f"unexpected products for {order}/{name}")
             records[order] = data
@@ -118,10 +118,11 @@ def summarize():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the committed CSV")
+    parser.add_argument("--campaign", type=Path, default=CAMPAIGN, help="two-order dataset")
     args = parser.parse_args()
-    summary = summarize()
+    summary = summarize(args.campaign)
     if args.check:
-        if (CAMPAIGN / "summary.csv").read_text() != summary:
+        if (args.campaign / "summary.csv").read_text() != summary:
             sys.exit("summary.csv disagrees with the archived measurements")
         print(f"{len(INTERFACES) * len(PRODUCTS)} comparisons verified")
     else:
