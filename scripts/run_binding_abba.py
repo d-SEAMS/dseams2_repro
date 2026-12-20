@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -19,6 +20,20 @@ def parse_last_json(stdout: str, label: str) -> dict:
         if ln.startswith("{") and ln.endswith("}"):
             return json.loads(ln)
     raise RuntimeError(f"{label}: worker produced no JSON payload:\n{stdout}")
+
+
+def published_signature(stdout: str, label: str) -> dict | None:
+    """One byte per atom in trajectory order, with explicit frame boundaries."""
+    marker = "PUBLISHED_CHILL_PLUS "
+    frames = [line[len(marker):] for line in stdout.splitlines() if line.startswith(marker)]
+    if not frames:
+        return None
+    if any(not row or set(row) - set("012345678") for row in frames):
+        raise ValueError(f"{label}: invalid published CHILL+ label")
+    return {
+        "frame_sizes": [len(row) for row in frames],
+        "frame_sha256": [hashlib.sha256(bytes(map(int, row))).hexdigest() for row in frames],
+    }
 
 
 def run_worker(cmd: list[str], extra_env: dict[str, str], label: str) -> dict:
@@ -38,11 +53,17 @@ def run_worker(cmd: list[str], extra_env: dict[str, str], label: str) -> dict:
         raise ValueError(f"{label}: invalid median time {median}")
     if not result["labels_sha256"] or not result["counts"] or result["total_atoms"] <= 0:
         raise ValueError(f"{label}: empty classification result")
+    published = published_signature(proc.stdout, label)
+    if published is not None:
+        result["published_chill_plus"] = published
     return result
 
 
 def same_labels(result: dict, reference: dict) -> bool:
-    return all(result[k] == reference[k] for k in ("labels_sha256", "counts", "total_atoms"))
+    return (
+        all(result[k] == reference[k] for k in ("labels_sha256", "counts", "total_atoms"))
+        and result.get("published_chill_plus") == reference.get("published_chill_plus")
+    )
 
 
 def check_eb_log(path: Path | None) -> dict:
@@ -139,6 +160,9 @@ def main() -> int:
             "latest_extra": runs["latest"][0].get("extra", {}),
         }
 
+        if "published_chill_plus" in control:
+            mode_results[mode]["published_chill_plus"] = control["published_chill_plus"]
+
     repro = None
     if args.check_repro:
         env = {**latest_env_base, **common_env, "SEAMS_PRODUCT": "repro", "SEAMS_SUM": "repro"}
@@ -154,6 +178,9 @@ def main() -> int:
             "total_atoms": samples[0]["total_atoms"],
             "latest_ms": [float(r["median_ms"]) for r in samples],
         }
+
+        if "published_chill_plus" in samples[0]:
+            repro["published_chill_plus"] = samples[0]["published_chill_plus"]
 
     eb_info = check_eb_log(Path(args.eb_check) if args.eb_check else None)
 
