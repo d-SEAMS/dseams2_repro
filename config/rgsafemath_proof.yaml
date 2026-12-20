@@ -8,7 +8,7 @@ log_dir: "logs/rgsafemath-proof"
 # Core repositories (Part 1 + shared engine prefix for Part 2)
 seams_core_dir: "sources/seams-core"
 seams_core_repo: "https://github.com/d-SEAMS/seams-core.git"
-seams_core_ref: "f8f077076f1ec09a6a85235ffcea62cfa6e14bcb"
+seams_core_ref: "bdb4223e9639a2067e8688e9e66d5bb597ae20bd"
 
 rgsafemath_repo: "https://github.com/OmniPotentRPC/rgsafemath.git"
 rgsafemath_v060_dir: "sources/rgsafemath-v060"
