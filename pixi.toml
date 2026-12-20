@@ -44,6 +44,7 @@ ovito = ">=3.10"
 genice2 = ">=2.2"
 
 [tasks]
+verify-arithmetic = "bash scripts/verify_arithmetic.sh"
 # Login node: sources, wraps, data, HyperQueue
 prep = "bash scripts/elja_submit.sh prep"
 # Exclusive Slurm allocation with HyperQueue inside
