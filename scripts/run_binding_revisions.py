@@ -9,15 +9,18 @@ import re
 import sys
 from pathlib import Path
 
-from run_binding_abba import PRODUCTS, run_worker
+from run_binding_abba import run_worker
 from summarize_binding_revisions import (
     BACKENDS,
+    BACKEND_BY_VERSION,
     INTERFACES,
     ORDERS,
-    VERSIONS,
+    PAIRS,
+    add_comparison,
     checksums,
     process_median,
     read_record,
+    shared_products,
 )
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -48,16 +51,16 @@ def check_loader(logs, arm, directory, lua):
         raise ValueError(f"{arm} expected {required} under {root}, observed {sorted(loaded)}")
 
 
-def worker(name, arm, source, candidate):
+def worker(name, version, source, candidate):
     build = source / BUILD
     prefix = build / "latest/prefix"
     lib = prefix / "lib"
     pc = (lib / "pkgconfig/seams.pc").read_text().splitlines()
     wrap = (source / "sources/seams-core/subprojects/rgsafemath.wrap").read_text().splitlines()
-    backend = {"a": "0.8.0", "b": "0.9.0"}[arm]
-    if f"Version: {VERSIONS[arm]}" not in pc or f"revision = v{backend}" not in wrap:
-        raise ValueError(f"expected seams {VERSIONS[arm]} and rgsafemath {backend} in {source}")
-    if arm == "b" and f"rgsafemath_version={backend}" not in pc:
+    backend = BACKEND_BY_VERSION[version]
+    if f"Version: {version}" not in pc or f"revision = v{backend}" not in wrap:
+        raise ValueError(f"expected seams {version} and rgsafemath {backend} in {source}")
+    if backend == "0.9.0" and f"rgsafemath_version={backend}" not in pc:
         raise ValueError(f"unexpected rgsafemath installation in {lib}")
     extension = build / "bindings" / name / "latest"
     common = candidate / BUILD
@@ -101,14 +104,14 @@ def worker(name, arm, source, candidate):
         cmd = ["Rscript", SCRIPTS / "worker_r.R", extension / "rlib", *args, "1"]
     elif name == "lua":
         module = source / "sources/yodaStruct"
-        if f"version : '{VERSIONS[arm]}'," not in (module / "meson.build").read_text():
+        if f"version : '{version}'," not in (module / "meson.build").read_text():
             raise ValueError(f"unexpected Lua version in {module}")
         expected = extension / "build"
         env.update(LUA_PATH=f"{module}/lua/?.lua;;", LUA_CPATH=f"{expected}/?.so;;")
         cmd = [common / "bindings/lua/lua54-prefix/bin/lua5.4", SCRIPTS / "worker_lua.lua", *args]
     elif name == "julia":
         module = source / "sources/Dseams.jl"
-        if f'version = "{VERSIONS[arm]}"' not in (module / "Project.toml").read_text().splitlines():
+        if f'version = "{version}"' not in (module / "Project.toml").read_text().splitlines():
             raise ValueError(f"unexpected Julia version in {module}")
         env.update(SEAMS_LIB=str(lib / "libseams.so"), SEAMS_LANG_LIB=str(lib / "libseams_lang.so"))
         cmd = [
@@ -123,28 +126,31 @@ def worker(name, arm, source, candidate):
     return list(map(str, cmd)), env, expected
 
 
-def measure(name, order, roots, output):
+def measure(name, order, roots, output, versions):
     ref = read_record(BACKENDS, f"bindings/{name}.json", checksums(BACKENDS))["modes"]["fp64"]
-    workers = {arm: worker(name, arm, tree, roots["b"]) for arm, tree in roots.items()}
+    workers = {
+        arm: worker(name, versions[arm], tree, roots["b"]) for arm, tree in roots.items()
+    }
     logs = output / "loaders" / order / name
     logs.mkdir(parents=True)
     for arm, (cmd, env, expected) in workers.items():
         trace = dict(env, SEAMS_PRODUCT="fp64", LD_DEBUG="libs", LD_DEBUG_OUTPUT=str(logs / arm))
         record = run_worker(cmd, trace, f"{name}/{arm}/probe")
-        process_median(record, ref, name, arm)
+        process_median(record, ref, name, arm, versions)
         check_loader(logs, arm, expected, name == "lua")
 
     report = {}
-    for product in PRODUCTS if order == "abba" else reversed(PRODUCTS):
+    products = shared_products(versions)
+    for product in products if order == "abba" else reversed(products):
         records = []
         times = {"a": [], "b": []}
         for i, arm in enumerate(order):
             cmd, env, _ = workers[arm]
             record = run_worker(cmd, dict(env, SEAMS_PRODUCT=product), f"{name}/{product}/{i}")
-            times[arm].append(process_median(record, ref, name, arm))
+            times[arm].append(process_median(record, ref, name, arm, versions))
             records.append(record)
         ratio = sum(times["a"]) / sum(times["b"])
-        report[product] = {order: records, "ratio": ratio}
+        report[product] = {order: records, "ratio": ratio, "versions": versions}
         print(f"{order} {name} {product} {ratio:.6f}", flush=True)
     directory = output / order
     directory.mkdir(exist_ok=True)
@@ -160,13 +166,14 @@ def main():
     parser.add_argument("--baseline", required=True, type=Path)
     parser.add_argument("--candidate", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    add_comparison(parser)
     args = parser.parse_args()
     roots = {"a": args.baseline.resolve(), "b": args.candidate.resolve()}
     for name, digest in TRAJECTORIES.items():
         path = roots["b"] / "sources/seams-core/input/traj" / name
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"unexpected trajectory {path}")
-    measure(args.interface, args.order, roots, args.output.resolve())
+    measure(args.interface, args.order, roots, args.output.resolve(), PAIRS[args.comparison])
 
 
 if __name__ == "__main__":

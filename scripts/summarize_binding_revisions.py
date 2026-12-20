@@ -18,13 +18,32 @@ CAMPAIGN = REFERENCE / "zen5-binding-revisions-219"
 BACKENDS = REFERENCE / "zen5-rgsafemath-v090"
 INTERFACES = ("cli", "fortran", "julia", "lua", "python", "r", "rust")
 ORDERS = ("abba", "baab")
-VERSIONS = {"a": "2.18.8", "b": "2.19.0"}
+BACKEND_BY_VERSION = {"2.18.8": "0.8.0", "2.19.0": "0.9.0", "2.19.1": "0.9.0"}
+DEFAULT_PAIR = "2.18.8..2.19.0"
+PAIRS = {
+    f"{a}..{b}": {"a": a, "b": b}
+    for i, a in enumerate(BACKEND_BY_VERSION)
+    for b in tuple(BACKEND_BY_VERSION)[i + 1 :]
+}
+VERSIONS = PAIRS[DEFAULT_PAIR]
 VERSION_KEY = {
     "fortran": "seams_version",
     "python": "pydseams_version",
     "r": "dseams_version",
     "rust": "seams_version",
 }
+
+
+def add_comparison(parser):
+    parser.add_argument(
+        "--comparison", choices=PAIRS, default=DEFAULT_PAIR, help="baseline..candidate"
+    )
+
+
+def shared_products(versions):
+    if "2.18.8" in versions.values():
+        return PRODUCTS
+    return (*PRODUCTS, "repro")
 
 
 def checksums(root):
@@ -44,12 +63,12 @@ def read_record(root, name, manifest):
     return json.loads(data)
 
 
-def process_median(record, reference, interface, arm):
+def process_median(record, reference, interface, arm, versions=VERSIONS):
     if not same_labels(record, reference):
         raise ValueError("classification differs from reference")
     key = VERSION_KEY.get(interface)
-    if key and record["extra"][key] != VERSIONS[arm]:
-        raise ValueError(f"expected {key} {VERSIONS[arm]}")
+    if key and record["extra"][key] != versions[arm]:
+        raise ValueError(f"expected {key} {versions[arm]}")
     if interface == "cli" and record["extra"]["rgsafemath_enabled"] is not True:
         raise ValueError("rgsafemath disabled")
     times = record["times_ms"]
@@ -64,25 +83,29 @@ def process_median(record, reference, interface, arm):
     return midpoint
 
 
-def compare(records, reference, interface, product):
+def compare(records, reference, interface, product, versions=VERSIONS):
     pooled = {"a": [], "b": []}
     ratios = []
     for order in ORDERS:
         batch = records[order][product]
+        # The original 2.18.8..2.19.0 archive predates per-batch version stamps.
+        if batch.get("versions", VERSIONS) != versions:
+            raise ValueError(f"{order} has a different release pair")
         medians = {"a": [], "b": []}
         for arm, record in zip(order, batch[order], strict=True):
-            median = process_median(record, reference, interface, arm)
+            median = process_median(record, reference, interface, arm, versions)
             medians[arm].append(median)
             pooled[arm].append(median)
         ratio = statistics.fmean(medians["a"]) / statistics.fmean(medians["b"])
         if not math.isclose(ratio, batch["ratio"], rel_tol=1e-14):
             raise ValueError(f"{order} ratio disagrees with process medians")
         ratios.append(ratio)
-    a, b = (statistics.fmean(pooled[arm]) for arm in VERSIONS)
+    a, b = (statistics.fmean(pooled[arm]) for arm in ("a", "b"))
     return a, b, *ratios, a / b
 
 
-def summarize(campaign=CAMPAIGN):
+def summarize(campaign=CAMPAIGN, versions=VERSIONS):
+    products = shared_products(versions)
     raw = checksums(campaign)
     names = {f"{order}/{name}.json" for order in ORDERS for name in INTERFACES}
     if set(raw) != names:
@@ -90,9 +113,8 @@ def summarize(campaign=CAMPAIGN):
     signed = checksums(BACKENDS)
     output = io.StringIO()
     writer = csv.writer(output, lineterminator="\n")
-    writer.writerow(
-        ["binding", "product", "v2.18.8_ms", "v2.19.0_ms", "abba_ratio", "baab_ratio", "ratio"]
-    )
+    columns = [f"v{versions[arm]}_ms" for arm in ("a", "b")]
+    writer.writerow(["binding", "product", *columns, "abba_ratio", "baab_ratio", "ratio"])
     published = None
     for name in INTERFACES:
         reference = read_record(BACKENDS, f"bindings/{name}.json", signed)["modes"]["fp64"]
@@ -103,12 +125,12 @@ def summarize(campaign=CAMPAIGN):
         records = {}
         for order in ORDERS:
             data = read_record(campaign, f"{order}/{name}.json", raw)
-            if set(data) != set(PRODUCTS):
+            if set(data) != set(products):
                 raise ValueError(f"unexpected products for {order}/{name}")
             records[order] = data
-        for product in PRODUCTS:
+        for product in products:
             try:
-                values = compare(records, reference, name, product)
+                values = compare(records, reference, name, product, versions)
             except (KeyError, TypeError, ValueError) as exc:
                 raise ValueError(f"{name}/{product} {exc}") from exc
             writer.writerow([name, product, *(f"{value:.6f}" for value in values)])
@@ -119,12 +141,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the committed CSV")
     parser.add_argument("--campaign", type=Path, default=CAMPAIGN, help="two-order dataset")
+    add_comparison(parser)
     args = parser.parse_args()
-    summary = summarize(args.campaign)
+    versions = PAIRS[args.comparison]
+    summary = summarize(args.campaign, versions)
     if args.check:
         if (args.campaign / "summary.csv").read_text() != summary:
             sys.exit("summary.csv disagrees with the archived measurements")
-        print(f"{len(INTERFACES) * len(PRODUCTS)} comparisons verified")
+        count = len(INTERFACES) * len(shared_products(versions))
+        print(f"{count} comparisons verified")
     else:
         sys.stdout.write(summary)
 
