@@ -40,6 +40,7 @@ patch=zen5-rgsafemath-2191
 check_backend zen5-rgsafemath-v090 "$v2190"
 check_engine zen5-rgsafemath-v090/paired "$baseline" "$v2190"
 check_engine "$patch/paired" "$baseline" "$measured"
+python "$reference/$patch/maintenance/order/summarize.py"
 for order in original abba baab; do
     dir="$patch/maintenance/$order"
     cmp "$reference/$patch/paired/inputs.sha256" "$reference/$dir/inputs.sha256"
