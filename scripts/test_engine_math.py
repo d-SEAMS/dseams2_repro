@@ -184,6 +184,24 @@ class BindingProof(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing reproducible"):
             validate_binding(data, True)
 
+    def test_binding_report_matches_raw_measurements(self):
+        data = self.compare(False)
+        validate_binding(data, True, PRODUCTS)
+        for field, value, error in (
+            ("arm_parity", False, "control and candidate"),
+            ("off_r2_ms", 5.0, "means differ"),
+            ("latest_r1_ms", 0.0, "invalid timing"),
+            ("speedup_latest_vs_off", 12.0, "speedup differs"),
+        ):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(data)
+                changed["modes"]["dot2"][field] = value
+                with self.assertRaisesRegex(ValueError, error):
+                    validate_binding(changed, True, PRODUCTS)
+        del data["modes"]["ozaki-ii"]
+        with self.assertRaisesRegex(ValueError, "requested products"):
+            validate_binding(data, True, PRODUCTS)
+
     def test_second_repro_classification_is_checked(self):
         data = self.compare(True)
         self.assertEqual(data["status"], "parity_mismatch")
