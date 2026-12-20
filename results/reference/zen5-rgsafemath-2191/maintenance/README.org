@@ -1,0 +1,73 @@
+#+TITLE: Comparing d-SEAMS 2.19.0 and 2.19.1 on one Zen 5 core
+#+FILETAGS: :dseams:rgsafemath:benchmarks:
+#+DATE: 2026-12-20
+#+DESCRIPTION: Engine measurements on the same trajectories in two process orders.
+
+* Reading the comparison
+
+A denotes the 2.19.0 release at =bdb4223e9=. B denotes the 2.19.1
+version commit at =58013e6e3=. Revision =3fa479606= changes only
+the coverage runner in =.github/workflows/ci_test.yml=. The release
+sources match the measured ones.
+
+The [[file:original/summary.json][initial comparison]] in job 53867 used A-B-B-A. The two A
+measurements for the radial distribution function (RDF) differed by
+a factor of two, 1,592.9 and 776.4 ms. Job 53892 ran both
+[[file:abba/summary.json][A-B-B-A]] and [[file:baab/summary.json][B-A-A-B]] within one allocation. Each timing below is
+the mean of the four measurements of that version in job 53892.
+Each measurement sums the per-file medians of 11 calls, excluding a
+warmup. The ratios give the time for A divided by the time for B.
+A value above one favours 2.19.1.
+
+| Operation | Initial A/B | ABBA A/B | BAAB A/B | A (ms) | B (ms) | Combined A/B |
+|-----------+-------------+----------+----------+--------+--------+--------------|
+| =chill_plus_dot2= | 1.103 | 1.066 | 1.224 | 7.8962 | 6.9174 | 1.141 |
+| =chill_plus_fp64= | 1.147 | 1.014 | 1.140 | 6.4280 | 5.9756 | 1.076 |
+| =chill_plus_ozaki-i= | 0.946 | 0.926 | 1.065 | 38.316 | 38.605 | 0.993 |
+| =chill_plus_ozaki-ii= | 1.024 | 0.954 | 1.207 | 13.678 | 12.715 | 1.076 |
+| =knn4= | 3.440 | 4.052 | 3.617 | 43.738 | 11.413 | 3.832 |
+| =rdf= | 0.860 | 1.145 | 1.040 | 965.71 | 886.07 | 1.090 |
+| =steinhardt_q3_q12_fp64= | 0.909 | 0.838 | 1.204 | 11.274 | 11.130 | 1.013 |
+| =steinhardt_q3_q12_ozaki1= | 0.905 | 0.920 | 0.930 | 43.632 | 47.155 | 0.925 |
+| =steinhardt_q3_q12_pairwise= | 0.901 | 0.876 | 1.100 | 13.310 | 13.521 | 0.984 |
+| =left= | 1.022 | 1.028 | 1.038 | 0.030237 | 0.029265 | 1.033 |
+| =pairwise= | 1.053 | 0.977 | 1.278 | 0.026518 | 0.023670 | 1.120 |
+| =neumaier= | 0.973 | 1.017 | 1.070 | 0.0072360 | 0.0069355 | 1.043 |
+| =repro= | 1.005 | 1.070 | 1.151 | 0.13937 | 0.12552 | 1.110 |
+
+Four-neighbour search was faster in all three runs. The RDF and
+several Steinhardt measurements changed direction with the run.
+Steinhardt orders 3 and 12 under Ozaki-I took 8.1% longer in the
+combined comparison. The two builds have identical object files for
+=steinhardt_parallel.cpp= and =rdf.cpp=. They call into other
+translation units, including the arithmetic and neighbour routines.
+
+All three comparisons used the same [[file:original/inputs.sha256][22 trajectories]]. They agree on
+the CHILL+ labels across 498 frames and 315,659 particle observations
+in the four common modes recorded by =bench_ozaki=. The per-particle
+label digest is =d3c0baaea72bf52402484dbbb9eb83ec1122951d405d9dbf493dbe92fb49b49a=.
+
+* Rechecking the measurements
+
+The [[file:../../../../scripts/run_engine_math.sh][driver]] puts its first source argument in positions one and four.
+For B-A-A-B the JSON field =baseline= therefore names B and
+=candidate= names A. Invert that report's speedup for the BAAB A/B
+column. Each of these checks is silent on success.
+
+#+begin_src sh
+dir=results/reference/zen5-rgsafemath-2191/maintenance
+a=bdb4223e9639a2067e8688e9e66d5bb597ae20bd
+b=58013e6e3796890e6974c7be4d2a840f21928eb8
+for order in original abba baab; do
+    outer=$a
+    inner=$b
+    if [ "$order" = baab ]; then
+        outer=$b
+        inner=$a
+    fi
+    uv run --no-project --python 3.12 python scripts/summarize_engine_math.py \
+        "$dir/$order/corpus" "$dir/$order/kernels" --candidate candidate \
+        --baseline-ref "$outer" --candidate-ref "$inner" \
+        --output "$dir/$order/summary.json" --check
+done
+#+end_src
