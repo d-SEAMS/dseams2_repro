@@ -35,10 +35,18 @@ class WaterOrder(unittest.TestCase):
         self.assertEqual(report["tilt_q"]["max_error"], 0)
 
     def test_check_every_site_in_the_last_process(self):
-        for index, wrong in ((0, 0.5), (-1, None), (-1, 0.500000001), (-1, float("nan"))):
+        for index, wrong in (
+            (0, 0.5),
+            (-1, None),
+            (-1, 0.500000001),
+            (-1, float("nan")),
+        ):
             data = example()
             data[-1]["cases"]["water_q"]["values"][index] = wrong
-            with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, "water_q"):
+            with (
+                self.subTest(wrong=wrong),
+                self.assertRaisesRegex(ValueError, "water_q"),
+            ):
                 summarize(data)
 
     def test_reject_incomplete_and_incomparable_samples(self):
