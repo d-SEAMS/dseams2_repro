@@ -1,0 +1,598 @@
+{
+  "fp64": {
+    "abba": [
+      {
+        "median_ms": 25.676971301436424,
+        "mean_ms": 26.19120590388775,
+        "times_ms": [
+          28.066101484000683,
+          26.988203637301922,
+          25.676971301436424,
+          25.390327908098698,
+          24.834425188601017
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 10.193489491939545,
+        "mean_ms": 10.183917731046677,
+        "times_ms": [
+          9.96751245111227,
+          9.965699166059494,
+          10.193489491939545,
+          10.348432697355747,
+          10.444454848766327
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 10.32339595258236,
+        "mean_ms": 10.378015786409378,
+        "times_ms": [
+          10.323026217520237,
+          10.442131198942661,
+          10.32339595258236,
+          10.53576823323965,
+          10.265757329761982
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 25.749539025127888,
+        "mean_ms": 25.79684406518936,
+        "times_ms": [
+          26.06316190212965,
+          25.925060734152794,
+          25.699663907289505,
+          25.749539025127888,
+          25.54679475724697
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 2.5065456677439024
+  },
+  "dot2": {
+    "abba": [
+      {
+        "median_ms": 27.39873994141817,
+        "mean_ms": 27.265517599880695,
+        "times_ms": [
+          26.615697890520096,
+          27.96341758221388,
+          26.18464268743992,
+          27.39873994141817,
+          28.165089897811413
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 11.356089264154434,
+        "mean_ms": 11.385097168385983,
+        "times_ms": [
+          11.392990127205849,
+          11.282902210950851,
+          11.557722464203835,
+          11.356089264154434,
+          11.335781775414944
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 10.805007070302963,
+        "mean_ms": 10.828856751322746,
+        "times_ms": [
+          10.805007070302963,
+          11.038209311664104,
+          10.776623152196407,
+          10.571246035397053,
+          10.953198187053204
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 27.37343218177557,
+        "mean_ms": 27.522325329482555,
+        "times_ms": [
+          28.10344286262989,
+          27.112998999655247,
+          26.18455234915018,
+          27.37343218177557,
+          28.83720025420189
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 2.471546140884316
+  },
+  "ozaki-i": {
+    "abba": [
+      {
+        "median_ms": 157.2551904246211,
+        "mean_ms": 157.8632976859808,
+        "times_ms": [
+          162.21348382532597,
+          159.15819257497787,
+          154.05360236763954,
+          157.2551904246211,
+          156.6360192373395
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 32.63004031032324,
+        "mean_ms": 32.480209693312645,
+        "times_ms": [
+          32.56214037537575,
+          34.26833916455507,
+          32.63004031032324,
+          32.81183261424303,
+          30.128696002066135
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 32.13748801499605,
+        "mean_ms": 32.16721788048744,
+        "times_ms": [
+          31.44167084246874,
+          32.13748801499605,
+          32.915620133280754,
+          32.48066734522581,
+          31.860643066465855
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 147.7696504443884,
+        "mean_ms": 148.47213365137577,
+        "times_ms": [
+          146.5644994750619,
+          148.4860870987177,
+          147.7235620841384,
+          147.7696504443884,
+          151.8168691545725
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 4.709533446095201
+  },
+  "ozaki-ii": {
+    "abba": [
+      {
+        "median_ms": 32.98571240156889,
+        "mean_ms": 33.20207763463259,
+        "times_ms": [
+          34.13046803325415,
+          32.85104688256979,
+          32.98571240156889,
+          33.12456514686346,
+          32.91859570890665
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 15.012148767709732,
+        "mean_ms": 14.748336002230644,
+        "times_ms": [
+          15.680053271353245,
+          13.95633164793253,
+          15.012148767709732,
+          15.827110968530178,
+          13.266035355627537
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 15.589912422001362,
+        "mean_ms": 15.378363989293575,
+        "times_ms": [
+          15.418978407979012,
+          15.615742653608322,
+          15.589912422001362,
+          14.601250179111958,
+          15.665936283767223
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.19.0"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      },
+      {
+        "median_ms": 35.64179874956608,
+        "mean_ms": 34.691157937049866,
+        "times_ms": [
+          35.818975418806076,
+          35.29462218284607,
+          37.66740206629038,
+          35.64179874956608,
+          29.032991267740726
+        ],
+        "total_atoms": 12288,
+        "counts": {
+          "cubic": 143,
+          "hexagonal": 167,
+          "water": 10063,
+          "interfacial": 1431,
+          "clathrate": 53,
+          "interClathrate": 431
+        },
+        "labels_sha256": "299c3aad199e50bfd58be4594001bc5d1827a2d0979866a461f2f6af20a0c32f",
+        "extra": {
+          "pydseams_version": "2.18.8"
+        },
+        "published_chill_plus": {
+          "frame_sizes": [
+            4096,
+            4096,
+            4096
+          ],
+          "frame_sha256": [
+            "19ea37ee5fd0f08deb956a9289b85f19c114c35f0ca90ae125e0abc151942ef9",
+            "f00f3da9488cdbeba1eceeffae04bff35afedfb392c974c21133424f2c92cc98",
+            "014eb8fcc6069e8ad40e53d7d0ba7150d8ddf601e6376476599881a3398f2d6f"
+          ]
+        }
+      }
+    ],
+    "ratio": 2.24257806445432
+  }
+}

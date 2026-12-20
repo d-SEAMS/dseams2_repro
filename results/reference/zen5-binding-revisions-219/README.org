@@ -151,3 +151,20 @@ on the host. Only the classifications are compared with the common
 reference. The runner keeps the untimed traces in =loaders/= and
 refuses to reuse the same interface and order there. These traces
 contain machine paths and are separate from the fourteen records.
+
+* Independent repeat with the portable runner
+
+Job 53494 ran both orders with the commands above and the same builds.
+The [[file:replay/summary.csv][repeat measurements]] cover 224 fresh processes. Both orders favoured
+2.19.0 in all 28 comparisons. The combined ratios span 1.209 for Lua
+FP64 to 4.705 for Python Ozaki-I. The range differs from the first
+campaign. For example, the baseline CLI FP64 process in the first
+ABBA block includes one call above a second among four below 140 ms.
+The calculation retains every sample and takes each process median.
+
+#+begin_src sh
+python scripts/summarize_binding_revisions.py \
+    --campaign results/reference/zen5-binding-revisions-219/replay --check
+#+end_src
+
+The expected output is =28 comparisons verified=.
