@@ -637,15 +637,24 @@ rule prepare_binding_sources:
           (cd "{params.lua_dir}" && meson subprojects download lua && meson subprojects update --reset lua)
           (cd "{params.rs_dir}" && cargo fetch --locked)
 
-          # Pre-vendor dseams-r sentinels using our seams-core checkout (still links system engine at install).
+          # Vendored files survive a checkout. Match the engine commit
+          # and arithmetic headers even when all sentinels are present.
           (
               cd "{params.r_dir}"
-              if ! sh tools/vendored-tree.sh >/dev/null 2>&1; then
+              revision=$(git -C "{params.seams_core}" rev-parse HEAD)
+              check_vendor() {{
+                  sh tools/vendored-tree.sh &&
+                  grep -Fqx "seams-core commit: $revision" src/seams/README &&
+                  cmp "{params.rgsm_headers}/include/rgsafemath.h" src/readcon-core/include/rgsafemath.h &&
+                  cmp "{params.rgsm_headers}/include/rgsafemath.hpp" src/readcon-core/include/rgsafemath.hpp
+              }}
+              if ! check_vendor >/dev/null 2>&1; then
                   RGSAFEMATH_SRC="{params.rgsm_headers}" \
                   SEAMS_CORE_SRC="{params.seams_core}" \
                   READCON_SRC="{params.seams_core}/subprojects/readcon-core" \
                   R_HOME="$(R RHOME)" \
                       sh tools/vendor.sh
+                  check_vendor
               fi
           )
 
