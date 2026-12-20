@@ -80,8 +80,16 @@ def worker(name, arm, source, candidate):
     expected = lib
     if name == "cli":
         cmd = [
-            sys.executable, SCRIPTS / "worker_cli.py", prefix / "bin/seams", "latest",
-            nucleus, "3", cubic, "3", "5", "1",
+            sys.executable,
+            SCRIPTS / "worker_cli.py",
+            prefix / "bin/seams",
+            "latest",
+            nucleus,
+            "3",
+            cubic,
+            "3",
+            "5",
+            "1",
         ]
     elif name == "python":
         cmd = [sys.executable, SCRIPTS / "worker_python.py", extension / "site", *args, "1"]
@@ -103,7 +111,13 @@ def worker(name, arm, source, candidate):
         if f'version = "{VERSIONS[arm]}"' not in (module / "Project.toml").read_text().splitlines():
             raise ValueError(f"unexpected Julia version in {module}")
         env.update(SEAMS_LIB=str(lib / "libseams.so"), SEAMS_LANG_LIB=str(lib / "libseams_lang.so"))
-        cmd = ["julia", f"--project={common}/.julia-env", SCRIPTS / "worker_julia.jl", module, *args]
+        cmd = [
+            "julia",
+            f"--project={common}/.julia-env",
+            SCRIPTS / "worker_julia.jl",
+            module,
+            *args,
+        ]
     else:
         raise ValueError(name)
     return list(map(str, cmd)), env, expected
