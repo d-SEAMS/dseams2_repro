@@ -8,7 +8,7 @@ log_dir: "logs/rgsafemath-proof"
 # Core repositories (Part 1 + shared engine prefix for Part 2)
 seams_core_dir: "sources/seams-core"
 seams_core_repo: "https://github.com/d-SEAMS/seams-core.git"
-seams_core_ref: "bdb4223e9639a2067e8688e9e66d5bb597ae20bd"
+seams_core_ref: "v2.19.0"
 
 rgsafemath_repo: "https://github.com/OmniPotentRPC/rgsafemath.git"
 rgsafemath_v060_dir: "sources/rgsafemath-v060"
@@ -42,23 +42,23 @@ bindings:
   python:
     dir: "sources/PydSEAMSlib"
     repo: "https://github.com/d-SEAMS/PydSEAMSlib.git"
-    ref: "218ba45cf39f7f4cc82a72b13a79517ce6b5743c"
+    ref: "v2.19.0"
   lua:
     dir: "sources/yodaStruct"
     repo: "https://github.com/d-SEAMS/yodaStruct.git"
-    ref: "ce46e98c66c11e02b5a878b62d2638fd674f6dbd"
+    ref: "v2.19.0"
   rust:
     dir: "sources/dseams-rs"
     repo: "https://github.com/d-SEAMS/dseams-rs.git"
-    ref: "e79aeddba9879b1184f945565a12dca3970791eb"
+    ref: "v2.19.0"
   fortran:
     dir: "sources/dseams-fortran"
     repo: "https://github.com/d-SEAMS/dseams-fortran.git"
-    ref: "fc688334ba6602613a120fe2cd38c25fec61a33a"
+    ref: "v2.19.0"
   r:
     dir: "sources/dseams-r"
     repo: "https://github.com/d-SEAMS/dseams-r.git"
-    ref: "6cb5fd4955e0892e85a5a953c9f9764a97ec3ec0"
+    ref: "v2.19.0"
   plumed:
     dir: "sources/dseams-plumed"
     repo: "https://github.com/d-SEAMS/dseams-plumed.git"
@@ -66,7 +66,7 @@ bindings:
   julia:
     dir: "sources/Dseams.jl"
     repo: "https://github.com/d-SEAMS/Dseams.jl.git"
-    ref: "673bee84a6a5bbda46d125c59998132469a0179d"
+    ref: "23dad764fcb8bae30fb878df4fbb8d9b1fe5713b"
 
 # EESSI 2026.06 module sets (loaded strictly via stackhands `eb-local dev --pure --strict`)
 eessi_modules:

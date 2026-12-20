@@ -85,7 +85,7 @@ under =profiles/=, results, and an archive tarball for deposition.
 - Three-arm interleaved ABC-CBA =rgsafemath= efficacy proof (=off= vs
   =v0.6.0= vs =v0.9.0=) at 1T and 8T (=bench_ozaki=, =test_ozaki=,
   =repro_stress=, AVX-512F ASan+UBSan =verify_smooth_cv_asan=), plus
-  paired ABBA (=off= vs =v0.9.0=) across all 8 language bindings and CLI
+  paired ABBA (=off= vs =v0.9.0=) across the CLI, six bindings and PLUMED
   (=seams= CLI, =PydSEAMSlib= Python, =yodaStruct= Lua 5.4, =dseams-rs=
   Rust, =dseams-fortran= Fortran, =dseams-r= R, =dseams-plumed= PLUMED,
   =Dseams.jl= Julia) via =workflow/rgsafemath_proof.smk= and =stackhands=
@@ -105,6 +105,9 @@ engine; =manifest= records what ran.
 * Engine arithmetic and binding checks
 
 The separate numerical comparison reads [[file:config/rgsafemath_proof.yaml][the arithmetic configuration]].
+The engine, Python, Lua, Rust, Fortran and R checkouts use their signed
+=v2.19.0= tags. Julia uses the matching release commit. The workflow
+records the resolved commits in the source manifests.
 It builds a control with the backend disabled, the 0.6.0 backend and
 the 0.9.0 backend. The installed =seams.pc= must identify the requested
 backend in each build. Historical campaigns in =results/reference/=
