@@ -204,6 +204,36 @@ checks against the ordered labels for each interface. Use
 =python scripts/summarize_binding_revisions.py --check= at the
 repository root. A matching archive prints =28 comparisons verified=.
 
+** Comparing maintenance releases
+
+Use the same [[file:results/reference/zen5-binding-revisions-219/README.org][preparation and two run orders]] for a new pair of
+release trees. Pass the same =--comparison= to the runner and the
+summarizer. For example, set =A= to the 2.19.0 tree, =B= to the 2.19.1
+tree and =OUT= to an unused results directory. One CLI run is
+
+#+begin_src sh
+python scripts/run_binding_revisions.py cli abba \
+    --comparison 2.19.0..2.19.1 --baseline "$A" --candidate "$B" --output "$OUT"
+#+end_src
+
+Each line identifies the order, interface, product and ratio of the
+two mean process medians. The complete dataset needs both orders for
+all seven interfaces. Make its manifest and check the summary with
+
+#+begin_src sh
+(cd "$OUT" && sha256sum abba/*.json baab/*.json > SHA256SUMS)
+python scripts/summarize_binding_revisions.py --comparison 2.19.0..2.19.1 \
+    --campaign "$OUT" > "$OUT/summary.csv"
+python scripts/summarize_binding_revisions.py --comparison 2.19.0..2.19.1 \
+    --campaign "$OUT" --check
+#+end_src
+
+The 2.19.0 and 2.19.1 builds share five products, giving 35 comparisons.
+Use =--comparison 2.18.8..2.19.1= for the four products available on
+both sides of the backend upgrade. The default =2.18.8..2.19.0= also
+reads the original archive. Each new batch records the two versions,
+including for workers whose individual output omits that information.
+
 * Quick start (exclusive Slurm node)
 
 =scripts/elja_submit.sh= is the Slurm driver for the measurement DAG in
