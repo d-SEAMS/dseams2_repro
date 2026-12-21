@@ -1,6 +1,6 @@
 [workspace]
 name = "dseams2_repro"
-version = "2.10.0"
+version = "2.11.0"
 description = "Reproducibility package for the d-SEAMS 2.0 paper: Snakemake + HyperQueue campaign over the locked engine, front ends and public trajectories"
 channels = ["conda-forge"]
 platforms = ["linux-64"]
