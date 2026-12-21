@@ -6,11 +6,25 @@
 * Reading the comparison
 
 A denotes the 2.19.0 release at =bdb4223e9=. B denotes the 2.19.1
-version commit at =58013e6e3=. Job 54168 compared the measured
-tree with [[https://github.com/d-SEAMS/seams-core/compare/58013e6e3...07e48f6ce][revision 07e48f6ce]]. Only the coverage workflow and the
-coverage task in =pixi.toml= differ. The engine, bindings, tests and
-dependency sources match. The commands below use the exact measured
-revision so that their checks agree with the recorded hashes.
+version commit at =58013e6e3=, which is the measured revision recorded
+in the archived summaries below. The signed
+[[https://github.com/d-SEAMS/seams-core/releases/tag/v2.19.1][v2.19.1 tag]] points to
+=01c7e07c32a9717bc91716c5d6d2837598ad66cf=, five commits past
+=58013e6e3= ([[https://github.com/d-SEAMS/seams-core/compare/58013e6e3...01c7e07c32][58013e6e3...01c7e07c32]]). Those five commits change
+only CI and coverage tooling (=.github/workflows/ci_test.yml=,
+=pixi.toml=, =.lcovrc=) and five debug-build line-record consistency
+sites in C++ (=src/bop.cpp=, =src/neighbours.cpp=, =src/seams_cli.cpp=,
+=src/shell2_count.cpp=, =src/topo_one_dim.cpp=); numerical arithmetic
+and kernels are unchanged from =58013e6e3=. The verification commands
+below pass =58013e6e3796890e6974c7be4d2a840f21928eb8= so that their
+checks agree with the recorded archive hashes.
+
+Published =v2.19.1= GitHub Release assets:
+
+| Asset | SHA-256 |
+|-------+---------|
+| =seams-core-2.19.1.tar.gz= | =23829ae9a85611193b1b114a6c74529e5d6a02295172f05764fc1e604ae3c27e= |
+| =libseams-2.19.1-linux-x86_64.tar.gz= | =1164369b5b1aa9fc3f536af2b14b84bd167db439aad128b42afac7e6c8a54ca1= |
 
 The [[file:original/summary.json][initial comparison]] in job 53867 used A-B-B-A. The two A
 measurements for the radial distribution function (RDF) differed by

@@ -7,10 +7,13 @@
 
 Job 53832 compared =c8bfae8b8= (A) with =58013e6e3= (B). A differs
 from =v2.18.8= only in =CHANGELOG.md= and a test of the changelog
-format. B is the version commit for 2.19.1. Both builds used GCC 15.2
+format. B is the version commit for 2.19.1; the signed =v2.19.1= tag
+at =01c7e07c32= lies five commits later (CI/coverage tooling and
+debug-build line-record consistency only; numerical arithmetic and
+kernels are unchanged from =58013e6e3=). Both builds used GCC 15.2
 from EESSI 2026.06 with native CPU instructions. The processor has
 AVX-512 VNNI and lacks AMX. See [[file:../maintenance/README.org][the comparison with 2.19.0]] for
-the source check against revision =07e48f6ce=.
+the full =v2.19.1= tag provenance and published release asset digests.
 
 The four runs followed A-B-B-A. Each file contributed the median of
 11 measurements following one untimed call. The table sums the file
