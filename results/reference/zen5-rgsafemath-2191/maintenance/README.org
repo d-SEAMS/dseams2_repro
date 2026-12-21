@@ -1,6 +1,6 @@
 #+TITLE: Comparing d-SEAMS 2.19.0 and 2.19.1 on one Zen 5 core
 #+FILETAGS: :dseams:rgsafemath:benchmarks:
-#+DATE: 2026-12-20
+#+DATE: 2026-12-21
 #+DESCRIPTION: Engine measurements on the same trajectories in two process orders.
 
 * Reading the comparison
@@ -114,6 +114,40 @@ dir=results/reference/zen5-rgsafemath-2191/maintenance/order
 python "$dir/summarize.py"
 python "$dir/summarize.py" "$dir/replay.csv"
 bash "$dir/run.sh" "$A" "$B" "$OUT"
+#+end_src
+
+* Comparing the Python wheels
+
+The [[file:../../../../scripts/compare_water_order.py][wheel driver]] compares the published ~pydseamslib==2.19.0~ wheel
+(with ~linkcell==0.8.7~ and ~minimage==0.3.3~) against the standalone
+~pydseamslib==2.19.1~ wheel on three seeded periodic configurations
+(=bulk= with 256 sites, triclinic =tilt= with 512 sites, and =water=
+with 4,096 sites). Job 55511 ran eight fresh Python 3.12 processes in
+alternating =abbabaab= order (~SEAMS_PRODUCT=fp64~, ~SEAMS_SUM=left~,
+single-threaded), recording 11 repeats per process after one warmup
+for both tetrahedral order (=q=) and the local structure index (=lsi=,
+cutoff 3.7 angstrom). Each entry in [[file:water_order.json][water_order.json]] averages the four
+per-process medians per version. Speedup is 2.19.0 time divided by
+2.19.1 time, and max abs error is the maximum deviation against the
+first 2.19.0 process across all eight runs (checked within =5e-12=).
+In =water_lsi=, four of 4,096 sites have fewer than two neighbours
+within the 3.7 angstrom cutoff and return =NaN= identically in both
+wheels.
+
+| Case | =2.19.0= (ms) | =2.19.1= (ms) | Speedup | Max abs error | Finite sites |
+|------+---------------+---------------+---------+---------------+--------------|
+| =bulk_q= | 0.3730 | 0.1302 | 2.87x | 4.44e-16 | 256 / 256 |
+| =bulk_lsi= | 2.8105 | 0.9409 | 2.99x | 1.47e-15 | 256 / 256 |
+| =tilt_q= | 0.6428 | 0.4062 | 1.58x | 4.00e-15 | 512 / 512 |
+| =tilt_lsi= | 5.6608 | 3.1353 | 1.81x | 1.67e-15 | 512 / 512 |
+| =water_q= | 5.0853 | 3.1317 | 1.62x | 8.88e-16 | 4,096 / 4,096 |
+| =water_lsi= | 39.0001 | 33.6294 | 1.16x | 2.16e-15 | 4,092 / 4,096 |
+
+Verify the archived wheel timings and per-site agreement offline:
+
+#+begin_src sh
+python scripts/compare_water_order.py --check \
+    results/reference/zen5-rgsafemath-2191/maintenance/water_order.json
 #+end_src
 
 * Rechecking the measurements

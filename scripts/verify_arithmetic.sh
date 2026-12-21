@@ -53,5 +53,6 @@ for order in original abba baab; do
         check_engine "$dir" "$v2190" "$measured"
     fi
 done
+python scripts/compare_water_order.py --check "$reference/$patch/maintenance/water_order.json"
 check_pair 2.18.8..2.19.0 zen5-binding-revisions-219
 check_pair 2.18.8..2.19.0 zen5-binding-revisions-219/replay
