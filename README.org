@@ -193,10 +193,11 @@ fields present in that archive.
 The [[file:results/reference/zen5-rgsafemath-v090/README.org][Zen 5 backend comparison]] includes the raw timing runs, ten source
 pins and a checksum manifest. All seven interfaces agreed on all
 three label vectors for the five products. With 0.9.0, one-thread
-CHILL+ Dot2 took 5.76 ms against 11.56 ms in the control. With
-eight threads the control was faster. The [[file:results/reference/zen5-rgsafemath-v090/paired/README.org][paired engine comparison]]
-holds the backend enabled and measures the effect of changing
-engine revisions.
+CHILL+ Dot2 took 5.76 ms against 11.56 ms in the control. The
+sums with eight threads contain waits for the scheduler in every
+build. The record counts the waits and gives the ratios without
+them. The [[file:results/reference/zen5-rgsafemath-v090/paired/README.org][paired engine comparison]] holds the backend enabled and
+measures the effect of changing engine revisions.
 
 The sanitizer job includes the four published inputs and the exact
 printed ring counts. On Zen 5 the unsanitized 2.19.0 executable reached
