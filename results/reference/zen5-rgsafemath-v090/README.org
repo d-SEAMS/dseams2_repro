@@ -69,30 +69,33 @@ here has 4,352. Each call still starts the team to count the
 labels, and there it can wait. From 2.19.1 on, CHILL+ does not
 start the team for such frames.
 
-In the next table a trajectory has waited when its median exceeds
-both one-thread medians of the same build by more than 2 ms. The
-build columns count these trajectories, out of 22, in the first
-and the second run. The first ratio uses all 22 trajectories. The
-second keeps only those that did not wait in any of the six runs.
+In the next table a trajectory has waited in a run when its median
+exceeds both one-thread medians of the same build by more than
+2 ms. The build columns count these trajectories, out of 22, in
+the first and the second run. Three ratios of the control to 0.9.0
+follow. The first uses every run. The second uses only the runs
+without a wait and keeps the trajectories that have such a run in
+each build. The last one is the ratio of the kept trajectories on
+one thread.
 
-| Kernel | Control | 0.6.0 | 0.9.0 | Ratio, all | Kept | Ratio, kept |
-|--------+---------+-------+-------+------------+------+-------------|
-| CHILL+ FP64 | 4, 6 | 3, 5 | 7, 7 | 0.73 | 6 | 1.00 |
-| CHILL+ Dot2 | 3, 5 | 1, 4 | 5, 7 | 0.80 | 6 | 1.90 |
-| CHILL+ Ozaki-I | 3, 4 | 1, 2 | 4, 5 | 0.85 | 8 | 1.00 |
-| CHILL+ Ozaki-II | 0, 6 | 1, 2 | 3, 5 | 4.70 | 9 | 12.02 |
-| Steinhardt FP64 | 2, 2 | 1, 2 | 1, 2 | 1.27 | 14 | 0.99 |
-| Steinhardt pairwise | 2, 1 | 1, 0 | 1, 2 | 0.97 | 15 | 1.00 |
-| Steinhardt Ozaki-I | 2, 1 | 0, 0 | 1, 1 | 1.40 | 17 | 0.99 |
+| Kernel | Control | 0.6.0 | 0.9.0 | All runs | Kept | No waits | One thread |
+|--------+---------+-------+-------+----------+------+----------+------------|
+| CHILL+ FP64 | 4, 6 | 3, 5 | 7, 7 | 0.73 | 16 | 1.02 | 1.02 |
+| CHILL+ Dot2 | 3, 5 | 1, 4 | 5, 7 | 0.80 | 17 | 2.11 | 2.07 |
+| CHILL+ Ozaki-I | 3, 4 | 1, 2 | 4, 5 | 0.85 | 20 | 1.00 | 1.03 |
+| CHILL+ Ozaki-II | 0, 6 | 1, 2 | 3, 5 | 4.70 | 21 | 12.31 | 13.74 |
+| Steinhardt FP64 | 2, 2 | 1, 2 | 1, 2 | 1.27 | 21 | 0.99 | 1.00 |
+| Steinhardt pairwise | 2, 1 | 1, 0 | 1, 2 | 0.97 | 22 | 1.00 | 1.03 |
+| Steinhardt Ozaki-I | 2, 1 | 0, 0 | 1, 1 | 1.40 | 22 | 0.99 | 1.02 |
 
-Without the waits, the eight-thread ratios are close to those for
-one thread. The control and 0.9.0 take the same time for FP64 and
-Ozaki-I. Dot2 and Ozaki-II are faster with 0.9.0.
+Without the waits, the ratios with eight threads are close to
+those with one. The control and 0.9.0 take about the same time for
+FP64 and Ozaki-I. Dot2 and Ozaki-II are faster with 0.9.0.
 
 The ratios for the Neumaier sum, the reproducible sum and the
 matrix product with eight threads are 8.09, 23.11 and 29.50.
 
-Count the waits and recalculate both ratios with
+Count the waits and recalculate the ratios with
 
 #+begin_src sh
 data=results/reference/zen5-rgsafemath-v090
