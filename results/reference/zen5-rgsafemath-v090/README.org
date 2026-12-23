@@ -10,6 +10,7 @@ here hold the engine at [[https://github.com/d-SEAMS/seams-core/tree/v2.19.0][v2
 The control disables rgsafemath. The other two builds use 0.6.0
 and 0.9.0. A ratio divides the control time by the time with
 0.9.0 at the same thread count. Ratios below one mean a slowdown.
+Read the [[*With eight threads][section on eight threads]] before using a ratio for that count.
 
 The [[file:sources.txt][source manifest]] lists all ten commits. The [[file:provenance.txt][toolchain record]]
 describes the AMD Ryzen 9 9950X and EESSI installation. Slurm job
@@ -30,29 +31,76 @@ kernel is the median of eleven calls on its first frame with
 one warmup discarded. Sum those medians across 22 trajectories and
 take the mean of the two runs for each build. The reduction rows
 each cover 65,536 numbers. The matrix row uses square matrices.
-Times are in milliseconds for one thread. The two ratio columns
-give results for one and eight threads.
+The table gives the times in milliseconds for one thread.
 
-| Kernel | Control | 0.6.0 | 0.9.0 | Ratio (1) | Ratio (8) |
-|--------+---------+-------+-------+-----------+-----------|
-| CHILL+ FP64 | 4.9565 | 5.0616 | 4.8383 | 1.02 | 0.73 |
-| CHILL+ Dot2 | 11.5605 | 9.9776 | 5.7600 | 2.01 | 0.80 |
-| CHILL+ Ozaki-I | 29.9698 | 30.5568 | 29.0628 | 1.03 | 0.85 |
-| CHILL+ Ozaki-II | 142.5588 | 10.6666 | 10.3749 | 13.74 | 4.70 |
-| Steinhardt FP64 | 8.1034 | 8.5896 | 8.1115 | 1.00 | 1.27 |
-| Steinhardt pairwise | 10.2409 | 10.4817 | 9.9737 | 1.03 | 0.97 |
-| Steinhardt Ozaki-I | 34.0236 | 34.4502 | 33.5135 | 1.02 | 1.40 |
-| Neumaier sum | 0.0493 | 0.0071 | 0.0067 | 7.38 | 8.09 |
-| Reproducible sum | 2.3896 | 0.1143 | 0.1077 | 22.18 | 23.11 |
-| 512 by 512 Ozaki-II | 551.0376 | 28.8505 | 28.4686 | 19.36 | 29.50 |
+| Kernel | Control | 0.6.0 | 0.9.0 | Ratio |
+|--------+---------+-------+-------+-------|
+| CHILL+ FP64 | 4.9565 | 5.0616 | 4.8383 | 1.02 |
+| CHILL+ Dot2 | 11.5605 | 9.9776 | 5.7600 | 2.01 |
+| CHILL+ Ozaki-I | 29.9698 | 30.5568 | 29.0628 | 1.03 |
+| CHILL+ Ozaki-II | 142.5588 | 10.6666 | 10.3749 | 13.74 |
+| Steinhardt FP64 | 8.1034 | 8.5896 | 8.1115 | 1.00 |
+| Steinhardt pairwise | 10.2409 | 10.4817 | 9.9737 | 1.03 |
+| Steinhardt Ozaki-I | 34.0236 | 34.4502 | 33.5135 | 1.02 |
+| Neumaier sum | 0.0493 | 0.0071 | 0.0067 | 7.38 |
+| Reproducible sum | 2.3896 | 0.1143 | 0.1077 | 22.18 |
+| 512 by 512 Ozaki-II | 551.0376 | 28.8505 | 28.4686 | 19.36 |
 
 The one-thread CHILL+ Dot2 time falls from 11.56 to 5.76 ms.
-Ozaki-II benefits at both thread counts. With eight threads, the
-control ran CHILL+ faster for FP64, Dot2 and Ozaki-I. Its times
-for these kernels were 73%, 80% and 85% of those with 0.9.0.
-These are measurements on a shared machine. Two runs per build
-describe the observed differences but give little information
-about variability.
+Two runs per build describe the observed differences but give
+little information about variability.
+
+** With eight threads
+
+The trajectory sums with eight threads do not compare the builds,
+because they contain waits for the scheduler. The machine was
+shared, and in every build some trajectories took several
+milliseconds longer with eight threads than with one. The FP64
+CHILL+ call on a frame of four atoms took 0.0046 ms in the first
+control run, and 6.000 ms in both runs with 0.9.0 and one run with
+0.6.0. All 32 medians of this kind for CHILL+ FP64 lie within
+0.01 ms of 4, 5, 6 or 7 ms. Whole milliseconds are ticks of the
+scheduler, so a thread of the team was waiting for a core. The
+record does not show what occupied it.
+
+CHILL+ in 2.19.0 runs the harmonics and the products of a frame
+with fewer than 16,384 atoms on one thread, and the largest frame
+here has 4,352. Each call still starts the team to count the
+labels, and there it can wait. From 2.19.1 on, CHILL+ does not
+start the team for such frames.
+
+In the next table a trajectory has waited when its median exceeds
+both one-thread medians of the same build by more than 2 ms. The
+build columns count these trajectories, out of 22, in the first
+and the second run. The first ratio uses all 22 trajectories. The
+second keeps only those that did not wait in any of the six runs.
+
+| Kernel | Control | 0.6.0 | 0.9.0 | Ratio, all | Kept | Ratio, kept |
+|--------+---------+-------+-------+------------+------+-------------|
+| CHILL+ FP64 | 4, 6 | 3, 5 | 7, 7 | 0.73 | 6 | 1.00 |
+| CHILL+ Dot2 | 3, 5 | 1, 4 | 5, 7 | 0.80 | 6 | 1.90 |
+| CHILL+ Ozaki-I | 3, 4 | 1, 2 | 4, 5 | 0.85 | 8 | 1.00 |
+| CHILL+ Ozaki-II | 0, 6 | 1, 2 | 3, 5 | 4.70 | 9 | 12.02 |
+| Steinhardt FP64 | 2, 2 | 1, 2 | 1, 2 | 1.27 | 14 | 0.99 |
+| Steinhardt pairwise | 2, 1 | 1, 0 | 1, 2 | 0.97 | 15 | 1.00 |
+| Steinhardt Ozaki-I | 2, 1 | 0, 0 | 1, 1 | 1.40 | 17 | 0.99 |
+
+Without the waits, the eight-thread ratios are close to those for
+one thread. The control and 0.9.0 take the same time for FP64 and
+Ozaki-I. Dot2 and Ozaki-II are faster with 0.9.0.
+
+The ratios for the Neumaier sum, the reproducible sum and the
+matrix product with eight threads are 8.09, 23.11 and 29.50.
+
+Count the waits and recalculate both ratios with
+
+#+begin_src sh
+data=results/reference/zen5-rgsafemath-v090
+jq -n -r -f scripts/thread_waits.jq \
+    "$data"/{off,v060,latest}_t{1,8}_r{1,2}.json | column -t
+#+end_src
+
+** Labels and reproducible sums
 
 The label check visits all 498 frames, including frames outside
 the timed calls. All 12 trials agreed on the particle counts,
