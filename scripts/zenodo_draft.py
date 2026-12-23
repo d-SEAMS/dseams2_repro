@@ -144,7 +144,7 @@ def main(argv=None):
     archive = pathlib.Path(argv[0])
     if not archive.is_file():
         raise SystemExit(f"missing archive {archive}")
-    version = os.environ.get("ZENODO_VERSION", "2.11.0")
+    version = os.environ.get("ZENODO_VERSION", "2.12.0")
     tok = token()
     status, drafts = request(
         "GET",
