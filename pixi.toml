@@ -36,15 +36,22 @@ ipykernel = ">=6.0"
 papermill = ">=2.4"
 matplotlib-base = ">=3.8"
 pyyaml = "*"
+# The OVITO wheel dlopens libEGL and libOpenGL from this prefix.
+libglvnd = ">=1.7.1,<2"
+libegl = ">=1.7.1,<2"
+libopengl = ">=1.7.1,<2"
+libgl = ">=1.7.1,<2"
 
 [pypi-dependencies]
 snakemake = ">=8.0"
 # OVITO ships PTM and CHILL+ as a pip wheel; used by the tool comparison
 ovito = ">=3.10"
 genice2 = ">=2.2"
+asv = "==0.6.5"
 
 [tasks]
 verify-arithmetic = "bash scripts/verify_arithmetic.sh"
+voronoi-h2h = "bash scripts/run_voronoi_h2h.sh"
 # Login node: sources, wraps, data, HyperQueue
 prep = "bash scripts/elja_submit.sh prep"
 # Exclusive Slurm allocation with HyperQueue inside

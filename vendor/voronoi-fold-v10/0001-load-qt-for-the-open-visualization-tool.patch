@@ -1,0 +1,248 @@
+From f48a9f90a7295a95db254c6f46f6936a0a260fd2 Mon Sep 17 00:00:00 2001
+From: Rohit Goswami <rgoswami@ieee.org>
+Date: Thu, 24 Dec 2026 16:58:00 -0600
+Subject: [PATCH] fix(voronoi): load Qt for the Open Visualization Tool
+
+The wheel needs libEGL and libOpenGL from the interpreter prefix.
+The European Environment uses its own dynamic linker.
+That linker skips host libGL, libglib and libsystemd.
+The tool arm maps those libraries before the import.
+Seams and freud leave LD_LIBRARY_PATH unset.
+asv creates a local main ref when a fresh checkout has none.
+
+Kitline-Change: lxrykxzxkqupxurmoqxvnvzqymkwzmwx
+---
+ bench/voronoi_h2h.py                          | 105 +++++++++++++++++-
+ benchmarks/voronoi.py                         |  22 +++-
+ .../2.20.4/+voronoi-qt-loader.fixed.md        |   4 +
+ 3 files changed, 120 insertions(+), 11 deletions(-)
+ create mode 100644 changelog.d/2.20.4/+voronoi-qt-loader.fixed.md
+
+diff --git a/bench/voronoi_h2h.py b/bench/voronoi_h2h.py
+index 83a7c128..a7df7398 100755
+--- a/bench/voronoi_h2h.py
++++ b/bench/voronoi_h2h.py
+@@ -13,6 +13,8 @@ The freud arm clocks freud.locality.Voronoi.compute.
+ It reads back the volumes and the neighbour weights.
+ The OVITO arm clocks the first Pipeline.compute of a
+ VoronoiAnalysisModifier.
++That arm maps Qt's libraries from the interpreter prefix and the host.
++The seams arms and the freud arm leave LD_LIBRARY_PATH unset.
+ Every process warms on the first frame before its timed pass.
+ It repeats the pass --reps times.
+ Its value is the median pass.
+@@ -55,6 +57,96 @@ THREAD_ENV = {
+     "OPENBLAS_NUM_THREADS": "1",
+     "OVITO_THREAD_COUNT": "1",
+ }
++# Qt asks for these by soname. The pixi prefix ships libEGL and
++# libOpenGL. An EESSI dynamic linker does not search the host copies
++# of libGL, libglib or libsystemd.
++QT_SONAMES = (
++    "libEGL.so.1",
++    "libOpenGL.so.0",
++    "libGL.so.1",
++    "libGLX.so.0",
++    "libGLdispatch.so.0",
++    "libglib-2.0.so.0",
++    "libgthread-2.0.so.0",
++    "libsystemd.so.0",
++)
++
++
++def qt_library_dirs() -> list[str]:
++    found: list[str] = []
++
++    def add(path: Path) -> None:
++        if path.is_dir():
++            text = str(path)
++            if text not in found:
++                found.append(text)
++
++    for root in (sys.prefix, os.environ.get("CONDA_PREFIX", "")):
++        if root:
++            add(Path(root) / "lib")
++    machine = platform.machine()
++    for directory in (
++        Path("/lib") / f"{machine}-linux-gnu",
++        Path("/usr/lib") / f"{machine}-linux-gnu",
++        Path("/lib64"),
++        Path("/usr/lib64"),
++    ):
++        if any((directory / name).exists() for name in QT_SONAMES):
++            add(directory)
++    return found
++
++
++def preload_qt(dirs: list[str]) -> None:
++    import ctypes
++
++    for name in QT_SONAMES:
++        for directory in dirs:
++            library = Path(directory) / name
++            if library.exists():
++                ctypes.CDLL(str(library), mode=ctypes.RTLD_GLOBAL)
++                break
++
++
++def prepare_ovito() -> None:
++    """Map Qt's libraries before the OVITO import.
++
++    Only the OVITO arm calls this. The seams and freud arms keep
++    LD_LIBRARY_PATH unset.
++    """
++    dirs = qt_library_dirs()
++    joined = ":".join(dirs)
++    if joined and os.environ.get("LD_LIBRARY_PATH") != joined:
++        os.environ["LD_LIBRARY_PATH"] = joined
++        if os.environ.get("SEAMS_OVITO_REEXEC") == "1":
++            os.environ["SEAMS_OVITO_REEXEC"] = "0"
++            os.execv(sys.executable, [sys.executable, *sys.argv])
++    preload_qt(dirs)
++
++
++def asv_branch_names() -> list[str]:
++    """Branch names asv 0.6 can resolve on a fresh checkout.
++
++    asv stops with 'Unknown branch main' when that ref is absent.
++    A bundle checkout can be detached and can lack main.
++    """
++    current = subprocess.run(
++        ["git", "-C", str(ROOT), "branch", "--show-current"],
++        capture_output=True,
++        text=True,
++        check=True,
++    ).stdout.strip()
++    main_ref = subprocess.run(
++        ["git", "-C", str(ROOT), "show-ref", "--verify", "--quiet", "refs/heads/main"],
++    )
++    if main_ref.returncode != 0:
++        subprocess.run(
++            ["git", "-C", str(ROOT), "update-ref", "refs/heads/main", "HEAD"],
++            check=True,
++        )
++    names = ["main"]
++    if current and current not in names:
++        names.append(current)
++    return names
+ 
+ 
+ def read_dump(path: Path, stride: int, limit: int) -> dict[str, np.ndarray]:
+@@ -129,11 +221,9 @@ def freud_pass(frames: dict[str, np.ndarray], raw) -> tuple[float, float]:
+ 
+ 
+ def ovito_pass(frames: dict[str, np.ndarray], raw) -> tuple[float, float]:
+-    import ctypes
+     import warnings
+ 
+-    # The OVITO wheel needs libEGL from the environment, and LD_LIBRARY_PATH stays unset.
+-    ctypes.CDLL(str(Path(sys.prefix) / "lib" / "libEGL.so.1"), mode=ctypes.RTLD_GLOBAL)
++    prepare_ovito()
+     warnings.filterwarnings("ignore", message=".*OVITO.*PyPI")
+     from ovito.data import DataCollection
+     from ovito.modifiers import VoronoiAnalysisModifier
+@@ -252,7 +342,12 @@ def run_main(args: argparse.Namespace) -> int:
+             frames_log = raw_dir / f"{label}-r{rnd}-frames.txt"
+             command = ["taskset", "-c", str(args.core)] + arm_command(arm, args, frames_log)
+             utc = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+-            done = subprocess.run(command, env=env, capture_output=True, text=True, check=False)
++            arm_env = dict(env)
++            if label == "ovito":
++                dirs = qt_library_dirs()
++                if dirs:
++                    arm_env["LD_LIBRARY_PATH"] = ":".join(dirs)
++            done = subprocess.run(command, env=arm_env, capture_output=True, text=True, check=False)
+             (raw_dir / f"{label}-r{rnd}.log").write_text(
+                 " ".join(command) + "\n" + done.stdout + done.stderr
+             )
+@@ -326,11 +421,11 @@ def asv_main(args: argparse.Namespace) -> int:
+                 "version": 1,
+                 "project": "d-seams",
+                 "repo": str(ROOT),
+-                "branches": ["main"],
+                 "environment_type": "existing",
+                 "env_dir": str(work / "env"),
+                 "results_dir": str(results),
+                 "html_dir": str(work / "html"),
++                "branches": asv_branch_names(),
+                 "benchmark_dir": str(ROOT / "benchmarks"),
+                 "build_command": [],
+                 "install_command": [],
+diff --git a/benchmarks/voronoi.py b/benchmarks/voronoi.py
+index e73187bf..ed71271a 100644
+--- a/benchmarks/voronoi.py
++++ b/benchmarks/voronoi.py
+@@ -12,7 +12,9 @@ FreudVoronoi times freud.locality.Voronoi.compute.
+ It reads back the volumes and the neighbour weights.
+ OvitoVoronoi times the first Pipeline.compute of a fresh
+ VoronoiAnalysisModifier pipeline.
++It maps Qt's libraries before the import.
+ The pipelines are built in setup.
++The seams driver subprocess leaves LD_LIBRARY_PATH unset.
+ FacetWeights tracks the median voronoiFacetWeights call at 3.5.
+ The bench driver bench/seams_voronoi_frames supplies that call.
+ SEAMS_BUILD_DIR selects the build.
+@@ -73,6 +75,14 @@ def _pin():
+         pass
+ 
+ 
++def _driver_env():
++    # The OVITO setup may set LD_LIBRARY_PATH in this process.
++    # The seams driver keeps that variable unset.
++    env = os.environ.copy()
++    env.pop("LD_LIBRARY_PATH", None)
++    return env
++
++
+ def _first_frame(fixture):
+     sys.path.insert(0, str(ROOT / "bench"))
+     from voronoi_h2h import read_dump
+@@ -105,7 +115,7 @@ class Voronoi:
+         with tempfile.NamedTemporaryFile("r", suffix=".txt") as raw:
+             command = [str(self._driver), str(self._path), "--frames", "1"]
+             command += ["--reps", str(SAMPLES), "--raw", raw.name]
+-            subprocess.run(command, check=True, capture_output=True)
++            subprocess.run(command, check=True, capture_output=True, env=_driver_env())
+             rows = [line.split() for line in raw.read().splitlines()[1:]]
+         return statistics.median(float(row[4]) for row in rows)
+ 
+@@ -137,7 +147,7 @@ class FacetWeights:
+         with tempfile.NamedTemporaryFile("r", suffix=".txt") as raw:
+             command = [str(self._driver), str(self._path), "--frames", "1"]
+             command += ["--reps", str(SAMPLES), "--weights", "3.5", "--raw", raw.name]
+-            subprocess.run(command, check=True, capture_output=True)
++            subprocess.run(command, check=True, capture_output=True, env=_driver_env())
+             rows = [line.split() for line in raw.read().splitlines()[1:]]
+         return statistics.median(float(row[5]) for row in rows)
+ 
+@@ -182,13 +192,13 @@ class OvitoVoronoi:
+     params = FIXTURES
+ 
+     def setup(self, fixture):
+-        import ctypes
+         import warnings
+ 
+         _pin()
+-        egl = Path(sys.prefix) / "lib" / "libEGL.so.1"
+-        if egl.is_file():
+-            ctypes.CDLL(str(egl), mode=ctypes.RTLD_GLOBAL)
++        sys.path.insert(0, str(ROOT / "bench"))
++        from voronoi_h2h import prepare_ovito
++
++        prepare_ovito()
+         warnings.filterwarnings("ignore", message=".*OVITO.*PyPI")
+         try:
+             from ovito.data import DataCollection
+diff --git a/changelog.d/2.20.4/+voronoi-qt-loader.fixed.md b/changelog.d/2.20.4/+voronoi-qt-loader.fixed.md
+new file mode 100644
+index 00000000..8aa2c134
+--- /dev/null
++++ b/changelog.d/2.20.4/+voronoi-qt-loader.fixed.md
+@@ -0,0 +1,4 @@
++The Voronoi head-to-head maps Qt before importing the comparison tool.
++That arm searches the interpreter prefix and the host libraries.
++Seams and freud leave `LD_LIBRARY_PATH` unset.
++asv creates a local `main` ref when a fresh checkout has none.
+-- 
+2.43.0
+
