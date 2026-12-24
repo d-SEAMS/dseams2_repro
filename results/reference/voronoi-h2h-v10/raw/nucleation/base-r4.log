@@ -1,0 +1,2 @@
+taskset -c 0 bbdir-voronoi/base-e38a9c46e72e/bbdir-release/bench/seams_voronoi_frames input/traj/nucleation.lammpstrj --reps 1 --stride 1 --raw bbdir-voronoi/2026-12-24-v10/raw/nucleation/base-r4-frames.txt --frames 20 --weights 3.5
+rep 0 frames 20 volumes_s 1.747293415 weights_s 1.458348346 volume_sum 2.490204267e+06

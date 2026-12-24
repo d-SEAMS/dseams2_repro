@@ -1,0 +1,2 @@
+taskset -c 0 bbdir-release/bench/seams_voronoi_frames input/traj/dump-240-square.lammpstrj --reps 1 --stride 1 --raw bbdir-voronoi/2026-12-24-v10/raw/nanotube_240/tip-r5-frames.txt --frames 40 --weights 3.5
+rep 0 frames 40 volumes_s 0.966651915 weights_s 0.942490304 volume_sum 1.147190112e+07

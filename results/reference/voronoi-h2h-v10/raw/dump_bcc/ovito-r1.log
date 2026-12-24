@@ -1,0 +1,2 @@
+taskset -c 0 /agent/repos/dseams2_repro/.pixi/envs/default/bin/python3 /agent/repos/dseams2_repro/sources/seams-voronoi/bench/voronoi_h2h.py arm ovito --dump input/traj/dump-bcc.lammpstrj --cache bbdir-voronoi/2026-12-24-v10/work/dump_bcc-s1-n60.npz --stride 1 --frames 60 --reps 1 --raw bbdir-voronoi/2026-12-24-v10/raw/dump_bcc/ovito-r1-frames.txt
+rep 0 frames 60 volumes_s 0.284563514 weights_s 0.284563514 volume_sum 2.478971182e+04

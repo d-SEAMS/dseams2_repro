@@ -1,0 +1,14 @@
+#+TITLE: Voronoi head-to-head
+
+The engine tip is =f48a9f90=.
+That commit is the folded v10 series plus the Qt loader fix.
+The base arm is develop =e38a9c46=.
+freud 3.5.0 and the Open Visualization Tool 3.15.5 are the other arms.
+Six rounds ran on one pinned core with one thread.
+The host name is =cursor=.
+The tip is faster than freud and that tool on every system.
+Volume sums match the box volume.
+=summary.md= is the median table.
+=samples.jsonl= keeps every round.
+=asv.txt= is the asv compare.
+=raw/= keeps the per-frame logs.

@@ -1,0 +1,26 @@
+taskset -c 0 bbdir-voronoi/base-e38a9c46e72e/bbdir-release/bench/seams_voronoi_frames input/traj/ice1h.lammpstrj --reps 25 --stride 1 --raw bbdir-voronoi/2026-12-24-v10/raw/ice1h/base-r5-frames.txt --frames 1 --weights 3.5
+rep 0 frames 1 volumes_s 0.002634346 weights_s 0.002384802 volume_sum 4.158664607e+03
+rep 1 frames 1 volumes_s 0.002581210 weights_s 0.002421737 volume_sum 4.158664607e+03
+rep 2 frames 1 volumes_s 0.002599644 weights_s 0.002446333 volume_sum 4.158664607e+03
+rep 3 frames 1 volumes_s 0.002573837 weights_s 0.002387515 volume_sum 4.158664607e+03
+rep 4 frames 1 volumes_s 0.002566199 weights_s 0.002408862 volume_sum 4.158664607e+03
+rep 5 frames 1 volumes_s 0.002597734 weights_s 0.002373704 volume_sum 4.158664607e+03
+rep 6 frames 1 volumes_s 0.002640672 weights_s 0.002404068 volume_sum 4.158664607e+03
+rep 7 frames 1 volumes_s 0.002567959 weights_s 0.002381198 volume_sum 4.158664607e+03
+rep 8 frames 1 volumes_s 0.002587018 weights_s 0.002392380 volume_sum 4.158664607e+03
+rep 9 frames 1 volumes_s 0.002585549 weights_s 0.002432545 volume_sum 4.158664607e+03
+rep 10 frames 1 volumes_s 0.002603716 weights_s 0.002391013 volume_sum 4.158664607e+03
+rep 11 frames 1 volumes_s 0.002572806 weights_s 0.002376908 volume_sum 4.158664607e+03
+rep 12 frames 1 volumes_s 0.002582151 weights_s 0.002399845 volume_sum 4.158664607e+03
+rep 13 frames 1 volumes_s 0.002579787 weights_s 0.002381177 volume_sum 4.158664607e+03
+rep 14 frames 1 volumes_s 0.002578219 weights_s 0.002376025 volume_sum 4.158664607e+03
+rep 15 frames 1 volumes_s 0.002559024 weights_s 0.002386718 volume_sum 4.158664607e+03
+rep 16 frames 1 volumes_s 0.002567608 weights_s 0.002379554 volume_sum 4.158664607e+03
+rep 17 frames 1 volumes_s 0.002557171 weights_s 0.002373733 volume_sum 4.158664607e+03
+rep 18 frames 1 volumes_s 0.002580273 weights_s 0.002375750 volume_sum 4.158664607e+03
+rep 19 frames 1 volumes_s 0.002582189 weights_s 0.002379361 volume_sum 4.158664607e+03
+rep 20 frames 1 volumes_s 0.002597426 weights_s 0.002419268 volume_sum 4.158664607e+03
+rep 21 frames 1 volumes_s 0.002568926 weights_s 0.002346934 volume_sum 4.158664607e+03
+rep 22 frames 1 volumes_s 0.002595140 weights_s 0.002395870 volume_sum 4.158664607e+03
+rep 23 frames 1 volumes_s 0.002578641 weights_s 0.002397762 volume_sum 4.158664607e+03
+rep 24 frames 1 volumes_s 0.002605082 weights_s 0.002406983 volume_sum 4.158664607e+03

@@ -1,0 +1,26 @@
+taskset -c 0 /agent/repos/dseams2_repro/.pixi/envs/default/bin/python3 /agent/repos/dseams2_repro/sources/seams-voronoi/bench/voronoi_h2h.py arm ovito --dump input/traj/ice1h.lammpstrj --cache bbdir-voronoi/2026-12-24-v10/work/ice1h-s1-n1.npz --stride 1 --frames 1 --reps 25 --raw bbdir-voronoi/2026-12-24-v10/raw/ice1h/ovito-r5-frames.txt
+rep 0 frames 1 volumes_s 0.001890612 weights_s 0.001890612 volume_sum 4.158664607e+03
+rep 1 frames 1 volumes_s 0.001862033 weights_s 0.001862033 volume_sum 4.158664607e+03
+rep 2 frames 1 volumes_s 0.001880725 weights_s 0.001880725 volume_sum 4.158664607e+03
+rep 3 frames 1 volumes_s 0.001872440 weights_s 0.001872440 volume_sum 4.158664607e+03
+rep 4 frames 1 volumes_s 0.001863578 weights_s 0.001863578 volume_sum 4.158664607e+03
+rep 5 frames 1 volumes_s 0.001877986 weights_s 0.001877986 volume_sum 4.158664607e+03
+rep 6 frames 1 volumes_s 0.001873617 weights_s 0.001873617 volume_sum 4.158664607e+03
+rep 7 frames 1 volumes_s 0.001879863 weights_s 0.001879863 volume_sum 4.158664607e+03
+rep 8 frames 1 volumes_s 0.001903562 weights_s 0.001903562 volume_sum 4.158664607e+03
+rep 9 frames 1 volumes_s 0.001889186 weights_s 0.001889186 volume_sum 4.158664607e+03
+rep 10 frames 1 volumes_s 0.001903049 weights_s 0.001903049 volume_sum 4.158664607e+03
+rep 11 frames 1 volumes_s 0.001877169 weights_s 0.001877169 volume_sum 4.158664607e+03
+rep 12 frames 1 volumes_s 0.001854538 weights_s 0.001854538 volume_sum 4.158664607e+03
+rep 13 frames 1 volumes_s 0.001861887 weights_s 0.001861887 volume_sum 4.158664607e+03
+rep 14 frames 1 volumes_s 0.001874085 weights_s 0.001874085 volume_sum 4.158664607e+03
+rep 15 frames 1 volumes_s 0.001879154 weights_s 0.001879154 volume_sum 4.158664607e+03
+rep 16 frames 1 volumes_s 0.001884877 weights_s 0.001884877 volume_sum 4.158664607e+03
+rep 17 frames 1 volumes_s 0.001888035 weights_s 0.001888035 volume_sum 4.158664607e+03
+rep 18 frames 1 volumes_s 0.001884498 weights_s 0.001884498 volume_sum 4.158664607e+03
+rep 19 frames 1 volumes_s 0.001890289 weights_s 0.001890289 volume_sum 4.158664607e+03
+rep 20 frames 1 volumes_s 0.001918161 weights_s 0.001918161 volume_sum 4.158664607e+03
+rep 21 frames 1 volumes_s 0.001886755 weights_s 0.001886755 volume_sum 4.158664607e+03
+rep 22 frames 1 volumes_s 0.001858016 weights_s 0.001858016 volume_sum 4.158664607e+03
+rep 23 frames 1 volumes_s 0.001866870 weights_s 0.001866870 volume_sum 4.158664607e+03
+rep 24 frames 1 volumes_s 0.001881366 weights_s 0.001881366 volume_sum 4.158664607e+03

@@ -1,0 +1,41 @@
+/agent/repos/dseams2_repro/.pixi/envs/default/bin/python3 -m asv --config /agent/repos/dseams2_repro/sources/seams-voronoi/bbdir-voronoi/2026-12-24-v10/work/asv/asv.conf.json run --machine cursor --python=same --set-commit-hash f48a9f90a7295a95db254c6f46f6936a0a260fd2 --record-samples --show-stderr --cpu-affinity 0 -a rounds=6 -b ^voronoi\.(Voronoi|FacetWeights)\.
+· Discovering benchmarks
+· Running 2 total benchmarks (1 commits * 1 environments * 2 benchmarks)
+[ 0.00%] · For d-seams commit f48a9f90 <fold/v10>:
+[ 0.00%] ·· Building for existing-py_agent_repos_dseams2_repro_.pixi_envs_default_bin_python3
+[ 0.00%] ·· Benchmarking existing-py_agent_repos_dseams2_repro_.pixi_envs_default_bin_python3
+[ 8.33%] ··· Running (voronoi.FacetWeights.track_weights--)....
+[41.67%] ··· Running (voronoi.FacetWeights.track_weights--)....
+[75.00%] ··· Running (voronoi.FacetWeights.track_weights--)..
+[91.67%] ··· voronoi.FacetWeights.track_weights                              ok
+[91.67%] ··· ================================ ========
+                         fixture                      
+             -------------------------------- --------
+                   traj/ice1h.lammpstrj        1.09ms 
+                traj/exampleTraj.lammpstrj     23.7ms 
+                 traj/mW_cubic.lammpstrj       34.1ms 
+                 traj/dump-bcc.lammpstrj       3.61ms 
+                  traj/dump-l.lammpstrj        5.36ms 
+               traj/nucleation_f1.lammpstrj    35.6ms 
+                traj/nucleation.lammpstrj      35.5ms 
+              traj/dump-240-square.lammpstrj   23.9ms 
+                 traj/dump-320.lammpstrj       176ms  
+              traj/dump-6-320-310.lammpstrj    174ms  
+             ================================ ========
+
+[100.00%] ··· voronoi.Voronoi.track_find                                      ok
+[100.00%] ··· ================================ ========
+                          fixture                      
+              -------------------------------- --------
+                    traj/ice1h.lammpstrj        1.10ms 
+                 traj/exampleTraj.lammpstrj     24.1ms 
+                  traj/mW_cubic.lammpstrj       38.0ms 
+                  traj/dump-bcc.lammpstrj       3.67ms 
+                   traj/dump-l.lammpstrj        5.47ms 
+                traj/nucleation_f1.lammpstrj    39.1ms 
+                 traj/nucleation.lammpstrj      39.2ms 
+               traj/dump-240-square.lammpstrj   24.1ms 
+                  traj/dump-320.lammpstrj       179ms  
+               traj/dump-6-320-310.lammpstrj    178ms  
+              ================================ ========
+

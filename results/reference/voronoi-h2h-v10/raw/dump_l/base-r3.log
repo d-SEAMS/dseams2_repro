@@ -1,0 +1,2 @@
+taskset -c 0 bbdir-voronoi/base-e38a9c46e72e/bbdir-release/bench/seams_voronoi_frames input/traj/dump-l.lammpstrj --reps 1 --stride 1 --raw bbdir-voronoi/2026-12-24-v10/raw/dump_l/base-r3-frames.txt --frames 60 --weights 3.5
+rep 0 frames 60 volumes_s 0.698400846 weights_s 0.650474242 volume_sum 9.878749817e+04

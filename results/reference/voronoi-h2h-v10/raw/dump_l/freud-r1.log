@@ -1,0 +1,2 @@
+taskset -c 0 /agent/repos/dseams2_repro/.pixi/envs/default/bin/python3 /agent/repos/dseams2_repro/sources/seams-voronoi/bench/voronoi_h2h.py arm freud --dump input/traj/dump-l.lammpstrj --cache bbdir-voronoi/2026-12-24-v10/work/dump_l-s1-n60.npz --stride 1 --frames 60 --reps 1 --raw bbdir-voronoi/2026-12-24-v10/raw/dump_l/freud-r1-frames.txt
+rep 0 frames 60 volumes_s 0.805868935 weights_s 0.805868935 volume_sum 9.878750634e+04
