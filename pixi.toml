@@ -41,6 +41,8 @@ libglvnd = ">=1.7.1,<2"
 libegl = ">=1.7.1,<2"
 libopengl = ">=1.7.1,<2"
 libgl = ">=1.7.1,<2"
+mpfr = ">=4.2.2,<5"
+gmp = ">=6.3.0,<7"
 
 [pypi-dependencies]
 snakemake = ">=8.0"

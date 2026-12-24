@@ -13,6 +13,9 @@ export PATH="${HOME}/.pixi/bin:${PATH}"
 unset LD_LIBRARY_PATH
 
 python3 "$root/scripts/stage_voronoi_engine.py" --dest "$engine"
+# The folded pins are not all on the public remotes.
+# Seed them from the v10 bundles when those bundles are present.
+python3 "$root/scripts/seed_voronoi_wraps.py" --engine "$engine"
 
 shell_prefix=(pixi run --manifest-path "$root/pixi.toml")
 cd "$engine"
