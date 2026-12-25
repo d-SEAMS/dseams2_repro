@@ -47,6 +47,8 @@ under =profiles/=, results, and an archive tarball for deposition.
   The seams arms leave =LD_LIBRARY_PATH= unset.
   A new run writes its summary under
   =results/reference/voronoi-h2h-fae2f161/=.
+  The six-round table for =c4711fb6= sits under
+  =results/reference/voronoi-h2h-c4711fb6/=.
   Per-frame logs under =raw/= stay out of git.
   =pixi run voronoi-profile= samples =seams_voronoi_find= on
   =water_320=, the monolayer and =dump_bcc=.
