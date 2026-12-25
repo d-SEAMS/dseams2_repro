@@ -18,7 +18,7 @@ from pathlib import Path
 PAPER = Path(__file__).resolve().parents[1]
 VENDOR = PAPER / "vendor" / "voronoi-land"
 DEFAULT_BUNDLE = Path(
-    "/cursor/stores/bot/handoff/dseams/voronoi-land/v17/kit.bundle"
+    "/cursor/stores/bot/handoff/dseams/voronoi-land/v18/kit.bundle"
 )
 GITHUB = "https://github.com/d-SEAMS/seams-core.git"
 SERIES = VENDOR / "series.mbox"
@@ -112,6 +112,17 @@ def from_bundle(bundle: Path, dest: Path, tip: str) -> None:
     run(["git", "fetch", "--depth=1", "origin", read_pin("BASE")], cwd=dest)
     run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=dest)
     run(["git", "fetch", str(bundle), "refs/heads/land/v12"], cwd=dest)
+    present = subprocess.run(
+        ["git", "cat-file", "-e", f"{tip}^{{commit}}"],
+        cwd=dest,
+        capture_output=True,
+        check=False,
+        env=git_env(),
+    )
+    if present.returncode != 0:
+        run(["git", "checkout", "--detach", read_pin("BASE")], cwd=dest)
+        am(dest, SERIES)
+        return
     run(["git", "checkout", "--detach", tip], cwd=dest)
 
 
