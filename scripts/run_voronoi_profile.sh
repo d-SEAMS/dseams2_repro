@@ -5,7 +5,7 @@ set -euo pipefail
 root=$(cd "$(dirname "$0")/.." && pwd)
 engine=${VORONOI_ENGINE:-$root/sources/seams-voronoi}
 traj=${VORONOI_TRAJ:-$root/sources/voronoi-traj}
-out=${VORONOI_PROFILE_OUT:-$root/results/reference/voronoi-profile-1d0da073}
+out=${VORONOI_PROFILE_OUT:-$root/results/reference/voronoi-profile-76c665d4}
 export PATH="${HOME}/.pixi/bin:${PATH}"
 unset LD_LIBRARY_PATH
 
