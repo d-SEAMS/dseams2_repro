@@ -31,11 +31,11 @@ PINS = {
     "rgsafemath": (
         "https://github.com/OmniPotentRPC/rgsafemath.git",
         "",
-        "16b1a0f3e1602e7cb43a116da1bf44359755eda2",
+        "fc55785ff4fc61432c4b4fef4bb874bd7bb55846",
         "refs/heads/pin/rgsafemath",
     ),
 }
-DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v10")
+DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v11")
 
 
 def run(
