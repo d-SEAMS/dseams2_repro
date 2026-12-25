@@ -130,6 +130,8 @@ def from_bundle(bundle: Path, dest: Path, tip: str) -> None:
     )
     if present.returncode != 0:
         run(["git", "checkout", "--detach", read_pin("BASE")], cwd=dest)
+        # Fetch the base arm before git am rewrites the shallow file.
+        fetch_base_arm(dest)
         am(dest, SERIES)
         return
     run(["git", "checkout", "--detach", tip], cwd=dest)
@@ -141,6 +143,8 @@ def from_github(dest: Path, tip: str) -> None:
     run(["git", "remote", "add", "origin", GITHUB], cwd=dest)
     run(["git", "fetch", "--depth=1", "origin", read_pin("BASE")], cwd=dest)
     run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=dest)
+    # Fetch the base arm before git am rewrites the shallow file.
+    fetch_base_arm(dest)
     am(dest, SERIES)
     if head(dest) != tip:
         raise SystemExit(f"series.mbox landed on {head(dest)}, not {tip}")
@@ -156,7 +160,17 @@ def fetch_base_arm(dest: Path) -> None:
         env=git_env(),
     )
     if probe.returncode != 0:
-        run(["git", "fetch", "--depth=1", GITHUB, BASE_ARM], cwd=dest)
+        # git am can rewrite .git/shallow. A fetch right after it can fail
+        # once with "shallow file has changed since we read it".
+        for _ in range(3):
+            done = subprocess.run(
+                ["git", "fetch", "--depth=1", GITHUB, BASE_ARM],
+                cwd=dest,
+                env=git_env(),
+            )
+            if done.returncode == 0:
+                return
+        raise SystemExit(f"could not fetch base arm {BASE_ARM}")
 
 
 def main() -> int:
