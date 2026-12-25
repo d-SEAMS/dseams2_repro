@@ -39,14 +39,14 @@ under =profiles/=, results, and an archive tarball for deposition.
   =data/mW_liquid_T215_512.data=, reported as =system=liquid= in
   =sota_compare.txt=. Seeds and wall time go with each method.
 - =pixi run voronoi-h2h= times Voronoi volumes on eight systems.
-  The arms are landing tip =b1b1a5de=, main =4e0691d9=, freud and
+  The arms are landing tip =00481dd7=, main =4e0691d9=, freud and
   the Open Visualization Tool.
   Each arm uses one pinned core and one thread for six rounds.
   The tool arm opens Qt libraries by absolute path.
   The asv rule names the checked-out commit.
   The seams arms leave =LD_LIBRARY_PATH= unset.
   A new run writes its summary under
-  =results/reference/voronoi-h2h-b1b1a5de/=.
+  =results/reference/voronoi-h2h-00481dd7/=.
   The six-round table for =c4711fb6= sits under
   =results/reference/voronoi-h2h-c4711fb6/=.
   Per-frame logs under =raw/= stay out of git.

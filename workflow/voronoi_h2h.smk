@@ -1,6 +1,6 @@
 # Voronoi head-to-head for the d-SEAMS 2.0 paper.
 #
-# The engine is seams-core landing tip b1b1a5de.
+# The engine is seams-core landing tip 00481dd7.
 # Arms are that tip, main 4e0691d9, freud and OVITO.
 # Each arm runs on one pinned core with one thread.
 # The asv rule names the checked-out commit.
@@ -12,15 +12,15 @@
 
 rule voronoi_campaign:
     output:
-        "results/reference/voronoi-h2h-b1b1a5de/summary.md",
-        "results/reference/voronoi-h2h-b1b1a5de/samples.jsonl",
-        "results/reference/voronoi-h2h-b1b1a5de/asv.txt",
+        "results/reference/voronoi-h2h-00481dd7/summary.md",
+        "results/reference/voronoi-h2h-00481dd7/samples.jsonl",
+        "results/reference/voronoi-h2h-00481dd7/asv.txt",
     shell:
         "bash scripts/run_voronoi_h2h.sh"
 
 
 rule voronoi_profile:
     output:
-        "results/reference/voronoi-profile-b1b1a5de/profile.md",
+        "results/reference/voronoi-profile-00481dd7/profile.md",
     shell:
         "bash scripts/run_voronoi_profile.sh"

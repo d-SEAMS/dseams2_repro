@@ -1,4 +1,4 @@
-The Voronoi campaign pins landing tip `b1b1a5de`.
+The Voronoi campaign pins landing tip `00481dd7`.
 That tip opens the Open Visualization Tool libraries by absolute path.
 The asv rule names the checked-out commit.
 A profile samples `seams_voronoi_find` on water_320, the monolayer and
