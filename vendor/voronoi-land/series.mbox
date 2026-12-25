@@ -23156,3 +23156,58 @@ index 3bf33708..0871a139 100644
 -- 
 2.47.3
 
+From 81daff2cc4927e5f64a57a11782a3303893faf5d Mon Sep 17 00:00:00 2001
+From: Rohit Goswami <rgoswami@ieee.org>
+Date: Thu, 24 Dec 2026 22:41:55 -0600
+Subject: [PATCH] fix(ci): download the minimage source beside linkcell
+
+The linkcell pin's Cargo.toml depends on ../minimage. The external
+linkcell check and the binding-sources build downloaded linkcell and
+rgsafemath only, so Cargo could not load the linkcell manifest.
+
+Kitline-Change: koztwwmzqywklutlvptpunvsxwkopqyy
+---
+ .github/workflows/ci_clang_warn.yml                   | 2 +-
+ changelog.d/2.20.5/+linkcell-minimage-source.fixed.md | 1 +
+ scripts/check_external_linkcell.sh                    | 4 ++++
+ 3 files changed, 6 insertions(+), 1 deletion(-)
+ create mode 100644 changelog.d/2.20.5/+linkcell-minimage-source.fixed.md
+
+diff --git a/.github/workflows/ci_clang_warn.yml b/.github/workflows/ci_clang_warn.yml
+index 1124d758..91902a90 100644
+--- a/.github/workflows/ci_clang_warn.yml
++++ b/.github/workflows/ci_clang_warn.yml
+@@ -45,7 +45,7 @@ jobs:
+           pipx install meson
+       - name: Configure without OpenMP or optional backends
+         run: |
+-          meson subprojects download linkcell rgsafemath
++          meson subprojects download linkcell minimage rgsafemath
+           CC=clang-22 CXX=clang++-22 meson setup build-bindings-min --wrap-mode=nodownload \
+             -Dauto_features=disabled -Dwerror=true -Dwith_tests=false -Dwith_cli=false
+           grep -q -- '-DSEAMS_HAS_LINKCELL=1' build-bindings-min/compile_commands.json
+diff --git a/changelog.d/2.20.5/+linkcell-minimage-source.fixed.md b/changelog.d/2.20.5/+linkcell-minimage-source.fixed.md
+new file mode 100644
+index 00000000..17069ff1
+--- /dev/null
++++ b/changelog.d/2.20.5/+linkcell-minimage-source.fixed.md
+@@ -0,0 +1 @@
++The external linkcell check and the binding-sources build download the pinned minimage source.
+diff --git a/scripts/check_external_linkcell.sh b/scripts/check_external_linkcell.sh
+index 7f4ed3e6..e346f38d 100755
+--- a/scripts/check_external_linkcell.sh
++++ b/scripts/check_external_linkcell.sh
+@@ -44,6 +44,10 @@ fi
+ if [ ! -f "$root/subprojects/rgsafemath/meson.build" ]; then
+   meson subprojects download rgsafemath
+ fi
++# The linkcell pin's Cargo.toml requires ../minimage.
++if [ ! -f "$root/subprojects/minimage/meson.build" ]; then
++  meson subprojects download minimage
++fi
+ 
+ meson setup "$lc_build" "$lc_src" \
+   --prefix="$prefix" --libdir=lib --buildtype=debug \
+-- 
+2.47.3
+

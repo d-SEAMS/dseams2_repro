@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check out the seams-core landing tip used by the Voronoi campaign.
 
-The tip is the landing series on seams-core main.
+The tip is the vendored landing series.
 A checkout that is already that tip is left in place.
 Otherwise the script clones a local repository, a bundle, or the
 public base and applies the vendored series.
