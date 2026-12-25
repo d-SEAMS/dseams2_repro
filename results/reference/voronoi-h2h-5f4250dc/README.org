@@ -1,0 +1,15 @@
+#+TITLE: Voronoi head-to-head
+
+The engine tip is =5f4250dc6b16cc454c54a6129a6b8dabe4fc9b53=.
+=ENGINE_HEAD= and =ENGINE_TREE= record that seams-core commit.
+The previous develop arm is =0a790ecb=.
+The main arm is =4e0691d9=.
+Freud and the Open Visualization Tool are the other arms.
+Six rounds ran on one pinned core with one thread.
+All five arms ran on one host.
+Odd rounds reverse the arm order.
+=summary.md= is the median table.
+=samples.jsonl= keeps every round.
+=iqr.md= is the type-7 interquartile range.
+=asv.txt= is the asv comparison of =4e0691d9= and =5f4250dc=.
+The asv headers name seams-core branches.

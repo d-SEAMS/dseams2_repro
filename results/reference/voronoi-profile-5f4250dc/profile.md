@@ -2,7 +2,7 @@
 
 Engine `5f4250dc6b16cc454c54a6129a6b8dabe4fc9b53`.
 One pinned core and one thread.
-The sampler is a signal every 1 ms of CPU time.
+The sampler is SIGPROF every 1 ms of CPU time.
 Each sample is the interrupted instruction.
 `LD_LIBRARY_PATH` stays unset.
 The find pass calls `seams_voronoi_find` only.
