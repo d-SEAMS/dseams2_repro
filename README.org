@@ -39,12 +39,19 @@ under =profiles/=, results, and an archive tarball for deposition.
   =data/mW_liquid_T215_512.data=, reported as =system=liquid= in
   =sota_compare.txt=. Seeds and wall time go with each method.
 - =pixi run voronoi-h2h= times Voronoi volumes on eight systems.
-  The arms are the folded seams-core tip, develop =e38a9c46=, freud and
+  The arms are folded tip =c4711fb6=, develop =e38a9c46=, freud and
   the Open Visualization Tool.
   Each arm uses one pinned core and one thread for six rounds.
-  The tool arm maps Qt from the pixi prefix and the host libraries.
+  The tool arm opens Qt libraries by absolute path.
+  The asv rule names the checked-out commit.
   The seams arms leave =LD_LIBRARY_PATH= unset.
-  Logs and the summary sit under =results/reference/voronoi-h2h-v10/=.
+  Logs and the summary sit under
+  =results/reference/voronoi-h2h-c4711fb6/=.
+  =pixi run voronoi-profile= samples =seams_voronoi_find= on
+  =water_320=, the monolayer and =dump_bcc=.
+  That record sits under =results/reference/voronoi-profile-c4711fb6/=.
+  The earlier six-round table for =f48a9f90= stays under
+  =results/reference/voronoi-h2h-v10/=.
 - GenIce specificity comes from rule =genice_atlas= (script
   =scripts/genice_atlas.py=). Ice I, dense polymorphs, empty hydrate
   frameworks, porous ices and continuous random networks take labels at
@@ -366,7 +373,7 @@ can tell.
 | Path | What |
 |------+------|
 | =workflow/Snakefile= | measurement DAG (timings, walks, sweep, atlases, library) |
-| =workflow/voronoi_h2h.smk= | folded seams-core Voronoi head-to-head |
+| =workflow/voronoi_h2h.smk= | Voronoi head-to-head, asv and tip profile |
 | =workflow/production.smk= | seeding and brine DAG |
 | =workflow/rgsafemath_proof.smk= | EESSI 2026.06 + =stackhands= =rgsafemath= Part 1 (3-arm ABC-CBA + ASan) and Part 2 (8-binding paired ABBA) DAG |
 | =config/config.yaml=, =config/smoke.yaml= | sizes, repetitions, sigma grid, seeds, stride |

@@ -1,0 +1,30 @@
+#+TITLE: Voronoi tip profile
+
+Engine tip =c4711fb6=, tree of the profile build with frame pointers.
+One pinned core and one thread.
+SIGPROF fires every 1 ms of CPU time.
+Each sample is the interrupted instruction.
+=profile.md= lists the functions and the source lines.
+Volume sums repeat to the printed digits on every repetition.
+=LD_LIBRARY_PATH= stays unset.
+The European Environment loader runs the bench.
+
+=seams_voronoi_find= and =voronoiFacetWeights= both enter
+=voronoiFacets=.
+On water_320 the find pass puts 14.5% of samples in =voronoiFacets=.
+=EdgeCell::clip= takes 8.6%, =EdgeCell::buildCap= 6.9%, and
+=compactTopology= 5.3%.
+=measureFaces= takes 5.1% and =EdgeCell::applyPlanesScalar= 4.0%.
+The linkcell gather is the next group: =finish_long_row= at 6.4%.
+The monolayer, after the kept frames are cut out of the long dump, has
+the same order.
+dump_bcc puts 14.3% on the AVX-512 linkcell walker and 14.7% on
+=voronoiFacets=.
+The weight pass keeps that order and adds a little to =measureFaces=.
+
+=_dl_mcount_wrapper= is dynamic-loader accounting.
+It is not a Voronoi routine.
+The two tight margins against the Open Visualization Tool, water_320
+and the monolayer, share this cell-mesh shape.
+A shorter clip or a shorter cap walk would move both systems.
+The bcc dump would also move if the AVX-512 pair walk got shorter.

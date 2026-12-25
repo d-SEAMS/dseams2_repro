@@ -54,6 +54,7 @@ asv = "==0.6.5"
 [tasks]
 verify-arithmetic = "bash scripts/verify_arithmetic.sh"
 voronoi-h2h = "bash scripts/run_voronoi_h2h.sh"
+voronoi-profile = "bash scripts/run_voronoi_profile.sh"
 # Login node: sources, wraps, data, HyperQueue
 prep = "bash scripts/elja_submit.sh prep"
 # Exclusive Slurm allocation with HyperQueue inside
