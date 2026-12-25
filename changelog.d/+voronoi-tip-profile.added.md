@@ -1,5 +1,5 @@
-The Voronoi campaign pins folded tip `c4711fb6`.
+The Voronoi campaign pins landing tip `fae2f161`.
 That tip opens the Open Visualization Tool libraries by absolute path.
 The asv rule names the checked-out commit.
-A profile samples `seams_voronoi_find` on water_320, the monolayer
-and dump_bcc.
+A profile samples `seams_voronoi_find` on water_320, the monolayer and dump_bcc.
+Per-frame logs stay out of git.

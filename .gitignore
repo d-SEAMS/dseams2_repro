@@ -16,3 +16,4 @@ __pycache__/
 *.tar.gz
 .tip_sha
 bin/
+results/reference/**/raw/

@@ -1,2 +1,0 @@
-taskset -c 0 bbdir-release/bench/seams_voronoi_frames input/traj/mW_cubic.lammpstrj --reps 1 --stride 1 --raw bbdir-voronoi/2026-12-24-v10/raw/mW_cubic/tip-r4-frames.txt --frames 10 --weights 3.5
-rep 0 frames 10 volumes_s 0.373315508 weights_s 0.326076523 volume_sum 1.231733359e+06

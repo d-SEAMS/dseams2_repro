@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Place the folded subproject pins where Meson will use them.
+"""Place the landing subproject pins where Meson will use them.
 
-linkcell, minimage and rgsafemath at the v10 pins are not fetched from
-GitHub during the campaign. The v10 kit carries their bundles.
+linkcell, minimage and rgsafemath at the landing pins may not yet be on
+GitHub. The landing kit carries their bundles. A bundle that needs a
+public base is fetched after that base is present.
 """
 
 from __future__ import annotations
@@ -11,58 +12,84 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 PINS = {
-    "linkcell": "a5f571345ffa85a7c383394ccefe58031610ebc9",
-    "minimage": "56254212f6476b7ca000a5a5c358fc49c4ed7be3",
-    "rgsafemath": "a98b65b66034f56f2edc02996b024c019c6d5009",
+    "linkcell": (
+        "https://github.com/d-SEAMS/linkcell.git",
+        "e2afe9f356c2feef6e69c22c6829adf5bb1a3962",
+        "2b1a2469f212cd419321a77e52e48553173a44fd",
+        "refs/heads/land/linkcell",
+    ),
+    "minimage": (
+        "https://github.com/lode-org/minimage.git",
+        "",
+        "d702451b9c5fe865622ed73e2e42541c0180097f",
+        "refs/heads/land/minimage",
+    ),
+    "rgsafemath": (
+        "https://github.com/OmniPotentRPC/rgsafemath.git",
+        "",
+        "a98b65b66034f56f2edc02996b024c019c6d5009",
+        "refs/heads/pin/rgsafemath",
+    ),
 }
-DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-fold/v10")
+DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v7")
 
 
-def run(cmd: list[str], cwd: Path | None = None) -> None:
-    subprocess.run(cmd, cwd=cwd, check=True)
+def run(
+    cmd: list[str], cwd: Path | None = None, check: bool = True
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(cmd, cwd=cwd, check=check, capture_output=True, text=True)
 
 
-def bundle_for(kit: Path, name: str) -> Path | None:
+def bundle_for(kit: Path, name: str, cache: Path) -> Path | None:
     single = kit / f"{name}.bundle"
     if single.is_file():
         return single
     parts = sorted(kit.glob(f"{name}.bundle.part*"))
     if not parts:
         return None
-    joined = kit / f"{name}.bundle"
-    if not joined.is_file():
-        with joined.open("wb") as output:
-            for part in parts:
-                output.write(part.read_bytes())
+    cache.mkdir(parents=True, exist_ok=True)
+    joined = cache / f"{name}.bundle"
+    with joined.open("wb") as output:
+        for part in parts:
+            output.write(part.read_bytes())
     return joined
 
 
+def has_commit(dest: Path, revision: str) -> bool:
+    probe = run(["git", "cat-file", "-e", f"{revision}^{{commit}}"], cwd=dest, check=False)
+    return probe.returncode == 0
+
+
 def seed(engine: Path, kit: Path) -> None:
-    for name, revision in PINS.items():
-        dest = engine / "subprojects" / name
-        if (dest / ".git").exists():
-            probe = subprocess.run(
-                ["git", "rev-parse", "HEAD"],
-                cwd=dest,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            if probe.returncode == 0 and probe.stdout.strip() == revision:
-                print(f"already {name} {revision[:12]}")
-                continue
-        bundle = bundle_for(kit, name)
-        if bundle is None:
-            print(f"no bundle for {name}", file=sys.stderr)
-            continue
-        if dest.exists():
-            subprocess.run(["rm", "-rf", str(dest)], check=True)
-        run(["git", "clone", str(bundle), str(dest)])
-        run(["git", "checkout", "--detach", revision], cwd=dest)
-        print(f"seeded {name} {revision[:12]}")
+    with tempfile.TemporaryDirectory(prefix="voronoi-wraps-") as scratch:
+        cache = Path(scratch)
+        for name, (url, base, revision, ref) in PINS.items():
+            dest = engine / "subprojects" / name
+            if (dest / ".git").exists() and has_commit(dest, revision):
+                head = run(["git", "rev-parse", "HEAD"], cwd=dest).stdout.strip()
+                if head == revision:
+                    print(f"already {name} {revision[:12]}")
+                    continue
+            if dest.exists():
+                run(["rm", "-rf", str(dest)])
+            dest.mkdir(parents=True)
+            run(["git", "init", "-q", str(dest)])
+            run(["git", "remote", "add", "origin", url], cwd=dest)
+            fetched = run(["git", "fetch", "--depth=1", "origin", revision], cwd=dest, check=False)
+            if fetched.returncode != 0 or not has_commit(dest, revision):
+                bundle = bundle_for(kit, name, cache)
+                if bundle is None:
+                    print(f"no bundle for {name}", file=sys.stderr)
+                    continue
+                if base:
+                    run(["git", "fetch", "--depth=1", "origin", base], cwd=dest)
+                run(["git", "fetch", str(bundle), ref], cwd=dest)
+            run(["git", "checkout", "--detach", revision], cwd=dest)
+            print(f"seeded {name} {revision[:12]}")
 
 
 def main() -> int:
@@ -76,8 +103,7 @@ def main() -> int:
     if kit is None:
         kit = DEFAULT_KIT
     if not kit.is_dir():
-        print(f"no fold kit at {kit}")
-        return 0
+        kit = Path("/nonexistent-voronoi-land")
     seed(args.engine.resolve(), kit)
     return 0
 

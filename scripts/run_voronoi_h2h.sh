@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Run the Voronoi head-to-head from the folded seams-core tip.
+# Run the Voronoi head-to-head from the seams-core landing tip.
 # Measurements stay on one pinned core and one thread.
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 engine=${VORONOI_ENGINE:-$root/sources/seams-voronoi}
-stamp=${VORONOI_STAMP:-2026-12-24-c4711fb6}
+stamp=${VORONOI_STAMP:-2026-12-24-fae2f161}
 rounds=${VORONOI_ROUNDS:-6}
 asv_rounds=${VORONOI_ASV_ROUNDS:-6}
 core=${VORONOI_CORE:-0}
@@ -13,8 +13,8 @@ export PATH="${HOME}/.pixi/bin:${PATH}"
 unset LD_LIBRARY_PATH
 
 python3 "$root/scripts/stage_voronoi_engine.py" --dest "$engine"
-# The folded pins are not all on the public remotes.
-# Seed them from the v10 bundles when those bundles are present.
+# The landing pins are not all on the public remotes.
+# Seed them from the landing bundles when those bundles are present.
 python3 "$root/scripts/seed_voronoi_wraps.py" --engine "$engine"
 
 shell_prefix=(pixi run --manifest-path "$root/pixi.toml")
@@ -27,7 +27,7 @@ cd "$engine"
   "voronoi_core=${core}" \
   "voronoi_shell=pixi run --manifest-path ${root}/pixi.toml"
 
-out=$root/results/reference/voronoi-h2h-c4711fb6
+out=$root/results/reference/voronoi-h2h-fae2f161
 mkdir -p "$out/raw"
 cp "data/voronoi-h2h/${stamp}.md" "$out/summary.md"
 cp "data/voronoi-h2h/${stamp}.jsonl" "$out/samples.jsonl"

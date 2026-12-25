@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Check out the folded seams-core tip used by the Voronoi campaign.
+"""Check out the seams-core landing tip used by the Voronoi campaign.
 
-The tip is the v10 series plus the absolute-path loader and the asv
-checkout name. A checkout that is already that tip is left in place.
+The tip is the landing series on seams-core main.
+A checkout that is already that tip is left in place.
 Otherwise the script clones a local repository, a bundle, or the
 public base and applies the vendored series.
 """
@@ -16,12 +16,12 @@ import sys
 from pathlib import Path
 
 PAPER = Path(__file__).resolve().parents[1]
-VENDOR = PAPER / "vendor" / "voronoi-fold-v10"
+VENDOR = PAPER / "vendor" / "voronoi-land"
 DEFAULT_BUNDLE = Path(
-    "/cursor/stores/bot/handoff/dseams/voronoi-fold/v10/kit-full.bundle"
+    "/cursor/stores/bot/handoff/dseams/voronoi-land/v7/kit.bundle"
 )
 GITHUB = "https://github.com/d-SEAMS/seams-core.git"
-SPEED = VENDOR / "speed.mbox"
+SERIES = VENDOR / "series.mbox"
 
 
 def read_pin(name: str) -> str:
@@ -105,37 +105,25 @@ def materialize_bundle(default: Path, cache: Path) -> Path | None:
     return joined
 
 
-def from_bundle(bundle: Path, dest: Path, tip: str, patch: Path) -> None:
-    run(["git", "clone", str(bundle), str(dest)])
-    series = subprocess.run(
-        ["git", "rev-parse", "--verify", "refs/heads/fold/v10"],
-        cwd=dest,
-        capture_output=True,
-        text=True,
-        check=False,
-        env=git_env(),
-    )
-    if series.returncode == 0:
-        run(["git", "checkout", "--detach", "fold/v10"], cwd=dest)
-    else:
-        run(["git", "checkout", "--detach", read_pin("SERIES_TIP")], cwd=dest)
-    if head(dest) != tip:
-        am(dest, patch)
-
-
-def from_github(dest: Path, tip: str, patch: Path) -> None:
+def from_bundle(bundle: Path, dest: Path, tip: str) -> None:
     dest.mkdir(parents=True)
     run(["git", "init", "-q", str(dest)])
     run(["git", "remote", "add", "origin", GITHUB], cwd=dest)
     run(["git", "fetch", "--depth=1", "origin", read_pin("BASE")], cwd=dest)
     run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=dest)
-    am(dest, VENDOR / "series.mbox")
-    if head(dest) != read_pin("SERIES_TIP"):
-        raise SystemExit(
-            f"series.mbox landed on {head(dest)}, not {read_pin('SERIES_TIP')}"
-        )
+    run(["git", "fetch", str(bundle), "refs/heads/land/v12"], cwd=dest)
+    run(["git", "checkout", "--detach", tip], cwd=dest)
+
+
+def from_github(dest: Path, tip: str) -> None:
+    dest.mkdir(parents=True)
+    run(["git", "init", "-q", str(dest)])
+    run(["git", "remote", "add", "origin", GITHUB], cwd=dest)
+    run(["git", "fetch", "--depth=1", "origin", read_pin("BASE")], cwd=dest)
+    run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=dest)
+    am(dest, SERIES)
     if head(dest) != tip:
-        am(dest, patch)
+        raise SystemExit(f"series.mbox landed on {head(dest)}, not {tip}")
 
 
 def main() -> int:
@@ -160,9 +148,9 @@ def main() -> int:
     if local and Path(local).joinpath(".git").exists():
         from_git(Path(local), dest, tip)
     elif bundle is not None and bundle.is_file():
-        from_bundle(bundle, dest, tip, SPEED)
+        from_bundle(bundle, dest, tip)
     else:
-        from_github(dest, tip, SPEED)
+        from_github(dest, tip)
     landed = head(dest)
     if landed != tip:
         raise SystemExit(f"checkout {landed} is not {tip}")

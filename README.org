@@ -39,17 +39,19 @@ under =profiles/=, results, and an archive tarball for deposition.
   =data/mW_liquid_T215_512.data=, reported as =system=liquid= in
   =sota_compare.txt=. Seeds and wall time go with each method.
 - =pixi run voronoi-h2h= times Voronoi volumes on eight systems.
-  The arms are folded tip =c4711fb6=, develop =e38a9c46=, freud and
+  The arms are landing tip =fae2f161=, main =4e0691d9=, freud and
   the Open Visualization Tool.
   Each arm uses one pinned core and one thread for six rounds.
   The tool arm opens Qt libraries by absolute path.
   The asv rule names the checked-out commit.
   The seams arms leave =LD_LIBRARY_PATH= unset.
-  Logs and the summary sit under
-  =results/reference/voronoi-h2h-c4711fb6/=.
+  A new run writes its summary under
+  =results/reference/voronoi-h2h-fae2f161/=.
+  Per-frame logs under =raw/= stay out of git.
   =pixi run voronoi-profile= samples =seams_voronoi_find= on
   =water_320=, the monolayer and =dump_bcc=.
-  That record sits under =results/reference/voronoi-profile-c4711fb6/=.
+  The earlier profile of =c4711fb6= sits under
+  =results/reference/voronoi-profile-c4711fb6/=.
   The earlier six-round table for =f48a9f90= stays under
   =results/reference/voronoi-h2h-v10/=.
 - GenIce specificity comes from rule =genice_atlas= (script

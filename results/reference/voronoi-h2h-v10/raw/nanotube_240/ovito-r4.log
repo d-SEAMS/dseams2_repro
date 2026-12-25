@@ -1,2 +1,0 @@
-taskset -c 0 /agent/repos/dseams2_repro/.pixi/envs/default/bin/python3 /agent/repos/dseams2_repro/sources/seams-voronoi/bench/voronoi_h2h.py arm ovito --dump input/traj/dump-240-square.lammpstrj --cache bbdir-voronoi/2026-12-24-v10/work/nanotube_240-s1-n40.npz --stride 1 --frames 40 --reps 1 --raw bbdir-voronoi/2026-12-24-v10/raw/nanotube_240/ovito-r4-frames.txt
-rep 0 frames 40 volumes_s 1.300189981 weights_s 1.300189981 volume_sum 1.147190112e+07
