@@ -22,6 +22,8 @@ DEFAULT_BUNDLE = Path(
 )
 GITHUB = "https://github.com/d-SEAMS/seams-core.git"
 SERIES = VENDOR / "series.mbox"
+# The base arm of the engine campaign: voronoi_base in its Snakefile.
+BASE_ARM = "4e0691d99f901c6e4b286ccb03593c8b38740272"
 
 
 def read_pin(name: str) -> str:
@@ -137,6 +139,19 @@ def from_github(dest: Path, tip: str) -> None:
         raise SystemExit(f"series.mbox landed on {head(dest)}, not {tip}")
 
 
+def fetch_base_arm(dest: Path) -> None:
+    """The campaign adds a worktree of this commit; a shallow stage lacks it."""
+    probe = subprocess.run(
+        ["git", "cat-file", "-e", f"{BASE_ARM}^{{commit}}"],
+        cwd=dest,
+        capture_output=True,
+        check=False,
+        env=git_env(),
+    )
+    if probe.returncode != 0:
+        run(["git", "fetch", "--depth=1", GITHUB, BASE_ARM], cwd=dest)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dest", type=Path, required=True)
@@ -145,6 +160,7 @@ def main() -> int:
     tip = read_pin("TIP")
     dest = args.dest.resolve()
     if head(dest) == tip:
+        fetch_base_arm(dest)
         print(f"already {tip}")
         return 0
     if dest.exists():
@@ -165,6 +181,7 @@ def main() -> int:
     landed = head(dest)
     if landed != tip:
         raise SystemExit(f"checkout {landed} is not {tip}")
+    fetch_base_arm(dest)
     print(f"staged {tip}")
     return 0
 
