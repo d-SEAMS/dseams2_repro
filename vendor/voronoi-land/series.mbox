@@ -1,4 +1,4 @@
-From d8cf189e82377840f35a146d92d68aec2c238358 Mon Sep 17 00:00:00 2001
+From 672027ecb60d33a644cb2b99b80ec7692a0870c8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:00 -0600
 Subject: [PATCH 001/121] build(subprojects): take the cargo-target fix from
@@ -409,7 +409,7 @@ index e65d2a8c..8ac17fb9 100644
 2.47.3
 
 
-From a18e7b9544bb2d5904e60cf2adbdf00ea04b3241 Mon Sep 17 00:00:00 2001
+From 5d0f3522df365b707b6ae0cfbf8cbd30736149df Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:01 -0600
 Subject: [PATCH 002/121] build(subprojects): pin minimage 0.3.7
@@ -476,7 +476,7 @@ index c352d6eb..ecc63ded 100644
 2.47.3
 
 
-From 2a483637dd57da16389c02291594bdb86f6c390c Mon Sep 17 00:00:00 2001
+From fea34c404c70db02accbca62876b2650561947ec Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:02 -0600
 Subject: [PATCH 003/121] build(subprojects): pin linkcell 0.8.10
@@ -614,7 +614,7 @@ index 41ee58f0..00000000
 2.47.3
 
 
-From b52756291284def1b9d4565476f92e403ac6bec5 Mon Sep 17 00:00:00 2001
+From c182b790a171b41c75758baf0beaf66b9dfd851f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:03 -0600
 Subject: [PATCH 004/121] build(subprojects): pin rgsafemath 0.13.0
@@ -726,7 +726,7 @@ index 4222910d..c80b0fdb 100644
    linkcellCargoVendor = rustPlatform.fetchCargoVendor {
      src = wraps.linkcell.src;
 diff --git a/recipe/recipe.yaml b/recipe/recipe.yaml
-index 78b8626d..38245a73 100644
+index a574fd57..5bd90657 100644
 --- a/recipe/recipe.yaml
 +++ b/recipe/recipe.yaml
 @@ -92,7 +92,7 @@ tests:
@@ -806,7 +806,7 @@ index df31fa06..c7fee7b1 100644
 2.47.3
 
 
-From 61da279f7d062952dc964e24277f8da3710cf970 Mon Sep 17 00:00:00 2001
+From cb8fa33ddafcf76285ceea84d52159d26deec14e Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:04 -0600
 Subject: [PATCH 005/121] build(subprojects): pin linkcell after the consumed
@@ -851,7 +851,7 @@ index 4a1708c7..d543f00a 100644
 2.47.3
 
 
-From 48c42ec5ca858e271505f1de2b74b8e4a8c12d51 Mon Sep 17 00:00:00 2001
+From 93aefd975da7dce0791d2a458e07e3d8a90e23b3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:05 -0600
 Subject: [PATCH 006/121] test(affinity): keep BLAS helpers off the thread
@@ -896,7 +896,7 @@ index f2d1a07a..ab776201 100644
 2.47.3
 
 
-From 86133a1b4d16f8ee5431a3c41eb0e476be6bc0e3 Mon Sep 17 00:00:00 2001
+From c2281959db96aa52959b6a6b4d0a37b5b2afd989 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:06 -0600
 Subject: [PATCH 007/121] build(pydseams): reuse subproject checkouts already
@@ -947,7 +947,7 @@ index 20ddd97e..47ec3ad4 100755
 2.47.3
 
 
-From 252ef990e0260a5b50ee25bc57e53dd5e79b9a7a Mon Sep 17 00:00:00 2001
+From a421936673eec03a848cdf9c4e71aabff38d1f2f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:07 -0600
 Subject: [PATCH 008/121] build(subprojects): pin minimage after the 0.3.7
@@ -1036,7 +1036,7 @@ index ecc63ded..b7bec7ea 100644
 2.47.3
 
 
-From c4cc9dd57dff42dcd4b039726f15a9ccd0ceafb5 Mon Sep 17 00:00:00 2001
+From cdbb766427a8436809f6c627145134cc3f460255 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:08 -0600
 Subject: [PATCH 009/121] test(h2h): list campaign objects without fetching a
@@ -1122,7 +1122,7 @@ index c27646a9..3d2e399b 100644
 2.47.3
 
 
-From a08e95ad9d2b4fba34621f0ac9070d3a0ff96764 Mon Sep 17 00:00:00 2001
+From 42bead8202de21813ffd8872a9f6bce90214e0a0 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:09 -0600
 Subject: [PATCH 010/121] docs(subprojects): name the untagged pins as releases
@@ -1240,7 +1240,7 @@ index 911732f3..94d86873 100644
 2.47.3
 
 
-From 2260594d465a4e7cfa37be795f1bea9877a9098d Mon Sep 17 00:00:00 2001
+From 85d15ae8a91ff433b07c933872b94e0c8525cb49 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:10 -0600
 Subject: [PATCH 011/121] build(subprojects): pin rgsafemath after the Rust
@@ -1285,7 +1285,7 @@ index 94d86873..3306e7f6 100644
 2.47.3
 
 
-From 6432273186bd4d2e61c29d85c9704e015b259203 Mon Sep 17 00:00:00 2001
+From fcef866aee417762024cdd3882f47daeadca9c4f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:11 -0600
 Subject: [PATCH 012/121] build(subprojects): pin linkcell after the
@@ -1330,7 +1330,7 @@ index 18e271b4..4c4bf6d5 100644
 2.47.3
 
 
-From 8f3a6422959f1adf7bc568a9a8a690ea296a9a81 Mon Sep 17 00:00:00 2001
+From e2ec5f04178f0a38c4b3dae2b2a6a364ee52a531 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:12 -0600
 Subject: [PATCH 013/121] build(subprojects): require minimage 0.3.6
@@ -1384,7 +1384,7 @@ index d0b267f0..06495a0a 100644
 2.47.3
 
 
-From 393325ec3833f1894f6d01d89eeeca0de7f9d2a4 Mon Sep 17 00:00:00 2001
+From 1cc4d6c8055df48f0abb0a82777946b2b28231f5 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:13 -0600
 Subject: [PATCH 014/121] build(subprojects): accept minimage from 0.2.2
@@ -1467,7 +1467,7 @@ index 92d95dbb..8122008b 100644
 2.47.3
 
 
-From dcd8c4d0c39735089bcd1a76d2eb3064b9b26f9a Mon Sep 17 00:00:00 2001
+From c138a5562e1a4e865061a59a3fcfd252037bffc0 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:14 -0600
 Subject: [PATCH 015/121] build(subprojects): pin linkcell after the shared
@@ -1512,7 +1512,7 @@ index 4c4bf6d5..4816c9d0 100644
 2.47.3
 
 
-From adfd81e160f8ecd3696f1f9c6dfaf1061cc2a506 Mon Sep 17 00:00:00 2001
+From 051877f143b9c69733c6b7747954ca556d7f9591 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:15 -0600
 Subject: [PATCH 016/121] docs(yggdrasil): update source archive note after
@@ -1554,7 +1554,7 @@ index 00d78dc4..971030c2 100644
 2.47.3
 
 
-From 6b7ce9cc2c38e985834aee4df0575a4fbd4f3661 Mon Sep 17 00:00:00 2001
+From 0755e3c37a458599d6070eaea1965d316a0447fe Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:16 -0600
 Subject: [PATCH 017/121] build(subprojects): pin linkcell after the platform
@@ -1610,7 +1610,7 @@ index 4816c9d0..89daa465 100644
 2.47.3
 
 
-From f68e46aec14d59fdcfc4f36a08546962fd7da0d8 Mon Sep 17 00:00:00 2001
+From 008d4903b01fda76d347dea6335163dfd33e73af Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:17 -0600
 Subject: [PATCH 018/121] build(subprojects): pin minimage after the changelog
@@ -1664,7 +1664,7 @@ index 8122008b..5d872309 100644
 2.47.3
 
 
-From 6ac0583041b2baf236dc0c490650e33b302fa331 Mon Sep 17 00:00:00 2001
+From 4238bb901a6625c78b727fb54efdddc5ada9c2e7 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:18 -0600
 Subject: [PATCH 019/121] build(subprojects): pin linkcell after the stub
@@ -1718,7 +1718,7 @@ index 89daa465..fc5d5902 100644
 2.47.3
 
 
-From 09260d8030d1bcb04c4d66694ad3f42e34fc2053 Mon Sep 17 00:00:00 2001
+From 2ac5155ee9d33f32b3934f32cf2eca3ff183369a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:19 -0600
 Subject: [PATCH 020/121] build(nix): patch shebangs of wrapped dependency
@@ -1786,7 +1786,7 @@ index 28cc2432..f851aa33 100644
 2.47.3
 
 
-From f852a22f131ed980cb719d227ba6ede3b21d0faa Mon Sep 17 00:00:00 2001
+From 1431fa1d557b45bd102636f734495da5b2371426 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:20 -0600
 Subject: [PATCH 021/121] build(subprojects): pin linkcell after the host test
@@ -1877,7 +1877,7 @@ index fc5d5902..d3a14491 100644
 2.47.3
 
 
-From 91babf5b0a565519877d7e50c41fe59600a39795 Mon Sep 17 00:00:00 2001
+From 811935a43dd5d8810bb1e427260b5964df5d2a48 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:21 -0600
 Subject: [PATCH 022/121] build(nix): keep wrapped uv script shebangs
@@ -1929,7 +1929,7 @@ index c4ba3d50..07428e2a 100644
 2.47.3
 
 
-From e6c37fc2eff2aa3586fccb7742908de8d48c79fc Mon Sep 17 00:00:00 2001
+From 2489a25fa94468368d8489b00e78eb24eb393419 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:22 -0600
 Subject: [PATCH 023/121] build(nix): build the PydSEAMSlib native modules
@@ -2074,7 +2074,7 @@ index 07428e2a..c17f37c7 100644
 2.47.3
 
 
-From 2088e00bf343ada39a6b7ea5f8886aa5b5a251ec Mon Sep 17 00:00:00 2001
+From baa8dd1ea61662c1e448d2cfe5f55fbcab45e74f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:23 -0600
 Subject: [PATCH 024/121] build(nix): vendor the documented binding revisions
@@ -2157,7 +2157,7 @@ index c17f37c7..8dcae95f 100644
 2.47.3
 
 
-From 6f1d35d1ce1845a7e7a96db735c63140f5f6ba49 Mon Sep 17 00:00:00 2001
+From 8952a4dc8ca184a4fc77298bbd1bd2fea77861a0 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:24 -0600
 Subject: [PATCH 025/121] test(h2h): avoid cat-file fetches on a partial clone
@@ -2232,7 +2232,7 @@ index 3d2e399b..4c9c449c 100644
 2.47.3
 
 
-From 48ed707d3b38ab9e5018285ee34981b86110f23e Mon Sep 17 00:00:00 2001
+From fc8884f762b209513ae2b41acb1e092a63848187 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:25 -0600
 Subject: [PATCH 026/121] build(subprojects): pin minimage after the
@@ -2304,7 +2304,7 @@ index 5d872309..6ce278fc 100644
 2.47.3
 
 
-From cfcdeb34180ee32dd9d0a8e42cac9edee00198f3 Mon Sep 17 00:00:00 2001
+From e5fd9e307fb0b2915b3bbbcc0bb8361166945bf7 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:26 -0600
 Subject: [PATCH 027/121] ci: run pull-request checks on stacked bases
@@ -2565,7 +2565,7 @@ index 5800c336..5509c43e 100644
 2.47.3
 
 
-From ce03c70d8bccbda69fe045003fb37c113675a277 Mon Sep 17 00:00:00 2001
+From 13f2026e6cd6c5b5cb925310c447c4092a040a5f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:27 -0600
 Subject: [PATCH 028/121] perf(voronoi): walk orthorhombic retries on an
@@ -3311,7 +3311,7 @@ index 88be9940..c523096a 100644
 2.47.3
 
 
-From a369cecf26d816487b1aeef00f89c803f22a237c Mon Sep 17 00:00:00 2001
+From 985dfdf5feb8558d41d0f44e024315b83a49553d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:28 -0600
 Subject: [PATCH 029/121] docs(voronoi): correct comments on the closed convex
@@ -3389,7 +3389,7 @@ index c523096a..acc6dab6 100644
 2.47.3
 
 
-From e3faf149fe9db8d0b45ea8cd9c80c13302b8c729 Mon Sep 17 00:00:00 2001
+From 6aca51579d7e1857d3d9f199c6b17ea3f078804c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:29 -0600
 Subject: [PATCH 030/121] perf(voronoi): size retry grids to the pass radius
@@ -3543,7 +3543,7 @@ index acc6dab6..df891155 100644
 2.47.3
 
 
-From 39bdfc732ea0c4a7d94df453f487223cb7629a87 Mon Sep 17 00:00:00 2001
+From eaf73d896a34eecad874cf5ee6cbb230210be9f2 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:30 -0600
 Subject: [PATCH 031/121] perf(voronoi): skip vacuum images past the closed
@@ -3664,7 +3664,7 @@ index df891155..6dc952d6 100644
 2.47.3
 
 
-From 98b3403c7f56aacf9a1168c90fd1f5630d812813 Mon Sep 17 00:00:00 2001
+From 223b14f8008a6bcf1583f02004a669f5155cef10 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:31 -0600
 Subject: [PATCH 032/121] perf(voronoi): clip retry shells from the inside out
@@ -4325,7 +4325,7 @@ index 6dc952d6..d7ab353e 100644
 2.47.3
 
 
-From e43d181e37be1dcf5f725a05e68164ac29b6b977 Mon Sep 17 00:00:00 2001
+From 13b864446e1f6cc164051bdc54ab5e6759fbabe8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:32 -0600
 Subject: [PATCH 033/121] fix(voronoi): copy a vacuum image before the plane
@@ -4486,7 +4486,7 @@ index d7ab353e..5e419514 100644
 2.47.3
 
 
-From 06db3479fd72aa5ce67b85ee96d2c7130f981631 Mon Sep 17 00:00:00 2001
+From b11bc7184bb490146e111b3dd5ef8477262fb12c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:33 -0600
 Subject: [PATCH 034/121] fix(voronoi): include vacuum images of unfetched
@@ -4682,7 +4682,7 @@ index e94117ab..7b6115c4 100644
 2.47.3
 
 
-From 9dd5a201c62d062c91e316e5be77ca8deb8abc35 Mon Sep 17 00:00:00 2001
+From 0b92720493ba62480fbc01acc9624ae5473e658f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:34 -0600
 Subject: [PATCH 035/121] perf(voronoi): cut repeated walks in the seed clip
@@ -4994,7 +4994,7 @@ index b49f1908..f041cd90 100644
 2.47.3
 
 
-From 7f61f98c1d22c3361f1ce014f26c1eaaf88a7844 Mon Sep 17 00:00:00 2001
+From 39f2fa1f80312fa52faa6f74d540813a14dfec6c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:35 -0600
 Subject: [PATCH 036/121] perf(voronoi): test four edge-clip sides at a time
@@ -5128,7 +5128,7 @@ index f041cd90..42ba51c7 100644
 2.47.3
 
 
-From 173f48b82c82cbd703cfb4098a596f3db50567de Mon Sep 17 00:00:00 2001
+From 78b70f56f6cfe01df9270e176a7b6cb1141eef07 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:36 -0600
 Subject: [PATCH 037/121] perf(voronoi): clip several retry bins together
@@ -5215,7 +5215,7 @@ index 42ba51c7..95896567 100644
 2.47.3
 
 
-From e28a4965c3ef5cd1dc2897e47d9e8858dca4a9d8 Mon Sep 17 00:00:00 2001
+From fc6378f99ebbf3c2dad90ffda79b1af70264fc1e Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:37 -0600
 Subject: [PATCH 038/121] perf(voronoi): reject retry planes outside the live
@@ -5286,7 +5286,7 @@ index 95896567..29e0de69 100644
 2.47.3
 
 
-From ea45289e6965f3508edfa37b587f0d7f23875da1 Mon Sep 17 00:00:00 2001
+From 350a37fde73d1b5a8bc07ecede142298495daa89 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:38 -0600
 Subject: [PATCH 039/121] fix(voronoi): give a covered seeding face to its
@@ -5403,7 +5403,7 @@ index 29e0de69..c82f3ee3 100644
 2.47.3
 
 
-From 0c60e6e9fc16a8bc7375bccdd1b6220f90f5b735 Mon Sep 17 00:00:00 2001
+From 04a21b0e6d1774d8243bfcdf18dee664b6da144a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:39 -0600
 Subject: [PATCH 040/121] fix(voronoi): clip each retry bin before the next bin
@@ -5462,7 +5462,7 @@ index c82f3ee3..334ea463 100644
 2.47.3
 
 
-From 26e75fe3e4f9f95bb43f22e7eb099a5c6fc985ac Mon Sep 17 00:00:00 2001
+From 0eb287c38532a91bc35caeaec5b3ddb55a70838d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:40 -0600
 Subject: [PATCH 041/121] fix(voronoi): drop retry cuts that change the cell
@@ -5541,7 +5541,7 @@ index 334ea463..ac015429 100644
 2.47.3
 
 
-From 3005757694b611217415790da4605cd61bf5c9e1 Mon Sep 17 00:00:00 2001
+From 2e63c90363a923288513770f11a155989415f3cb Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:41 -0600
 Subject: [PATCH 042/121] perf(voronoi): remember a closed seeding box
@@ -5618,7 +5618,7 @@ index ac015429..b28f7181 100644
 2.47.3
 
 
-From f3f894e69cff6f959cbe414800cfbc359c2a2401 Mon Sep 17 00:00:00 2001
+From 438a8133aab0f7dd248cd5a14938aef2f4b0716d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:42 -0600
 Subject: [PATCH 043/121] perf(voronoi): leave the polygon cube unloaded on
@@ -5659,7 +5659,7 @@ index b28f7181..ec629f93 100644
 2.47.3
 
 
-From ea09cde7465750563cf6670b8be69414ea757ac2 Mon Sep 17 00:00:00 2001
+From b111245b9d3447164dd45317caf2b9ef1cbaf58c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:43 -0600
 Subject: [PATCH 044/121] perf(voronoi): copy only live face vertices
@@ -5784,7 +5784,7 @@ index ec629f93..e35dcc16 100644
 2.47.3
 
 
-From efbc5a9d9cc0fc97e6769109e6463279cdcffb2c Mon Sep 17 00:00:00 2001
+From 6fb19da4fb827ca27175816aa923cebc1948c087 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:44 -0600
 Subject: [PATCH 045/121] perf(voronoi): test the kept-cell hull in the retry
@@ -5968,7 +5968,7 @@ index e35dcc16..8752e101 100644
 2.47.3
 
 
-From 4778b9f5842c29709841eb53f094307533d66284 Mon Sep 17 00:00:00 2001
+From fd3057dfb207e81ca3b4dc43c8eb3426d4a4ea27 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:45 -0600
 Subject: [PATCH 046/121] perf(voronoi): visit only bins the search ball can
@@ -6047,7 +6047,7 @@ index 8752e101..cd847334 100644
 2.47.3
 
 
-From 73ec991e6e7d7839a410bd2cd051fe29712ea04e Mon Sep 17 00:00:00 2001
+From b170b29a8166863662197bcf3cb611b352f7d58a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:46 -0600
 Subject: [PATCH 047/121] fix(voronoi): wrap unwrapped points and replay a
@@ -6187,7 +6187,7 @@ index 7b6115c4..db1138de 100644
 2.47.3
 
 
-From 1c26c3094350e4993bb62f0236e86aec7813c44c Mon Sep 17 00:00:00 2001
+From 8f03ae78e24b1c5eaeecea9701054d0a15f1706c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:47 -0600
 Subject: [PATCH 048/121] perf(voronoi): measure the edge-cell box after the
@@ -6348,7 +6348,7 @@ index 512544c1..015ccb2e 100644
 2.47.3
 
 
-From 354f188ba2deef79af1ba963e905ea872abf1e38 Mon Sep 17 00:00:00 2001
+From 1ec0b413bf703b7f2f9ced832c55f2ab379ff5c5 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:48 -0600
 Subject: [PATCH 049/121] perf(voronoi): fill the C API columns from one flat
@@ -6658,7 +6658,7 @@ index 015ccb2e..381dd9e3 100644
 2.47.3
 
 
-From e1ade1e7492534202c6f935c8e49a74039e4deba Mon Sep 17 00:00:00 2001
+From fa2e58469a054b5e1f40593c4f7314f10f03ff7d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:49 -0600
 Subject: [PATCH 050/121] perf(voronoi): stop the retry shell at the vertex
@@ -6757,7 +6757,7 @@ index 381dd9e3..2469891c 100644
 2.47.3
 
 
-From 7ef329b2778c412ef31851b3f5cba68285338929 Mon Sep 17 00:00:00 2001
+From dac9705c1d094e5ac132407c1d63abefc6750329 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:50 -0600
 Subject: [PATCH 051/121] perf(voronoi): order a short plane list by insertion
@@ -6825,7 +6825,7 @@ index 2469891c..d665dd27 100644
 2.47.3
 
 
-From 01c2009192c570f4b8fab873d2cf14741f89af5f Mon Sep 17 00:00:00 2001
+From 27f16d4c794b29fc09371656a9420f5cab5c0392 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:51 -0600
 Subject: [PATCH 052/121] perf(voronoi): walk the first orthorhombic pass on
@@ -10071,7 +10071,7 @@ index d665dd27..6da5ed3f 100644
 2.47.3
 
 
-From 65ed5b0c1fca43ef6bec4f1f1b2501946170da87 Mon Sep 17 00:00:00 2001
+From bb6ebe425c60285e74b61e92998bb664eb8ba9e3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:52 -0600
 Subject: [PATCH 053/121] fix(voronoi): close the edge-bound helper and the
@@ -10140,7 +10140,7 @@ index 6da5ed3f..940297ba 100644
 2.47.3
 
 
-From 3257d270da1e40fd34706635f258fa19f813a2f9 Mon Sep 17 00:00:00 2001
+From f0f419533f1245ace8f78bc3e64f63ed56c6f5f4 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:53 -0600
 Subject: [PATCH 054/121] perf(voronoi): pack only the vertices a plane cuts
@@ -10257,7 +10257,7 @@ index 940297ba..54d2ffcd 100644
 2.47.3
 
 
-From f2297d82a046f9cab064ed6ea1f17681d91ca354 Mon Sep 17 00:00:00 2001
+From 0bfe9a56a81055db1f34f4e00daaf1eaecad1db1 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:54 -0600
 Subject: [PATCH 055/121] perf(voronoi): append flat columns without zeroing
@@ -10343,7 +10343,7 @@ index 54d2ffcd..acd00765 100644
 2.47.3
 
 
-From abba928cc61555fc1da10b8f1fc3cf42ac9df9dc Mon Sep 17 00:00:00 2001
+From f4a2f96699b4eca16d666a5a37ad54a8aa6ebe0f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:55 -0600
 Subject: [PATCH 056/121] perf(voronoi): append the packed offset columns
@@ -10405,7 +10405,7 @@ index acd00765..8025fb5b 100644
 2.47.3
 
 
-From 388d8456faeb7c53465ccef400f8ef0d67847b0d Mon Sep 17 00:00:00 2001
+From 3172fca26d3abb5c3ff0657734db33a6a687900c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:56 -0600
 Subject: [PATCH 057/121] fix(voronoi): keep separate products in the AVX2
@@ -10474,7 +10474,7 @@ index 8025fb5b..cc24e942 100644
 2.47.3
 
 
-From 7c5c2527fd81a8e49fa21c6ddfdc2def03659269 Mon Sep 17 00:00:00 2001
+From 82d44269438669f74f32cb9aadd7de5be2f14739 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:57 -0600
 Subject: [PATCH 058/121] fix(voronoi): sum AVX2 shell distances with separate
@@ -10541,7 +10541,7 @@ index cc24e942..e6b7b33d 100644
 2.47.3
 
 
-From 2bcfd5f1a17d122bf0bf17afcc710f05d09bbc74 Mon Sep 17 00:00:00 2001
+From 4bbc096a9afa1f0bbd2dbcc7c0df6c5123e6d3c7 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:58 -0600
 Subject: [PATCH 059/121] fix(voronoi): keep the reference bands and cell
@@ -10630,7 +10630,7 @@ index e6b7b33d..84825698 100644
 2.47.3
 
 
-From 77bb325377ada49cd136eebe08afc821ee2a6853 Mon Sep 17 00:00:00 2001
+From 2af9d46b1c35474742ccc84c94a0b9f398b7b030 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:59 -0600
 Subject: [PATCH 060/121] perf(voronoi): share one face block across a worker's
@@ -10852,7 +10852,7 @@ index 84825698..94819bb1 100644
 2.47.3
 
 
-From 65ad4dc5726e66767ad00830ad8f3794619f5734 Mon Sep 17 00:00:00 2001
+From 878270005b399cc5520045b4307edff7b13c868a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:00 -0600
 Subject: [PATCH 061/121] perf(voronoi): clip vacuum images from the inside out
@@ -10982,7 +10982,7 @@ index 94819bb1..35f8a556 100644
 2.47.3
 
 
-From 5b224f7fcb506cd30f985ddd5d4638ba4c0e5d03 Mon Sep 17 00:00:00 2001
+From 0da90af97c66441c208759d9964cf461312a8f17 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:01 -0600
 Subject: [PATCH 062/121] fix(voronoi): restore the neighbour-list first pass
@@ -11101,7 +11101,7 @@ index 35f8a556..86dbe3c3 100644
 2.47.3
 
 
-From 608927daa69619ffb77f607e96af7ca487afced7 Mon Sep 17 00:00:00 2001
+From 917d28fc4357d2b658661f7b10b1c4bc324f08d2 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:02 -0600
 Subject: [PATCH 063/121] fix(voronoi): cut neighbour planes with the reference
@@ -11595,7 +11595,7 @@ index 86dbe3c3..bc5e58c7 100644
 2.47.3
 
 
-From cbceef4c8538f99a5558ff4e4e69fec40907243b Mon Sep 17 00:00:00 2001
+From 0510c4fcaeb4ef8d802d3f582ee3a17c8315773a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:03 -0600
 Subject: [PATCH 064/121] perf(voronoi): screen edge sides before the plane
@@ -11880,7 +11880,7 @@ index bc5e58c7..46f04bbb 100644
 2.47.3
 
 
-From acbb28438a8238f280a8fadf4ef1f051826b0d1f Mon Sep 17 00:00:00 2001
+From 31dbb80180968963ec5ca23f9ce3c29d3817b8ce Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:04 -0600
 Subject: [PATCH 065/121] perf(voronoi): keep band indices and index vacuum
@@ -12100,7 +12100,7 @@ index 46f04bbb..5eba6577 100644
 2.47.3
 
 
-From fedfbc244716f46c16a3e4e96ee80b95105689ae Mon Sep 17 00:00:00 2001
+From ffd679981c2a572b41dbf5156eeb10e5fab32b82 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:05 -0600
 Subject: [PATCH 066/121] perf(voronoi): bound vacuum bins by their own sites
@@ -12236,7 +12236,7 @@ index 5eba6577..6bf961c9 100644
 2.47.3
 
 
-From 95b21c71e9b9060342eacbe8c0d8cfe2b6faefb3 Mon Sep 17 00:00:00 2001
+From 8f94e5d98060caa30589a1a569acf68cb38961f8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:06 -0600
 Subject: [PATCH 067/121] perf(voronoi): test vacuum copies against the kept
@@ -12403,7 +12403,7 @@ index 6bf961c9..d1134581 100644
 2.47.3
 
 
-From f9710c1e9f0fd86dae25fc78dc7274486f883a18 Mon Sep 17 00:00:00 2001
+From def98f7eec9342f7df3202ad3e3dbe95408b3e2d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:07 -0600
 Subject: [PATCH 068/121] perf(voronoi): pack EdgeCell vertex links into byte
@@ -12848,7 +12848,7 @@ index d1134581..d89c6560 100644
 2.47.3
 
 
-From 1d307807eeabf83c0596fac646949e13e984d2cc Mon Sep 17 00:00:00 2001
+From 3085d1b3cfaadf42167717f805da00efb2106bd3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:08 -0600
 Subject: [PATCH 069/121] perf(voronoi): prune OrthoGrid slices against the
@@ -13061,7 +13061,7 @@ index d89c6560..d998fee9 100644
 2.47.3
 
 
-From 3fdc56fb814601b5f26cc54c2a3fcc55b54776e1 Mon Sep 17 00:00:00 2001
+From f42bdf7ac8226b69adec4fd05580a66b8ce2cb35 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:09 -0600
 Subject: [PATCH 070/121] perf(voronoi): recompute a plane band instead of
@@ -13136,7 +13136,7 @@ index d998fee9..a91d7218 100644
 2.47.3
 
 
-From a7fa784f15b7b86051b6ad150c8195c140cdedcc Mon Sep 17 00:00:00 2001
+From 6cd399f6a3939577884f937805b836178a8a8c16 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:10 -0600
 Subject: [PATCH 071/121] perf(voronoi): reuse the clipper and partition short
@@ -13302,7 +13302,7 @@ index a91d7218..90247528 100644
 2.47.3
 
 
-From c46fd179b76dd3346164c0b2f87dc137ad560fff Mon Sep 17 00:00:00 2001
+From ba2024ea32443bcf9d74ab4af22fbd3895bfee44 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:11 -0600
 Subject: [PATCH 072/121] perf(voronoi): keep the orthorhombic bin walk out of
@@ -13349,7 +13349,7 @@ index 90247528..d93fcd6b 100644
 2.47.3
 
 
-From 19fa7b1db4a0fbf6dc493fc4e05c1944cf481035 Mon Sep 17 00:00:00 2001
+From dabe1f293a9ba0ba36711cc64e6486462c12caeb Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:12 -0600
 Subject: [PATCH 073/121] perf(voronoi): clip edges and shells with AVX-512
@@ -13864,7 +13864,7 @@ index d93fcd6b..41b80a84 100644
 2.47.3
 
 
-From fa71dc04a7f04e51053175cab1a4d1f2ab6cc433 Mon Sep 17 00:00:00 2001
+From 646902b1398170cdb929e487931802c8271263a0 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:13 -0600
 Subject: [PATCH 074/121] perf(voronoi): tabulate the bins of the orthorhombic
@@ -14046,7 +14046,7 @@ index 41b80a84..a8bae593 100644
 2.47.3
 
 
-From 0036d827f382afda8e4f546e6c57eb3f5a5caef6 Mon Sep 17 00:00:00 2001
+From 64e2c0a336c96ce6e9b6ddc4b03043f0dde847d2 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:14 -0600
 Subject: [PATCH 075/121] feat(bench): compare Voronoi against freud and OVITO
@@ -15665,7 +15665,7 @@ index c7fb57eb..1a804a49 100644
 2.47.3
 
 
-From 7f1f9db44337f8d4f9fd4887b6251081da39ddad Mon Sep 17 00:00:00 2001
+From 25c3263dade9b41dc3c781523f8de14dfd1e1988 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:15 -0600
 Subject: [PATCH 076/121] test(pin_host): check a narrow team on an explicit
@@ -15767,7 +15767,7 @@ index 7b81cf1c..914275a4 100644
 2.47.3
 
 
-From 8b93976d75d6ab652cf149cf5f74d2b394e11ce2 Mon Sep 17 00:00:00 2001
+From afb3a4b936602ff5cec5a67e2edebee0ba37a291 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:16 -0600
 Subject: [PATCH 077/121] test(pin_host): isolate the narrow mask with a
@@ -15815,7 +15815,7 @@ index 914275a4..a6faa090 100644
 2.47.3
 
 
-From f6b83a18559789c5face0becb2b40e0899f53284 Mon Sep 17 00:00:00 2001
+From 4cdb102ab396246fde47cd8af2e0bbccdddfe172 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:17 -0600
 Subject: [PATCH 078/121] fix(threads): count lone-team load on the allowed
@@ -16093,7 +16093,7 @@ index a6faa090..0cd3e25a 100644
 2.47.3
 
 
-From 62d831c219b3069924d19a3aea62c5b16fb54021 Mon Sep 17 00:00:00 2001
+From dfb9b9f26af85d2e81aa50f3ea70e8d221d0139a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:18 -0600
 Subject: [PATCH 079/121] fix(threads): count the first team load on the team
@@ -16237,7 +16237,7 @@ index 02dab3e1..725d8565 100644
 2.47.3
 
 
-From 6f16dd1986151fe4d6897dc699baf0781c39bafc Mon Sep 17 00:00:00 2001
+From 6826651259719afd3d8f3d792b4b30669a2cfa9c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:19 -0600
 Subject: [PATCH 080/121] fix(threads): skip the task list of a one-thread
@@ -16612,7 +16612,7 @@ index 0cd3e25a..f43e7e5d 100644
 2.47.3
 
 
-From 11a0d45c42e3d37e50cf065cdf4db9916411136c Mon Sep 17 00:00:00 2001
+From 00cd07aefabcb7df6f272427ea4d7491a973ff15 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:20 -0600
 Subject: [PATCH 081/121] test(pin_host): choose the quiet cpus after beside
@@ -16664,7 +16664,7 @@ index f43e7e5d..2e9ea713 100644
 2.47.3
 
 
-From 4526040db18f4d381df91bd3ce75e3e13a4a44eb Mon Sep 17 00:00:00 2001
+From f86f5a1e08f6f106b94601d9839671d81daec19c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:21 -0600
 Subject: [PATCH 082/121] docs(threads): correct the load comment and the
@@ -16857,7 +16857,7 @@ index 2e9ea713..9fd07260 100644
 2.47.3
 
 
-From a7be7c56ef5185ae3cd66441eab7bd82d8b7ea39 Mon Sep 17 00:00:00 2001
+From 041b5249feb21e947fbd1b8d71507199ef89f32a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:22 -0600
 Subject: [PATCH 083/121] fix(threads): space the lone-team load looks 2 ms
@@ -16904,7 +16904,7 @@ index 21df92a7..4d42f0b2 100644
 2.47.3
 
 
-From 109422dd7bb18e5d6173cc434c81b1c59220238c Mon Sep 17 00:00:00 2001
+From 2d65e75bd191354a9715088b9298c5fad8ef378d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:23 -0600
 Subject: [PATCH 084/121] fix(threads): use the /proc/self pid in copy
@@ -17136,7 +17136,7 @@ index 9fd07260..ab1957be 100644
 2.47.3
 
 
-From 428cd0c874261cda7ecef97f4b38a8c4bc3a54b6 Mon Sep 17 00:00:00 2001
+From 49d83c8e31413a1849609547483cd0ccec8dc555 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:24 -0600
 Subject: [PATCH 085/121] docs(threads): name the machine-wide load fallback
@@ -17188,7 +17188,7 @@ index a91ebb9b..1019d08b 100644
 2.47.3
 
 
-From fba811813c5e910985293815b076db24ee299360 Mon Sep 17 00:00:00 2001
+From 2c0b2959364a126dccd3d64bd406e7f15b578e98 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:25 -0600
 Subject: [PATCH 086/121] fix(threads): keep machine load for a full-machine
@@ -17312,7 +17312,7 @@ index ab1957be..ad26025f 100644
 2.47.3
 
 
-From 757015ac88ff0e9c34c44a764e1913f911f30359 Mon Sep 17 00:00:00 2001
+From c73614e2bf3b939c29642fdf36f55623a16039b3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:26 -0600
 Subject: [PATCH 087/121] test(pin_host): run the solo check on a quiet
@@ -17365,7 +17365,7 @@ index ad26025f..5da95f1d 100644
 2.47.3
 
 
-From a02cf59f0b696f1aa30bc67e8e821dbb5e1b4675 Mon Sep 17 00:00:00 2001
+From c7c32ec5eb72e7af8d6e313270e87161376aa476 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:27 -0600
 Subject: [PATCH 088/121] test(pin_host): pin a lone team on every cpu when
@@ -17443,7 +17443,7 @@ index 5da95f1d..ae0ee1da 100644
 2.47.3
 
 
-From 9a24f34eaa788106147984004d78fd3beb95c985 Mon Sep 17 00:00:00 2001
+From 547141e63b91333aa0f186cc129a09e9c7d61ed4 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:28 -0600
 Subject: [PATCH 089/121] fix(rings): bound dense primitive ring storage
@@ -17887,7 +17887,7 @@ index b473fed5..4cd37211 100644
 2.47.3
 
 
-From dc96da6713c0d26bc6a755597cbd203103e8e4a7 Mon Sep 17 00:00:00 2001
+From 53d4a734d017a50ca2c980b9b978427dea433076 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:29 -0600
 Subject: [PATCH 090/121] docs(rings): name the degree bound on a dense frame
@@ -17920,7 +17920,7 @@ index 77707db6..af43f4a3 100644
 2.47.3
 
 
-From f9e99ee551f3e935eba44e01169d35c0d918bb3d Mon Sep 17 00:00:00 2001
+From f53206594365c06f62eaaacdf03007587ae4e08c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:30 -0600
 Subject: [PATCH 091/121] test(rings): cover the 60 million ring store limit
@@ -17978,7 +17978,7 @@ index 4cd37211..f97bc80d 100644
 2.47.3
 
 
-From 1ceed8b7920521eb123a2ebd2f3f380904ff1c91 Mon Sep 17 00:00:00 2001
+From 2b8d0f5a52a79e41a71a2d9b23358cc0bdacb58c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:31 -0600
 Subject: [PATCH 092/121] fix(rings): refuse a count past the int range as a
@@ -18061,7 +18061,7 @@ index f97bc80d..1e622279 100644
 2.47.3
 
 
-From 7dea9ad41026f2910b794570d38828ddf5c1a356 Mon Sep 17 00:00:00 2001
+From 70f26ddc413664226befcf355a12be1f5d7ed38c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:32 -0600
 Subject: [PATCH 093/121] docs(cv): name prism, cage and equator in the skin
@@ -18185,7 +18185,7 @@ index b95fa24c..b73a9b0e 100644
 2.47.3
 
 
-From 3019034d9206140b0511368e4abee2fa6fd86301 Mon Sep 17 00:00:00 2001
+From f32600b3f3ded7db3536dcc1ef81191ec5079578 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:33 -0600
 Subject: [PATCH 094/121] test(cv): check held prism, cage and equator values
@@ -18395,7 +18395,7 @@ index 35e9a3ba..379cd01f 100644
 2.47.3
 
 
-From 3eb3a2d7886381b2708e220c428db690028605bf Mon Sep 17 00:00:00 2001
+From 4cb9c0fc54910423df67bd56f4d71c4103ed68d6 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:34 -0600
 Subject: [PATCH 095/121] test(cv): require the state to be the product of its
@@ -18457,7 +18457,7 @@ index 379cd01f..5d058413 100644
 2.47.3
 
 
-From fd9c0bd6f1c249c9da722b39fa38ed6f51126a03 Mon Sep 17 00:00:00 2001
+From fc8f3c94c57b9ef5b59cf36758ef6327e72fb3a3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:35 -0600
 Subject: [PATCH 096/121] test(cv): drop stderr debug prints from the skin
@@ -18560,7 +18560,7 @@ index 5d058413..9bfcdd52 100644
 2.47.3
 
 
-From b23414486a5079fd15624343f8993c2cd9b0de10 Mon Sep 17 00:00:00 2001
+From 613ee4ea07d18bdbf84baa26653295c3402faddf Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:36 -0600
 Subject: [PATCH 097/121] test(cv): place prism stacks of sizes 7 to 10 across
@@ -18660,7 +18660,7 @@ index 026cfdeb..7cea83c3 100644
 2.47.3
 
 
-From f08f332def64da41161d4f045a67588b09b2d8e8 Mon Sep 17 00:00:00 2001
+From 6afe376771b7d0d967dde8acb6c90e544692aff8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:37 -0600
 Subject: [PATCH 098/121] docs(cv): call the skin guarantee values
@@ -18725,7 +18725,7 @@ index b73a9b0e..17249c44 100644
 2.47.3
 
 
-From 777e5a65645443e1febcb2426cd3d4114b3cd24d Mon Sep 17 00:00:00 2001
+From 471084041ae56649a6c1afff11f7965181525afc Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:38 -0600
 Subject: [PATCH 099/121] docs(cv): join the sentences the value notes split
@@ -18776,7 +18776,7 @@ index 17249c44..9f83c5b6 100644
 2.47.3
 
 
-From 152a94771c1b3901c04f8b4eb54a18eb0fb88933 Mon Sep 17 00:00:00 2001
+From fccad98ec5c45364d708706b69917c6ca8136878 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:39 -0600
 Subject: [PATCH 100/121] test(cv): hold the skin guarantee on a frame with
@@ -18843,7 +18843,7 @@ index 9bfcdd52..6bdd19c2 100644
 2.47.3
 
 
-From ddca0efc1f805c24fed0343610d54428f2e52f47 Mon Sep 17 00:00:00 2001
+From e1d563d6be69d2fb54c0f144d909259db78ac0f1 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:40 -0600
 Subject: [PATCH 101/121] fix(docs): give the installed family examples the
@@ -18897,7 +18897,7 @@ index b610a131..fc53bcdd 100644
 2.47.3
 
 
-From b1aa730e548b4dc891cef98f5c3a688bb74e3430 Mon Sep 17 00:00:00 2001
+From 73c1da139152cd728c26c287f2d55c0fd709fa41 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:41 -0600
 Subject: [PATCH 102/121] docs(examples): say when pkg-config drops the staged
@@ -18953,7 +18953,7 @@ index fc53bcdd..53943dd7 100644
 2.47.3
 
 
-From b2257683012392dc6ca7d29d7fb428578a7d7900 Mon Sep 17 00:00:00 2001
+From 80f703eca188700cc9b6306154270f0fcf1f0ad2 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:42 -0600
 Subject: [PATCH 103/121] feat(bench): select Voronoi systems for a campaign
@@ -19029,7 +19029,7 @@ index 00000000..8fb62416
 2.47.3
 
 
-From 82f5e76d96555828c0dc12b8fb17bd7b4b332251 Mon Sep 17 00:00:00 2001
+From 46b84315ab4abfb2058ffb484ee94e56bf4c75e4 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:43 -0600
 Subject: [PATCH 104/121] fix(bench): time Voronoi finds from the bench driver
@@ -19215,7 +19215,7 @@ index 00000000..8103eba3
 2.47.3
 
 
-From e8672a299050cb2ef1c42c6cbf7554e47a1dd35e Mon Sep 17 00:00:00 2001
+From 3c63929f161d9a31613056d2fd50e0c6cf661ad8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:44 -0600
 Subject: [PATCH 105/121] build(subprojects): pin minimage after the CMake
@@ -19269,7 +19269,7 @@ index 6ce278fc..05651de9 100644
 2.47.3
 
 
-From 787882f58c30352a6257b3a8db001ab385ab7eda Mon Sep 17 00:00:00 2001
+From ffba3cee51b614003ef23f3b0ecff995537e533f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:45 -0600
 Subject: [PATCH 106/121] fix(voronoi): keep Clang sign conversions explicit
@@ -19373,7 +19373,7 @@ index a8bae593..1fedeb12 100644
 2.47.3
 
 
-From e21613335ce18d284da79ab2677e6fe2497496cd Mon Sep 17 00:00:00 2001
+From 15ecc35991115fac2cc7404cc0a581539e5fd053 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:46 -0600
 Subject: [PATCH 107/121] test(pin_host): allow the affinity that libomp sets
@@ -19433,7 +19433,7 @@ index ae0ee1da..d986cf9e 100644
 2.47.3
 
 
-From 35e1a5e4cd791e259d06820ee79db340534341a0 Mon Sep 17 00:00:00 2001
+From d4f1d92c311577d66cebf58ce5883211a25cc13a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:47 -0600
 Subject: [PATCH 108/121] fix(voronoi): open Qt libraries by absolute path
@@ -19639,7 +19639,7 @@ index 00000000..fa2bfc92
 2.47.3
 
 
-From e863e31ff7bdea90c8bd6fa5d8e085adfb629e3a Mon Sep 17 00:00:00 2001
+From 59fe961affe0355a8c0bef108d422a2bc80a6b92 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:48 -0600
 Subject: [PATCH 109/121] fix(bench): run the Voronoi asv benchmark on the
@@ -19695,7 +19695,7 @@ index 00000000..494adbe3
 2.47.3
 
 
-From 2955e21872e8ec63d86a15b13fac383ab788b22f Mon Sep 17 00:00:00 2001
+From d1977a89ed8b8b050a28e8bee6be4b335c705885 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:49 -0600
 Subject: [PATCH 110/121] docs(changelog): file the series notes under 2.20.5
@@ -20188,7 +20188,7 @@ rename to changelog.d/2.20.5/+yggdrasil-archive.fixed.md
 2.47.3
 
 
-From 59bde929f33d3effe052672afde388906c4cd1b6 Mon Sep 17 00:00:00 2001
+From 245a6144b69a0c0ef639fb0b172d77d81aec5079 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:20:00 -0600
 Subject: [PATCH 111/121] build(pixi): install asv for the Voronoi asv rule
@@ -21366,7 +21366,7 @@ index dc013ae2..9d248337 100644
 2.47.3
 
 
-From 478e0cecb679530bf66f778ed78f085b531ed2cf Mon Sep 17 00:00:00 2001
+From 9f4e26efa54f14f9e2991e6e77935bc0199cfabe Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:21:00 -0600
 Subject: [PATCH 112/121] feat(bench): hash Voronoi cells while timing the find
@@ -21632,7 +21632,7 @@ index 00000000..62da3d64
 2.47.3
 
 
-From 02c84d99e3c1c9f2cdacae047e4addfffb088b09 Mon Sep 17 00:00:00 2001
+From e45a2c2ae09eefdc0b4ab35db1dc58001bde1c6a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:30:24 -0600
 Subject: [PATCH 113/121] fix(nix): define the binding inputs the package
@@ -21731,7 +21731,7 @@ index 21009870..fa5424d0 100644
 2.47.3
 
 
-From ca43be18a35d018b75c11b4de62795584e054a70 Mon Sep 17 00:00:00 2001
+From 971dd5471984ba2798490377ba88f10216d43978 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:34:00 -0600
 Subject: [PATCH 114/121] build(deps): pin linkcell 0.9.1 and merged minimage
@@ -21834,7 +21834,7 @@ index 05651de9..b5380946 100644
 2.47.3
 
 
-From c3228354e335f3601d72e490a62b5a5d9f9f423e Mon Sep 17 00:00:00 2001
+From 935bdb0f520261751308144ef3fa9bc929fa9470 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:38:06 -0600
 Subject: [PATCH 115/121] fix(nix): record the linkcell 0.9.1 cargo vendor hash
@@ -21874,7 +21874,7 @@ index 1fbc8871..938cc3d8 100644
 2.47.3
 
 
-From 293ad26eb9beecfbd22633e64b336b11deb63d18 Mon Sep 17 00:00:00 2001
+From 78fa66919c5504c4a69e366156788e32e1ffc6f5 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:39:00 -0600
 Subject: [PATCH 116/121] build(deps): pin the minimage merge of main
@@ -21904,7 +21904,7 @@ index b5380946..c1d4fc86 100644
 2.47.3
 
 
-From fae2f1617d424fa240a21d5e853481186e9ec2a5 Mon Sep 17 00:00:00 2001
+From 5143705d92b1b35f8a138d8922b6821515162742 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:40:00 -0600
 Subject: [PATCH 117/121] build(deps): pin the linkcell prose revision
@@ -21934,7 +21934,7 @@ index 83fe5aa6..09660e66 100644
 2.47.3
 
 
-From 2040b0dfb7d71a57b5859f0036a7873a320dd329 Mon Sep 17 00:00:00 2001
+From eafffef325690891f902b67bcc0001df58e1c618 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:56:32 -0600
 Subject: [PATCH 118/121] test(pin_host): judge places by the team
@@ -22009,7 +22009,7 @@ index d986cf9e..893b26e5 100644
 2.47.3
 
 
-From 2049d7e2c4e3f786c7602ba7dd01c9394db897af Mon Sep 17 00:00:00 2001
+From 56bf73d590dca7ce5bca134f666dd0b34d08e933 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 19:07:00 -0600
 Subject: [PATCH 119/121] build(deps): pin the linkcell clippy repair
@@ -22062,7 +22062,7 @@ index 09660e66..edd0c1b9 100644
 2.47.3
 
 
-From b763b7771f3a4f00ea4ba110010b3286bfc8cfa6 Mon Sep 17 00:00:00 2001
+From 249026c9009c026c1761419f2efd338432800a89 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 19:17:00 -0600
 Subject: [PATCH 120/121] build(deps): pin the rgsafemath CMake and card fix
@@ -22117,7 +22117,7 @@ index 3306e7f6..d2ba8983 100644
 2.47.3
 
 
-From 33c92c769bcf6581b8534b8a29fd0d681c61691a Mon Sep 17 00:00:00 2001
+From d89aa2452e4b3e5b8f5de8f9cb121bf9df84dc39 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 19:20:10 -0600
 Subject: [PATCH 121/121] build(deps): pin the rgsafemath CMake 3.22 follow-up
