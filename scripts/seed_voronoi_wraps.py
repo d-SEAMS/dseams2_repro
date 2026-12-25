@@ -19,7 +19,7 @@ PINS = {
     "linkcell": (
         "https://github.com/d-SEAMS/linkcell.git",
         "e2afe9f356c2feef6e69c22c6829adf5bb1a3962",
-        "2b1a2469f212cd419321a77e52e48553173a44fd",
+        "03bb582dc298afae147f4b90f8e3bf845dfb3b83",
         "refs/heads/land/linkcell",
     ),
     "minimage": (
@@ -35,7 +35,7 @@ PINS = {
         "refs/heads/pin/rgsafemath",
     ),
 }
-DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v8")
+DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v9")
 
 
 def run(

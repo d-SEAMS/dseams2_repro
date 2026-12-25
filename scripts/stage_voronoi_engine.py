@@ -18,7 +18,7 @@ from pathlib import Path
 PAPER = Path(__file__).resolve().parents[1]
 VENDOR = PAPER / "vendor" / "voronoi-land"
 DEFAULT_BUNDLE = Path(
-    "/cursor/stores/bot/handoff/dseams/voronoi-land/v8/kit.bundle"
+    "/cursor/stores/bot/handoff/dseams/voronoi-land/v9/kit.bundle"
 )
 GITHUB = "https://github.com/d-SEAMS/seams-core.git"
 SERIES = VENDOR / "series.mbox"

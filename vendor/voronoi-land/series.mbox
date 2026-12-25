@@ -1,7 +1,7 @@
 From d8cf189e82377840f35a146d92d68aec2c238358 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:00 -0600
-Subject: [PATCH 001/118] build(subprojects): take the cargo-target fix from
+Subject: [PATCH 001/119] build(subprojects): take the cargo-target fix from
  upstream releases
 
 The minimage wrap moves to v0.3.6.
@@ -412,7 +412,7 @@ index e65d2a8c..8ac17fb9 100644
 From a18e7b9544bb2d5904e60cf2adbdf00ea04b3241 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:01 -0600
-Subject: [PATCH 002/118] build(subprojects): pin minimage 0.3.7
+Subject: [PATCH 002/119] build(subprojects): pin minimage 0.3.7
 
 minimage 0.3.7 reads the Meson build files above a nested minimage.
 The wrap pins that release.
@@ -479,7 +479,7 @@ index c352d6eb..ecc63ded 100644
 From 2a483637dd57da16389c02291594bdb86f6c390c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:02 -0600
-Subject: [PATCH 003/118] build(subprojects): pin linkcell 0.8.10
+Subject: [PATCH 003/119] build(subprojects): pin linkcell 0.8.10
 
 linkcell 0.8.10 reads the OpenMP runtime the process loaded first.
 The wrap pins that release and drops the local affinity patch.
@@ -617,7 +617,7 @@ index 41ee58f0..00000000
 From b52756291284def1b9d4565476f92e403ac6bec5 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:03 -0600
-Subject: [PATCH 004/118] build(subprojects): pin rgsafemath 0.13.0
+Subject: [PATCH 004/119] build(subprojects): pin rgsafemath 0.13.0
 
 rgsafemath 0.13.0 finds the Cargo library under CARGO_BUILD_TARGET.
 The wrap pins that release and drops the local cargo-target patch.
@@ -809,7 +809,7 @@ index df31fa06..c7fee7b1 100644
 From 61da279f7d062952dc964e24277f8da3710cf970 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:04 -0600
-Subject: [PATCH 005/118] build(subprojects): pin linkcell after the consumed
+Subject: [PATCH 005/119] build(subprojects): pin linkcell after the consumed
  fragment is dropped
 
 The linkcell 0.8.10 pin now follows the changelog cleanup.
@@ -854,7 +854,7 @@ index 4a1708c7..d543f00a 100644
 From 48c42ec5ca858e271505f1de2b74b8e4a8c12d51 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:05 -0600
-Subject: [PATCH 006/118] test(affinity): keep BLAS helpers off the thread
+Subject: [PATCH 006/119] test(affinity): keep BLAS helpers off the thread
  count
 
 The serial affinity cases count every thread except their sampler.
@@ -899,7 +899,7 @@ index f2d1a07a..ab776201 100644
 From 86133a1b4d16f8ee5431a3c41eb0e476be6bc0e3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:06 -0600
-Subject: [PATCH 007/118] build(pydseams): reuse subproject checkouts already
+Subject: [PATCH 007/119] build(pydseams): reuse subproject checkouts already
  on disk
 
 The installer copies this tree's wraps into the binding checkout.
@@ -950,7 +950,7 @@ index 20ddd97e..47ec3ad4 100755
 From 252ef990e0260a5b50ee25bc57e53dd5e79b9a7a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:07 -0600
-Subject: [PATCH 008/118] build(subprojects): pin minimage after the 0.3.7
+Subject: [PATCH 008/119] build(subprojects): pin minimage after the 0.3.7
  metadata fix
 
 The minimage pin follows the 0.3.7 metadata lockstep.
@@ -1039,7 +1039,7 @@ index ecc63ded..b7bec7ea 100644
 From c4cc9dd57dff42dcd4b039726f15a9ccd0ceafb5 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:08 -0600
-Subject: [PATCH 009/118] test(h2h): list campaign objects without fetching a
+Subject: [PATCH 009/119] test(h2h): list campaign objects without fetching a
  partial clone
 
 A partial clone can leave older objects on the remote.
@@ -1125,7 +1125,7 @@ index c27646a9..3d2e399b 100644
 From a08e95ad9d2b4fba34621f0ac9070d3a0ff96764 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:09 -0600
-Subject: [PATCH 010/118] docs(subprojects): name the untagged pins as releases
+Subject: [PATCH 010/119] docs(subprojects): name the untagged pins as releases
 
 The wrap comments called those commits annotated tags.
 Each pin names a release that has no tag yet.
@@ -1243,7 +1243,7 @@ index 911732f3..94d86873 100644
 From 2260594d465a4e7cfa37be795f1bea9877a9098d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:10 -0600
-Subject: [PATCH 011/118] build(subprojects): pin rgsafemath after the Rust
+Subject: [PATCH 011/119] build(subprojects): pin rgsafemath after the Rust
  tutorial fix
 
 The rgsafemath pin follows the exported Rust tutorial.
@@ -1288,7 +1288,7 @@ index 94d86873..3306e7f6 100644
 From 6432273186bd4d2e61c29d85c9704e015b259203 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:11 -0600
-Subject: [PATCH 012/118] build(subprojects): pin linkcell after the
+Subject: [PATCH 012/119] build(subprojects): pin linkcell after the
  loader-list OpenMP lookup
 
 The linkcell pin follows the k-nearest OpenMP lookup.
@@ -1333,7 +1333,7 @@ index 18e271b4..4c4bf6d5 100644
 From 8f3a6422959f1adf7bc568a9a8a690ea296a9a81 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:12 -0600
-Subject: [PATCH 013/118] build(subprojects): require minimage 0.3.6
+Subject: [PATCH 013/119] build(subprojects): require minimage 0.3.6
 
 An installed minimage older than 0.3.6 still names mi_ entry points.
 The Meson dependency and the pkg-config requirement now ask for 0.3.6.
@@ -1387,7 +1387,7 @@ index d0b267f0..06495a0a 100644
 From 393325ec3833f1894f6d01d89eeeca0de7f9d2a4 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:13 -0600
-Subject: [PATCH 014/118] build(subprojects): accept minimage from 0.2.2
+Subject: [PATCH 014/119] build(subprojects): accept minimage from 0.2.2
 
 minimage 0.2.2 is the first release with the minimage_ entry points.
 The Meson dependency and the pkg-config requirement now ask for 0.2.2.
@@ -1470,7 +1470,7 @@ index 92d95dbb..8122008b 100644
 From dcd8c4d0c39735089bcd1a76d2eb3064b9b26f9a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:14 -0600
-Subject: [PATCH 015/118] build(subprojects): pin linkcell after the shared
+Subject: [PATCH 015/119] build(subprojects): pin linkcell after the shared
  cdylib probe build
 
 The linkcell team probe builds the cdylib with the host test features.
@@ -1515,7 +1515,7 @@ index 4c4bf6d5..4816c9d0 100644
 From adfd81e160f8ecd3696f1f9c6dfaf1061cc2a506 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:15 -0600
-Subject: [PATCH 016/118] docs(yggdrasil): update source archive note after
+Subject: [PATCH 016/119] docs(yggdrasil): update source archive note after
  upstream pins
 
 The five cross-build patches moved into the pinned upstream releases.
@@ -1557,7 +1557,7 @@ index 00d78dc4..971030c2 100644
 From 6b7ce9cc2c38e985834aee4df0575a4fbd4f3661 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:16 -0600
-Subject: [PATCH 017/118] build(subprojects): pin linkcell after the platform
+Subject: [PATCH 017/119] build(subprojects): pin linkcell after the platform
  cdylib probe
 
 The linkcell wrap pins the probe that uses the platform library name.
@@ -1613,7 +1613,7 @@ index 4816c9d0..89daa465 100644
 From f68e46aec14d59fdcfc4f36a08546962fd7da0d8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:17 -0600
-Subject: [PATCH 018/118] build(subprojects): pin minimage after the changelog
+Subject: [PATCH 018/119] build(subprojects): pin minimage after the changelog
  wrap fix
 
 The minimage wrap pins the unwrapped 0.3.7 changelog note.
@@ -1667,7 +1667,7 @@ index 8122008b..5d872309 100644
 From 6ac0583041b2baf236dc0c490650e33b302fa331 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:18 -0600
-Subject: [PATCH 019/118] build(subprojects): pin linkcell after the stub
+Subject: [PATCH 019/119] build(subprojects): pin linkcell after the stub
  target directory fix
 
 The stub cdylib build passes `--target-dir` to cargo build.
@@ -1721,7 +1721,7 @@ index 89daa465..fc5d5902 100644
 From 09260d8030d1bcb04c4d66694ad3f42e34fc2053 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:19 -0600
-Subject: [PATCH 020/118] build(nix): patch shebangs of wrapped dependency
+Subject: [PATCH 020/119] build(nix): patch shebangs of wrapped dependency
  scripts
 
 The Nix sandbox has no /usr/bin/env.
@@ -1789,7 +1789,7 @@ index 28cc2432..f851aa33 100644
 From f852a22f131ed980cb719d227ba6ede3b21d0faa Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:20 -0600
-Subject: [PATCH 021/118] build(subprojects): pin linkcell after the host test
+Subject: [PATCH 021/119] build(subprojects): pin linkcell after the host test
  format
 
 The linkcell wrap pins the rustfmt fix in the host test.
@@ -1880,7 +1880,7 @@ index fc5d5902..d3a14491 100644
 From 91babf5b0a565519877d7e50c41fe59600a39795 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:21 -0600
-Subject: [PATCH 022/118] build(nix): keep wrapped uv script shebangs
+Subject: [PATCH 022/119] build(nix): keep wrapped uv script shebangs
 
 patchShebangs drops the uv interpreter from an env -S shebang.
 The Nix build saves those wrapped scripts and puts them back.
@@ -1932,7 +1932,7 @@ index c4ba3d50..07428e2a 100644
 From e6c37fc2eff2aa3586fccb7742908de8d48c79fc Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:22 -0600
-Subject: [PATCH 023/118] build(nix): build the PydSEAMSlib native modules
+Subject: [PATCH 023/119] build(nix): build the PydSEAMSlib native modules
 
 PydSEAMSlib develop keeps its C API modules under pydseams/_native.
 The Nix check now builds those modules and the _yoda binding.
@@ -2077,7 +2077,7 @@ index 07428e2a..c17f37c7 100644
 From 2088e00bf343ada39a6b7ea5f8886aa5b5a251ec Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:23 -0600
-Subject: [PATCH 024/118] build(nix): vendor the documented binding revisions
+Subject: [PATCH 024/119] build(nix): vendor the documented binding revisions
 
 The check refuses a vendored binding whose revision is not the pin.
 Five bindings were still on older revisions.
@@ -2160,7 +2160,7 @@ index c17f37c7..8dcae95f 100644
 From 6f1d35d1ce1845a7e7a96db735c63140f5f6ba49 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:24 -0600
-Subject: [PATCH 025/118] test(h2h): avoid cat-file fetches on a partial clone
+Subject: [PATCH 025/119] test(h2h): avoid cat-file fetches on a partial clone
 
 The campaign record check uses the reachable set from rev-list.
 git cat-file -e fetched missing blobs in a blobless partial clone.
@@ -2235,7 +2235,7 @@ index 3d2e399b..4c9c449c 100644
 From 48ed707d3b38ab9e5018285ee34981b86110f23e Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:25 -0600
-Subject: [PATCH 026/118] build(subprojects): pin minimage after the
+Subject: [PATCH 026/119] build(subprojects): pin minimage after the
  symbol-check target fix
 
 The minimage wrap pins the C ABI symbol check that reads the target.
@@ -2307,7 +2307,7 @@ index 5d872309..6ce278fc 100644
 From cfcdeb34180ee32dd9d0a8e42cac9edee00198f3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:26 -0600
-Subject: [PATCH 027/118] ci: run pull-request checks on stacked bases
+Subject: [PATCH 027/119] ci: run pull-request checks on stacked bases
 
 Pull-request checks run on a stacked base branch.
 The workflow trigger check requires that stacked base.
@@ -2568,7 +2568,7 @@ index 5800c336..5509c43e 100644
 From ce03c70d8bccbda69fe045003fb37c113675a277 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:27 -0600
-Subject: [PATCH 028/118] perf(voronoi): walk orthorhombic retries on an
+Subject: [PATCH 028/119] perf(voronoi): walk orthorhombic retries on an
  in-place shell
 
 An orthorhombic Voronoi retry called out for each neighbour.
@@ -3314,7 +3314,7 @@ index 88be9940..c523096a 100644
 From a369cecf26d816487b1aeef00f89c803f22a237c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:28 -0600
-Subject: [PATCH 029/118] docs(voronoi): correct comments on the closed convex
+Subject: [PATCH 029/119] docs(voronoi): correct comments on the closed convex
  cut
 
 A closed convex cut is one cycle.
@@ -3392,7 +3392,7 @@ index c523096a..acc6dab6 100644
 From e3faf149fe9db8d0b45ea8cd9c80c13302b8c729 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:29 -0600
-Subject: [PATCH 030/118] perf(voronoi): size retry grids to the pass radius
+Subject: [PATCH 030/119] perf(voronoi): size retry grids to the pass radius
 
 Each retry grid takes the radius of its own pass.
 A retry row reuses the squared distance stored on the row.
@@ -3546,7 +3546,7 @@ index acc6dab6..df891155 100644
 From 39bdfc732ea0c4a7d94df453f487223cb7629a87 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:30 -0600
-Subject: [PATCH 031/118] perf(voronoi): skip vacuum images past the closed
+Subject: [PATCH 031/119] perf(voronoi): skip vacuum images past the closed
  cell
 
 A vacuum image is built only when its lattice shift can meet the cell.
@@ -3667,7 +3667,7 @@ index df891155..6dc952d6 100644
 From 98b3403c7f56aacf9a1168c90fd1f5630d812813 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:31 -0600
-Subject: [PATCH 032/118] perf(voronoi): clip retry shells from the inside out
+Subject: [PATCH 032/119] perf(voronoi): clip retry shells from the inside out
 
 Neighbor coordinates sit in bin order so the shell scan is sequential.
 A long plane list is cut in distance bands, and a far band is skipped.
@@ -4328,7 +4328,7 @@ index 6dc952d6..d7ab353e 100644
 From e43d181e37be1dcf5f725a05e68164ac29b6b977 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:32 -0600
-Subject: [PATCH 033/118] fix(voronoi): copy a vacuum image before the plane
+Subject: [PATCH 033/119] fix(voronoi): copy a vacuum image before the plane
  buffer grows
 
 A vacuum image kept a reference into the plane buffer.
@@ -4489,7 +4489,7 @@ index d7ab353e..5e419514 100644
 From 06db3479fd72aa5ce67b85ee96d2c7130f981631 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:33 -0600
-Subject: [PATCH 034/118] fix(voronoi): include vacuum images of unfetched
+Subject: [PATCH 034/119] fix(voronoi): include vacuum images of unfetched
  sites
 
 The vacuum sweep walks the periodic copies of every site.
@@ -4685,7 +4685,7 @@ index e94117ab..7b6115c4 100644
 From 9dd5a201c62d062c91e316e5be77ca8deb8abc35 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:34 -0600
-Subject: [PATCH 035/118] perf(voronoi): cut repeated walks in the seed clip
+Subject: [PATCH 035/119] perf(voronoi): cut repeated walks in the seed clip
 
 A round seed hull skips the box test.
 The cap starts from the first outside vertex.
@@ -4997,7 +4997,7 @@ index b49f1908..f041cd90 100644
 From 7f61f98c1d22c3361f1ce014f26c1eaaf88a7844 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:35 -0600
-Subject: [PATCH 036/118] perf(voronoi): test four edge-clip sides at a time
+Subject: [PATCH 036/119] perf(voronoi): test four edge-clip sides at a time
 
 The edge clip tests four plane sides in one AVX2 step.
 Each side keeps the scalar product order.
@@ -5131,7 +5131,7 @@ index f041cd90..42ba51c7 100644
 From 173f48b82c82cbd703cfb4098a596f3db50567de Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:36 -0600
-Subject: [PATCH 037/118] perf(voronoi): clip several retry bins together
+Subject: [PATCH 037/119] perf(voronoi): clip several retry bins together
 
 The retry shell gathers neighbour bins before it clips them.
 Each clip then orders one shared plane list.
@@ -5218,7 +5218,7 @@ index 42ba51c7..95896567 100644
 From e28a4965c3ef5cd1dc2897e47d9e8858dca4a9d8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:37 -0600
-Subject: [PATCH 038/118] perf(voronoi): reject retry planes outside the live
+Subject: [PATCH 038/119] perf(voronoi): reject retry planes outside the live
  hull
 
 A long filled box starts its Voronoi search on a shorter seed.
@@ -5289,7 +5289,7 @@ index 95896567..29e0de69 100644
 From ea45289e6965f3508edfa37b587f0d7f23875da1 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:38 -0600
-Subject: [PATCH 039/118] fix(voronoi): give a covered seeding face to its
+Subject: [PATCH 039/119] fix(voronoi): give a covered seeding face to its
  neighbour
 
 A neighbour plane that covers a seeding face takes that face.
@@ -5406,7 +5406,7 @@ index 29e0de69..c82f3ee3 100644
 From 0c60e6e9fc16a8bc7375bccdd1b6220f90f5b735 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:39 -0600
-Subject: [PATCH 040/118] fix(voronoi): clip each retry bin before the next bin
+Subject: [PATCH 040/119] fix(voronoi): clip each retry bin before the next bin
 
 The retry shell clips each neighbour bin before it admits the next.
 A later bin then sees the shrunk cell, and the cell hash stays put.
@@ -5465,7 +5465,7 @@ index c82f3ee3..334ea463 100644
 From 26e75fe3e4f9f95bb43f22e7eb099a5c6fc985ac Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:40 -0600
-Subject: [PATCH 041/118] fix(voronoi): drop retry cuts that change the cell
+Subject: [PATCH 041/119] fix(voronoi): drop retry cuts that change the cell
  hash
 
 The shorter first ball changes the water_320 hash.
@@ -5544,7 +5544,7 @@ index 334ea463..ac015429 100644
 From 3005757694b611217415790da4605cd61bf5c9e1 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:41 -0600
-Subject: [PATCH 042/118] perf(voronoi): remember a closed seeding box
+Subject: [PATCH 042/119] perf(voronoi): remember a closed seeding box
 
 Once no seeding face remains, the edge clipper remembers that.
 A later marginal plane skips the search for a seeding face.
@@ -5621,7 +5621,7 @@ index ac015429..b28f7181 100644
 From f3f894e69cff6f959cbe414800cfbc359c2a2401 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:42 -0600
-Subject: [PATCH 043/118] perf(voronoi): leave the polygon cube unloaded on
+Subject: [PATCH 043/119] perf(voronoi): leave the polygon cube unloaded on
  reset
 
 The edge clipper owns a reset cell.
@@ -5662,7 +5662,7 @@ index b28f7181..ec629f93 100644
 From ea09cde7465750563cf6670b8be69414ea757ac2 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:43 -0600
-Subject: [PATCH 044/118] perf(voronoi): copy only live face vertices
+Subject: [PATCH 044/119] perf(voronoi): copy only live face vertices
 
 An exported face copies only its live vertices.
 The unused inline slots stay unread.
@@ -5787,7 +5787,7 @@ index ec629f93..e35dcc16 100644
 From efbc5a9d9cc0fc97e6769109e6463279cdcffb2c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:44 -0600
-Subject: [PATCH 045/118] perf(voronoi): test the kept-cell hull in the retry
+Subject: [PATCH 045/119] perf(voronoi): test the kept-cell hull in the retry
  scan
 
 Each group of four shell planes meets that hull together.
@@ -5971,7 +5971,7 @@ index e35dcc16..8752e101 100644
 From 4778b9f5842c29709841eb53f094307533d66284 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:45 -0600
-Subject: [PATCH 046/118] perf(voronoi): visit only bins the search ball can
+Subject: [PATCH 046/119] perf(voronoi): visit only bins the search ball can
  touch
 
 An orthorhombic shell stops at the bins that ball can touch.
@@ -6050,7 +6050,7 @@ index 8752e101..cd847334 100644
 From 73ec991e6e7d7839a410bd2cd051fe29712ea04e Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:46 -0600
-Subject: [PATCH 047/118] fix(voronoi): wrap unwrapped points and replay a
+Subject: [PATCH 047/119] fix(voronoi): wrap unwrapped points and replay a
  fallback
 
 A point outside the orthorhombic box takes the general image.
@@ -6190,7 +6190,7 @@ index 7b6115c4..db1138de 100644
 From 1c26c3094350e4993bb62f0236e86aec7813c44c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:47 -0600
-Subject: [PATCH 048/118] perf(voronoi): measure the edge-cell box after the
+Subject: [PATCH 048/119] perf(voronoi): measure the edge-cell box after the
  clip
 
 Each cut keeps the farthest survivor's squared radius.
@@ -6351,7 +6351,7 @@ index 512544c1..015ccb2e 100644
 From 354f188ba2deef79af1ba963e905ea872abf1e38 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:48 -0600
-Subject: [PATCH 049/118] perf(voronoi): fill the C API columns from one flat
+Subject: [PATCH 049/119] perf(voronoi): fill the C API columns from one flat
  mesh
 
 Each certified cell is stored as flat face and vertex columns.
@@ -6661,7 +6661,7 @@ index 015ccb2e..381dd9e3 100644
 From e1ade1e7492534202c6f935c8e49a74039e4deba Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:49 -0600
-Subject: [PATCH 050/118] perf(voronoi): stop the retry shell at the vertex
+Subject: [PATCH 050/119] perf(voronoi): stop the retry shell at the vertex
  ball
 
 A bin past the vertex ball cannot cut a live vertex.
@@ -6760,7 +6760,7 @@ index 381dd9e3..2469891c 100644
 From 7ef329b2778c412ef31851b3f5cba68285338929 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:50 -0600
-Subject: [PATCH 051/118] perf(voronoi): order a short plane list by insertion
+Subject: [PATCH 051/119] perf(voronoi): order a short plane list by insertion
 
 Sixteen planes are ordered by distance and then by plane index.
 That sequence is the one the previous sort produced.
@@ -6828,7 +6828,7 @@ index 2469891c..d665dd27 100644
 From 01c2009192c570f4b8fab873d2cf14741f89af5f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:51 -0600
-Subject: [PATCH 052/118] perf(voronoi): walk the first orthorhombic pass on
+Subject: [PATCH 052/119] perf(voronoi): walk the first orthorhombic pass on
  grid bins
 
 Filled orthorhombic boxes start from pre-sorted grid bins.
@@ -10074,7 +10074,7 @@ index d665dd27..6da5ed3f 100644
 From 65ed5b0c1fca43ef6bec4f1f1b2501946170da87 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:52 -0600
-Subject: [PATCH 053/118] fix(voronoi): close the edge-bound helper and the
+Subject: [PATCH 053/119] fix(voronoi): close the edge-bound helper and the
  retry limit
 
 The merged edge-bound helper had lost its closing brace.
@@ -10143,7 +10143,7 @@ index 6da5ed3f..940297ba 100644
 From 3257d270da1e40fd34706635f258fa19f813a2f9 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:53 -0600
-Subject: [PATCH 054/118] perf(voronoi): pack only the vertices a plane cuts
+Subject: [PATCH 054/119] perf(voronoi): pack only the vertices a plane cuts
 
 The compact lists the slots a cut removed.
 It then fills only those slots from the tail.
@@ -10260,7 +10260,7 @@ index 940297ba..54d2ffcd 100644
 From f2297d82a046f9cab064ed6ea1f17681d91ca354 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:54 -0600
-Subject: [PATCH 055/118] perf(voronoi): append flat columns without zeroing
+Subject: [PATCH 055/119] perf(voronoi): append flat columns without zeroing
 
 The joined columns are filled by appending each site.
 That append starts from an empty column.
@@ -10346,7 +10346,7 @@ index 54d2ffcd..acd00765 100644
 From abba928cc61555fc1da10b8f1fc3cf42ac9df9dc Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:55 -0600
-Subject: [PATCH 056/118] perf(voronoi): append the packed offset columns
+Subject: [PATCH 056/119] perf(voronoi): append the packed offset columns
 
 The site and face offset columns are appended.
 Appending them skips the zero fill of a resize.
@@ -10408,7 +10408,7 @@ index acd00765..8025fb5b 100644
 From 388d8456faeb7c53465ccef400f8ef0d67847b0d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:56 -0600
-Subject: [PATCH 057/118] fix(voronoi): keep separate products in the AVX2
+Subject: [PATCH 057/119] fix(voronoi): keep separate products in the AVX2
  plane sides
 
 The AVX2 plane side uses separate products.
@@ -10477,7 +10477,7 @@ index 8025fb5b..cc24e942 100644
 From 7c5c2527fd81a8e49fa21c6ddfdc2def03659269 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:57 -0600
-Subject: [PATCH 058/118] fix(voronoi): sum AVX2 shell distances with separate
+Subject: [PATCH 058/119] fix(voronoi): sum AVX2 shell distances with separate
  products
 
 The AVX2 shell distance uses separate products.
@@ -10544,7 +10544,7 @@ index cc24e942..e6b7b33d 100644
 From 2bcfd5f1a17d122bf0bf17afcc710f05d09bbc74 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:58 -0600
-Subject: [PATCH 059/118] fix(voronoi): keep the reference bands and cell
+Subject: [PATCH 059/119] fix(voronoi): keep the reference bands and cell
  volume
 
 Sixty-four distance bands keep the reference plane order.
@@ -10633,7 +10633,7 @@ index e6b7b33d..84825698 100644
 From 77bb325377ada49cd136eebe08afc821ee2a6853 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:37:59 -0600
-Subject: [PATCH 060/118] perf(voronoi): share one face block across a worker's
+Subject: [PATCH 060/119] perf(voronoi): share one face block across a worker's
  cells
 
 Each worker appends certified faces to one column block.
@@ -10855,7 +10855,7 @@ index 84825698..94819bb1 100644
 From 65ad4dc5726e66767ad00830ad8f3794619f5734 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:00 -0600
-Subject: [PATCH 061/118] perf(voronoi): clip vacuum images from the inside out
+Subject: [PATCH 061/119] perf(voronoi): clip vacuum images from the inside out
 
 A surface cell walks every periodic copy inside its seeding box.
 The near copies close that cell.
@@ -10985,7 +10985,7 @@ index 94819bb1..35f8a556 100644
 From 5b224f7fcb506cd30f985ddd5d4638ba4c0e5d03 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:01 -0600
-Subject: [PATCH 062/118] fix(voronoi): restore the neighbour-list first pass
+Subject: [PATCH 062/119] fix(voronoi): restore the neighbour-list first pass
 
 The orthorhombic grid walk changes filled-box cell hashes.
 The first pass again walks the neighbour list.
@@ -11104,7 +11104,7 @@ index 35f8a556..86dbe3c3 100644
 From 608927daa69619ffb77f607e96af7ca487afced7 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:02 -0600
-Subject: [PATCH 063/118] fix(voronoi): cut neighbour planes with the reference
+Subject: [PATCH 063/119] fix(voronoi): cut neighbour planes with the reference
  side test
 
 The vector classify moved filled-box vertices by a few ulps.
@@ -11598,7 +11598,7 @@ index 86dbe3c3..bc5e58c7 100644
 From cbceef4c8538f99a5558ff4e4e69fec40907243b Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:03 -0600
-Subject: [PATCH 064/118] perf(voronoi): screen edge sides before the plane
+Subject: [PATCH 064/119] perf(voronoi): screen edge sides before the plane
  tolerance
 
 The edge cell compares sides with a wider band first.
@@ -11883,7 +11883,7 @@ index bc5e58c7..46f04bbb 100644
 From acbb28438a8238f280a8fadf4ef1f051826b0d1f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:04 -0600
-Subject: [PATCH 065/118] perf(voronoi): keep band indices and index vacuum
+Subject: [PATCH 065/119] perf(voronoi): keep band indices and index vacuum
  copies
 
 The edge cell stores each plane band on the first scan.
@@ -12103,7 +12103,7 @@ index 46f04bbb..5eba6577 100644
 From fedfbc244716f46c16a3e4e96ee80b95105689ae Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:05 -0600
-Subject: [PATCH 066/118] perf(voronoi): bound vacuum bins by their own sites
+Subject: [PATCH 066/119] perf(voronoi): bound vacuum bins by their own sites
 
 The retry shell scans the sites of each bin directly.
 A vacuum bin takes its bounds from the sites inside that bin.
@@ -12239,7 +12239,7 @@ index 5eba6577..6bf961c9 100644
 From 95b21c71e9b9060342eacbe8c0d8cfe2b6faefb3 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:06 -0600
-Subject: [PATCH 067/118] perf(voronoi): test vacuum copies against the kept
+Subject: [PATCH 067/119] perf(voronoi): test vacuum copies against the kept
  hull
 
 A vacuum copy is tested against the kept-cell hull inside the bin scan.
@@ -12406,7 +12406,7 @@ index 6bf961c9..d1134581 100644
 From f9710c1e9f0fd86dae25fc78dc7274486f883a18 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:07 -0600
-Subject: [PATCH 068/118] perf(voronoi): pack EdgeCell vertex links into byte
+Subject: [PATCH 068/119] perf(voronoi): pack EdgeCell vertex links into byte
  slots
 
 EdgeCell stores its vertex links in byte slots.
@@ -12851,7 +12851,7 @@ index d1134581..d89c6560 100644
 From 1d307807eeabf83c0596fac646949e13e984d2cc Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:08 -0600
-Subject: [PATCH 069/118] perf(voronoi): prune OrthoGrid slices against the
+Subject: [PATCH 069/119] perf(voronoi): prune OrthoGrid slices against the
  kept hull
 
 OrthoGrid skips a slice or row of bins outside the kept-cell hull.
@@ -13064,7 +13064,7 @@ index d89c6560..d998fee9 100644
 From 3fdc56fb814601b5f26cc54c2a3fcc55b54776e1 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:09 -0600
-Subject: [PATCH 070/118] perf(voronoi): recompute a plane band instead of
+Subject: [PATCH 070/119] perf(voronoi): recompute a plane band instead of
  storing it
 
 The stored band index slowed the mW frame.
@@ -13139,7 +13139,7 @@ index d998fee9..a91d7218 100644
 From a7fa784f15b7b86051b6ad150c8195c140cdedcc Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:10 -0600
-Subject: [PATCH 071/118] perf(voronoi): reuse the clipper and partition short
+Subject: [PATCH 071/119] perf(voronoi): reuse the clipper and partition short
  lists
 
 The worker reuses one Voronoi clipper across the sites it owns.
@@ -13305,7 +13305,7 @@ index a91d7218..90247528 100644
 From c46fd179b76dd3346164c0b2f87dc137ad560fff Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:11 -0600
-Subject: [PATCH 072/118] perf(voronoi): keep the orthorhombic bin walk out of
+Subject: [PATCH 072/119] perf(voronoi): keep the orthorhombic bin walk out of
  line
 
 The slice tests make the bin walk too large for the bulk clip.
@@ -13352,7 +13352,7 @@ index 90247528..d93fcd6b 100644
 From 19fa7b1db4a0fbf6dc493fc4e05c1944cf481035 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:12 -0600
-Subject: [PATCH 073/118] perf(voronoi): clip edges and shells with AVX-512
+Subject: [PATCH 073/119] perf(voronoi): clip edges and shells with AVX-512
  kernels
 
 The edge-cell sides and the orthorhombic shell walk use eight lanes.
@@ -13867,7 +13867,7 @@ index d93fcd6b..41b80a84 100644
 From fa71dc04a7f04e51053175cab1a4d1f2ab6cc433 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:13 -0600
-Subject: [PATCH 074/118] perf(voronoi): tabulate the bins of the orthorhombic
+Subject: [PATCH 074/119] perf(voronoi): tabulate the bins of the orthorhombic
  walk
 
 The orthorhombic bin walk wrapped each bin again inside its loops.
@@ -14049,7 +14049,7 @@ index 41b80a84..a8bae593 100644
 From 0036d827f382afda8e4f546e6c57eb3f5a5caef6 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:14 -0600
-Subject: [PATCH 075/118] feat(bench): compare Voronoi against freud and OVITO
+Subject: [PATCH 075/119] feat(bench): compare Voronoi against freud and OVITO
 
 bench/voronoi_h2h.py times seams_voronoi_find and voronoiFacetWeights.
 It compares a base build, freud and OVITO on the same frames.
@@ -15668,7 +15668,7 @@ index c7fb57eb..1a804a49 100644
 From 7f1f9db44337f8d4f9fd4887b6251081da39ddad Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:15 -0600
-Subject: [PATCH 076/118] test(pin_host): check a narrow team on an explicit
+Subject: [PATCH 076/119] test(pin_host): check a narrow team on an explicit
  lone mask
 
 A lone team narrower than its mask stays unpinned.
@@ -15770,7 +15770,7 @@ index 7b81cf1c..914275a4 100644
 From 8b93976d75d6ab652cf149cf5f74d2b394e11ce2 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:16 -0600
-Subject: [PATCH 077/118] test(pin_host): isolate the narrow mask with a
+Subject: [PATCH 077/119] test(pin_host): isolate the narrow mask with a
  private command name
 
 The later placement check tasksets a narrower mask.
@@ -15818,7 +15818,7 @@ index 914275a4..a6faa090 100644
 From f6b83a18559789c5face0becb2b40e0899f53284 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:17 -0600
-Subject: [PATCH 078/118] fix(threads): count lone-team load on the allowed
+Subject: [PATCH 078/119] fix(threads): count lone-team load on the allowed
  cpus
 
 The lone-team load guard counted every runnable thread on the machine.
@@ -16096,7 +16096,7 @@ index a6faa090..0cd3e25a 100644
 From 62d831c219b3069924d19a3aea62c5b16fb54021 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:18 -0600
-Subject: [PATCH 079/118] fix(threads): count the first team load on the team
+Subject: [PATCH 079/119] fix(threads): count the first team load on the team
  cpus
 
 The first look at load on the team cpus counted the whole machine.
@@ -16240,7 +16240,7 @@ index 02dab3e1..725d8565 100644
 From 6f16dd1986151fe4d6897dc699baf0781c39bafc Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:19 -0600
-Subject: [PATCH 080/118] fix(threads): skip the task list of a one-thread
+Subject: [PATCH 080/119] fix(threads): skip the task list of a one-thread
  process
 
 The load scan opened the task list of every other process.
@@ -16615,7 +16615,7 @@ index 0cd3e25a..f43e7e5d 100644
 From 11a0d45c42e3d37e50cf065cdf4db9916411136c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:20 -0600
-Subject: [PATCH 081/118] test(pin_host): choose the quiet cpus after beside
+Subject: [PATCH 081/119] test(pin_host): choose the quiet cpus after beside
  load starts
 
 The beside-load check reused a mask chosen before that load started.
@@ -16667,7 +16667,7 @@ index f43e7e5d..2e9ea713 100644
 From 4526040db18f4d381df91bd3ce75e3e13a4a44eb Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:21 -0600
-Subject: [PATCH 082/118] docs(threads): correct the load comment and the
+Subject: [PATCH 082/119] docs(threads): correct the load comment and the
  changelog notes
 
 The load comment sat on the task-stat struct.
@@ -16860,7 +16860,7 @@ index 2e9ea713..9fd07260 100644
 From a7be7c56ef5185ae3cd66441eab7bd82d8b7ea39 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:22 -0600
-Subject: [PATCH 083/118] fix(threads): space the lone-team load looks 2 ms
+Subject: [PATCH 083/119] fix(threads): space the lone-team load looks 2 ms
  apart
 
 Two load looks taken back to back could both see a brief wakeup.
@@ -16907,7 +16907,7 @@ index 21df92a7..4d42f0b2 100644
 From 109422dd7bb18e5d6173cc434c81b1c59220238c Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:23 -0600
-Subject: [PATCH 084/118] fix(threads): use the /proc/self pid in copy
+Subject: [PATCH 084/119] fix(threads): use the /proc/self pid in copy
  discovery
 
 Copy discovery and plan ranking still read the pid from getpid.
@@ -17139,7 +17139,7 @@ index 9fd07260..ab1957be 100644
 From 428cd0c874261cda7ecef97f4b38a8c4bc3a54b6 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:24 -0600
-Subject: [PATCH 085/118] docs(threads): name the machine-wide load fallback
+Subject: [PATCH 085/119] docs(threads): name the machine-wide load fallback
 
 A look that cannot list /proc uses the machine-wide thread count.
 The team-load comments now say so.
@@ -17191,7 +17191,7 @@ index a91ebb9b..1019d08b 100644
 From fba811813c5e910985293815b076db24ee299360 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:25 -0600
-Subject: [PATCH 086/118] fix(threads): keep machine load for a full-machine
+Subject: [PATCH 086/119] fix(threads): keep machine load for a full-machine
  mask
 
 A listing of /proc misses threads in other pid namespaces.
@@ -17315,7 +17315,7 @@ index ab1957be..ad26025f 100644
 From 757015ac88ff0e9c34c44a764e1913f911f30359 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:26 -0600
-Subject: [PATCH 087/118] test(pin_host): run the solo check on a quiet
+Subject: [PATCH 087/119] test(pin_host): run the solo check on a quiet
  narrower mask
 
 A full-machine mask counts load from other pid namespaces.
@@ -17368,7 +17368,7 @@ index ad26025f..5da95f1d 100644
 From a02cf59f0b696f1aa30bc67e8e821dbb5e1b4675 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:27 -0600
-Subject: [PATCH 088/118] test(pin_host): pin a lone team on every cpu when
+Subject: [PATCH 088/119] test(pin_host): pin a lone team on every cpu when
  quiet
 
 The solo check moved to a narrower mask.
@@ -17446,7 +17446,7 @@ index 5da95f1d..ae0ee1da 100644
 From 9a24f34eaa788106147984004d78fd3beb95c985 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:28 -0600
-Subject: [PATCH 089/118] fix(rings): bound dense primitive ring storage
+Subject: [PATCH 089/119] fix(rings): bound dense primitive ring storage
 
 A search whose degree is above 64 is counted before rings are stored.
 Above 60 million rings the search stops before the vector list.
@@ -17890,7 +17890,7 @@ index b473fed5..4cd37211 100644
 From dc96da6713c0d26bc6a755597cbd203103e8e4a7 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:29 -0600
-Subject: [PATCH 090/118] docs(rings): name the degree bound on a dense frame
+Subject: [PATCH 090/119] docs(rings): name the degree bound on a dense frame
 
 The carried updater is dropped when the degree is above 64.
 A carried update above that bound would keep every ring size.
@@ -17923,7 +17923,7 @@ index 77707db6..af43f4a3 100644
 From f9e99ee551f3e935eba44e01169d35c0d918bb3d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:30 -0600
-Subject: [PATCH 091/118] test(rings): cover the 60 million ring store limit
+Subject: [PATCH 091/119] test(rings): cover the 60 million ring store limit
 
 No test reached that limit.
 The dense cage case searches size 6 only and skips the limit.
@@ -17981,7 +17981,7 @@ index 4cd37211..f97bc80d 100644
 From 1ceed8b7920521eb123a2ebd2f3f380904ff1c91 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:31 -0600
-Subject: [PATCH 092/118] fix(rings): refuse a count past the int range as a
+Subject: [PATCH 092/119] fix(rings): refuse a count past the int range as a
  storage failure
 
 The header promises std::bad_alloc above 60 million rings.
@@ -18064,7 +18064,7 @@ index f97bc80d..1e622279 100644
 From 7dea9ad41026f2910b794570d38828ddf5c1a356 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:32 -0600
-Subject: [PATCH 093/118] docs(cv): name prism, cage and equator in the skin
+Subject: [PATCH 093/119] docs(cv): name prism, cage and equator in the skin
  guarantee
 
 Prism stacks, cage labels and equatorial counts read fixed candidates.
@@ -18188,7 +18188,7 @@ index b95fa24c..b73a9b0e 100644
 From 3019034d9206140b0511368e4abee2fa6fd86301 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:33 -0600
-Subject: [PATCH 094/118] test(cv): check held prism, cage and equator values
+Subject: [PATCH 094/119] test(cv): check held prism, cage and equator values
  and rings 7 to 10
 
 One public case moves an interface atom by 0.19 with skin 0.4.
@@ -18398,7 +18398,7 @@ index 35e9a3ba..379cd01f 100644
 From 3eb3a2d7886381b2708e220c428db690028605bf Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:34 -0600
-Subject: [PATCH 095/118] test(cv): require the state to be the product of its
+Subject: [PATCH 095/119] test(cv): require the state to be the product of its
  clauses
 
 The public state test checks that chi lies in (0, 1).
@@ -18460,7 +18460,7 @@ index 379cd01f..5d058413 100644
 From fd9c0bd6f1c249c9da722b39fa38ed6f51126a03 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:35 -0600
-Subject: [PATCH 096/118] test(cv): drop stderr debug prints from the skin
+Subject: [PATCH 096/119] test(cv): drop stderr debug prints from the skin
  tests
 
 The skin tests printed held values and clause checks to stderr.
@@ -18563,7 +18563,7 @@ index 5d058413..9bfcdd52 100644
 From b23414486a5079fd15624343f8993c2cd9b0de10 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:36 -0600
-Subject: [PATCH 097/118] test(cv): place prism stacks of sizes 7 to 10 across
+Subject: [PATCH 097/119] test(cv): place prism stacks of sizes 7 to 10 across
  the cell edge
 
 The prism test for ring sizes 7 through 10 sits at the cell centre.
@@ -18663,7 +18663,7 @@ index 026cfdeb..7cea83c3 100644
 From f08f332def64da41161d4f045a67588b09b2d8e8 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:37 -0600
-Subject: [PATCH 098/118] docs(cv): call the skin guarantee values
+Subject: [PATCH 098/119] docs(cv): call the skin guarantee values
 
 A cage label is not a count.
 The skin-guarantee notes now call those three results values.
@@ -18728,7 +18728,7 @@ index b73a9b0e..17249c44 100644
 From 777e5a65645443e1febcb2426cd3d4114b3cd24d Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:38 -0600
-Subject: [PATCH 099/118] docs(cv): join the sentences the value notes split
+Subject: [PATCH 099/119] docs(cv): join the sentences the value notes split
 
 The polynomial sentence was broken before its complement.
 That sentence is wrapped with the paragraph again.
@@ -18779,7 +18779,7 @@ index 17249c44..9f83c5b6 100644
 From 152a94771c1b3901c04f8b4eb54a18eb0fb88933 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:39 -0600
-Subject: [PATCH 100/118] test(cv): hold the skin guarantee on a frame with
+Subject: [PATCH 100/119] test(cv): hold the skin guarantee on a frame with
  nonzero values
 
 The interface frame gave zero for two cage labels and the equator.
@@ -18846,7 +18846,7 @@ index 9bfcdd52..6bdd19c2 100644
 From ddca0efc1f805c24fed0343610d54428f2e52f47 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:40 -0600
-Subject: [PATCH 101/118] fix(docs): give the installed family examples the
+Subject: [PATCH 101/119] fix(docs): give the installed family examples the
  staged prefix
 
 Conda's pkg-config drops the staged include when a sysroot is set.
@@ -18900,7 +18900,7 @@ index b610a131..fc53bcdd 100644
 From b1aa730e548b4dc891cef98f5c3a688bb74e3430 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:41 -0600
-Subject: [PATCH 102/118] docs(examples): say when pkg-config drops the staged
+Subject: [PATCH 102/119] docs(examples): say when pkg-config drops the staged
  include
 
 pkg-config drops an include directory that `CPATH` lists.
@@ -18956,7 +18956,7 @@ index fc53bcdd..53943dd7 100644
 From b2257683012392dc6ca7d29d7fb428578a7d7900 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:42 -0600
-Subject: [PATCH 103/118] feat(bench): select Voronoi systems for a campaign
+Subject: [PATCH 103/119] feat(bench): select Voronoi systems for a campaign
 
 The Voronoi campaign accepts voronoi_systems.
 That value is a comma-separated subset of the eight systems.
@@ -19032,7 +19032,7 @@ index 00000000..8fb62416
 From 82f5e76d96555828c0dc12b8fb17bd7b4b332251 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:43 -0600
-Subject: [PATCH 104/118] fix(bench): time Voronoi finds from the bench driver
+Subject: [PATCH 104/119] fix(bench): time Voronoi finds from the bench driver
 
 An EESSI libseams needs the EESSI libm.
 Pixi Python loads its own libm.
@@ -19218,7 +19218,7 @@ index 00000000..8103eba3
 From e8672a299050cb2ef1c42c6cbf7554e47a1dd35e Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:44 -0600
-Subject: [PATCH 105/118] build(subprojects): pin minimage after the CMake
+Subject: [PATCH 105/119] build(subprojects): pin minimage after the CMake
  target-directory fix
 
 The minimage CMake build copies Cargo outputs from the target folder.
@@ -19272,7 +19272,7 @@ index 6ce278fc..05651de9 100644
 From 787882f58c30352a6257b3a8db001ab385ab7eda Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:45 -0600
-Subject: [PATCH 106/118] fix(voronoi): keep Clang sign conversions explicit
+Subject: [PATCH 106/119] fix(voronoi): keep Clang sign conversions explicit
 
 Clang stops on two implicit sign conversions in the Voronoi sources.
 The bench driver also indexes frame columns with signed integers.
@@ -19376,7 +19376,7 @@ index a8bae593..1fedeb12 100644
 From e21613335ce18d284da79ab2677e6fe2497496cd Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:46 -0600
-Subject: [PATCH 107/118] test(pin_host): allow the affinity that libomp sets
+Subject: [PATCH 107/119] test(pin_host): allow the affinity that libomp sets
  itself
 
 libomp binds its workers under KMP_AFFINITY=scatter.
@@ -19436,7 +19436,7 @@ index ae0ee1da..d986cf9e 100644
 From 35e1a5e4cd791e259d06820ee79db340534341a0 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:47 -0600
-Subject: [PATCH 108/118] fix(voronoi): open Qt libraries by absolute path
+Subject: [PATCH 108/119] fix(voronoi): open Qt libraries by absolute path
 
 The Open Visualization Tool (OVITO) 3.18 includes a bundled library and
 skips that copy when the host file exists.
@@ -19642,7 +19642,7 @@ index 00000000..fa2bfc92
 From e863e31ff7bdea90c8bd6fa5d8e085adfb629e3a Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:48 -0600
-Subject: [PATCH 109/118] fix(bench): run the Voronoi asv benchmark on the
+Subject: [PATCH 109/119] fix(bench): run the Voronoi asv benchmark on the
  checkout
 
 The asv configuration named main.
@@ -19698,7 +19698,7 @@ index 00000000..494adbe3
 From 2955e21872e8ec63d86a15b13fac383ab788b22f Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 17:38:49 -0600
-Subject: [PATCH 110/118] docs(changelog): file the series notes under 2.20.5
+Subject: [PATCH 110/119] docs(changelog): file the series notes under 2.20.5
 
 Main is already 2.20.4.
 The notes of this series now sit in changelog.d/2.20.5.
@@ -20191,7 +20191,7 @@ rename to changelog.d/2.20.5/+yggdrasil-archive.fixed.md
 From 59bde929f33d3effe052672afde388906c4cd1b6 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:20:00 -0600
-Subject: [PATCH 111/118] build(pixi): install asv for the Voronoi asv rule
+Subject: [PATCH 111/119] build(pixi): install asv for the Voronoi asv rule
 
 The default pixi environment installs asv 0.6.5.
 The Voronoi base arm defaults to main 4e0691d9.
@@ -21369,7 +21369,7 @@ index dc013ae2..9d248337 100644
 From 478e0cecb679530bf66f778ed78f085b531ed2cf Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:21:00 -0600
-Subject: [PATCH 112/118] feat(bench): hash Voronoi cells while timing the find
+Subject: [PATCH 112/119] feat(bench): hash Voronoi cells while timing the find
 
 The check calls seams_voronoi_find and leaves loading outside the timer.
 Each cell is mixed after its faces are sorted by neighbour and shift.
@@ -21635,7 +21635,7 @@ index 00000000..62da3d64
 From 02c84d99e3c1c9f2cdacae047e4addfffb088b09 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:30:24 -0600
-Subject: [PATCH 113/118] fix(nix): define the binding inputs the package
+Subject: [PATCH 113/119] fix(nix): define the binding inputs the package
  evaluates
 
 bindingSource, fetchgit, nanobindRoot, and robinMap were undefined.
@@ -21734,7 +21734,7 @@ index 21009870..fa5424d0 100644
 From ca43be18a35d018b75c11b4de62795584e054a70 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:34:00 -0600
-Subject: [PATCH 114/118] build(deps): pin linkcell 0.9.1 and merged minimage
+Subject: [PATCH 114/119] build(deps): pin linkcell 0.9.1 and merged minimage
 
 linkcell 0.9.0 reports a buffer that does not fit as its own status.
 The retry grid treats that status as it treated the earlier one.
@@ -21837,7 +21837,7 @@ index 05651de9..b5380946 100644
 From c3228354e335f3601d72e490a62b5a5d9f9f423e Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:38:06 -0600
-Subject: [PATCH 115/118] fix(nix): record the linkcell 0.9.1 cargo vendor hash
+Subject: [PATCH 115/119] fix(nix): record the linkcell 0.9.1 cargo vendor hash
 
 The recorded vendor hash still names the 0.8.10 lock.
 fetchCargoVendor of linkcell 3964ceb3 produces a new hash.
@@ -21877,7 +21877,7 @@ index 1fbc8871..938cc3d8 100644
 From 293ad26eb9beecfbd22633e64b336b11deb63d18 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:39:00 -0600
-Subject: [PATCH 116/118] build(deps): pin the minimage merge of main
+Subject: [PATCH 116/119] build(deps): pin the minimage merge of main
 
 The minimage merge message no longer names a commit.
 The minimage tree is unchanged.
@@ -21907,7 +21907,7 @@ index b5380946..c1d4fc86 100644
 From fae2f1617d424fa240a21d5e853481186e9ec2a5 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:40:00 -0600
-Subject: [PATCH 117/118] build(deps): pin the linkcell prose revision
+Subject: [PATCH 117/119] build(deps): pin the linkcell prose revision
 
 The linkcell commit messages quote the stub build flag.
 The linkcell tree is unchanged.
@@ -21937,7 +21937,7 @@ index 83fe5aa6..09660e66 100644
 From 2040b0dfb7d71a57b5859f0036a7873a320dd329 Mon Sep 17 00:00:00 2001
 From: Rohit Goswami <rgoswami@ieee.org>
 Date: Thu, 24 Dec 2026 18:56:32 -0600
-Subject: [PATCH 118/118] test(pin_host): judge places by the team
+Subject: [PATCH 118/119] test(pin_host): judge places by the team
 
 libomp parks a helper on one cpu outside the places.
 That cpu changes between runs, and pinning off shows it too.
@@ -22005,6 +22005,59 @@ index d986cf9e..893b26e5 100644
  
      off = child_env(SEAMS_PIN="0")
      off["SEAMS_ROOT"] = str(ROOT)
+-- 
+2.47.3
+
+
+From 2049d7e2c4e3f786c7602ba7dd01c9394db897af Mon Sep 17 00:00:00 2001
+From: Rohit Goswami <rgoswami@ieee.org>
+Date: Thu, 24 Dec 2026 19:07:00 -0600
+Subject: [PATCH 119/119] build(deps): pin the linkcell clippy repair
+
+Linkcell 0.9.1 now satisfies the denied clippy warnings.
+The Nix source hash records that linkcell revision.
+
+Kitline-Change: psxqsmonrquxupszvzmxuvwoxlpnqlur
+---
+ changelog.d/2.20.5/+linkcell-clippy.fixed.md | 1 +
+ nix/package.nix                              | 2 +-
+ subprojects/linkcell.wrap                    | 2 +-
+ 3 files changed, 3 insertions(+), 2 deletions(-)
+ create mode 100644 changelog.d/2.20.5/+linkcell-clippy.fixed.md
+
+diff --git a/changelog.d/2.20.5/+linkcell-clippy.fixed.md b/changelog.d/2.20.5/+linkcell-clippy.fixed.md
+new file mode 100644
+index 00000000..5f6e7264
+--- /dev/null
++++ b/changelog.d/2.20.5/+linkcell-clippy.fixed.md
+@@ -0,0 +1 @@
++The linkcell pin is the 0.9.1 clippy repair.
+diff --git a/nix/package.nix b/nix/package.nix
+index 938cc3d8..ba58455d 100644
+--- a/nix/package.nix
++++ b/nix/package.nix
+@@ -137,7 +137,7 @@ let
+       patches = lib.filter (patch: patch != "") (lib.splitString ", " (field "diff_files"));
+     };
+   wraps = lib.mapAttrs wrapSource {
+-    linkcell = "sha256-mXvpSv3RxY/W5jAdX5UFDCNzaBd5m5mBRauEHx7spjM=";
++    linkcell = "sha256-pMHCI2pugTfkDO5HpvBXLsENOmSieHQ8aO+EJg9CtqY=";
+     minimage = "sha256-55ZPYc00aMmBykztz+F2m11MpiCR9QT8hNglNh9cXBQ=";
+     rgsafemath = "sha256-VqfPZPhmEIroWrFsLAuFgjkP8GcwV7kQt0qQr643rZI=";
+     vesin = "sha256-JsU+tDyATW6wmix7Tjwa5RnLRjB6b+sYSkMJIt5M5Yo=";
+diff --git a/subprojects/linkcell.wrap b/subprojects/linkcell.wrap
+index 09660e66..edd0c1b9 100644
+--- a/subprojects/linkcell.wrap
++++ b/subprojects/linkcell.wrap
+@@ -1,7 +1,7 @@
+ [wrap-git]
+ url = https://github.com/d-SEAMS/linkcell.git
+ # Release 0.9.1.
+-revision = 2b1a2469f212cd419321a77e52e48553173a44fd
++revision = 03bb582dc298afae147f4b90f8e3bf845dfb3b83
+ depth = 1
+ 
+ [provide]
 -- 
 2.47.3
 
