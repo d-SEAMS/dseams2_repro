@@ -5,7 +5,7 @@ set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 engine=${VORONOI_ENGINE:-$root/sources/seams-voronoi}
-stamp=${VORONOI_STAMP:-2026-12-24-81daff2c}
+stamp=${VORONOI_STAMP:-2026-12-24-5102c25c}
 rounds=${VORONOI_ROUNDS:-6}
 asv_rounds=${VORONOI_ASV_ROUNDS:-6}
 core=${VORONOI_CORE:-0}
@@ -26,7 +26,7 @@ cd "$engine"
   "voronoi_core=${core}" \
   "voronoi_shell=pixi run --manifest-path ${root}/pixi.toml"
 
-out=$root/results/reference/voronoi-h2h-81daff2c
+out=$root/results/reference/voronoi-h2h-5102c25c
 mkdir -p "$out/raw"
 cp "data/voronoi-h2h/${stamp}.md" "$out/summary.md"
 cp "data/voronoi-h2h/${stamp}.jsonl" "$out/samples.jsonl"

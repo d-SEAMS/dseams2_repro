@@ -23211,3 +23211,226 @@ index 7f4ed3e6..e346f38d 100755
 -- 
 2.47.3
 
+From 2a0b3115309b434c7fd50f5defd4cfe0effc12d8 Mon Sep 17 00:00:00 2001
+From: Rohit Goswami <rgoswami@ieee.org>
+Date: Fri, 25 Dec 2026 04:51:13 +0000
+Subject: [PATCH 1/2] fix(build): build the linkcell and minimage pins with
+ Rust 1.91.1
+
+linkcell fed2b83d and minimage 70e62d8e declare rust-version 1.91.1.
+Cargo refuses them on Rust 1.89.0, which the offline tarball job, the
+release workflow and the Linux release script installed. The old pins
+declared 1.81 and 1.70.
+
+Kitline-Change: vvyuuutlmvxzlxuyvqlzzksvwvwtrxkz
+---
+ .github/workflows/ci_tarball.yml         | 8 ++++----
+ .github/workflows/release.yml            | 4 ++--
+ changelog.d/2.20.5/+rust-1.91.1.fixed.md | 1 +
+ docs/api/lua.md                          | 2 +-
+ docs/orgmode/getting-started/install.org | 2 +-
+ docs/tutorials/lua.md                    | 2 +-
+ pixi.toml                                | 4 ++--
+ scripts/build_linux_release.sh           | 2 +-
+ 8 files changed, 13 insertions(+), 12 deletions(-)
+ create mode 100644 changelog.d/2.20.5/+rust-1.91.1.fixed.md
+
+diff --git a/.github/workflows/ci_tarball.yml b/.github/workflows/ci_tarball.yml
+index 5828d5b4..3aa59d11 100644
+--- a/.github/workflows/ci_tarball.yml
++++ b/.github/workflows/ci_tarball.yml
+@@ -32,8 +32,8 @@ jobs:
+           export RUSTUP_HOME="$RUNNER_TEMP/rustup"
+           "$RUNNER_TEMP/rustup-init" -y --default-toolchain none --profile minimal
+           . "$CARGO_HOME/env"
+-          rustup toolchain install 1.89.0 --profile minimal
+-          rustup default 1.89.0
++          rustup toolchain install 1.91.1 --profile minimal
++          rustup default 1.91.1
+           meson subprojects download
+           meson setup build-dist -Dwith_tests=false -Dwith_chemfiles=disabled
+           meson dist -C build-dist --include-subprojects --formats gztar --no-tests
+@@ -41,8 +41,8 @@ jobs:
+         run: |
+           set -euxo pipefail
+           docker build -t seams-offline - <<'EOF'
+-          # 1.89 stabilized the AVX-512 intrinsics linkcell's bw_roof example uses.
+-          FROM rust:1.89.0-bookworm AS rust
++          # linkcell and minimage declare rust-version 1.91.1.
++          FROM rust:1.91.1-bookworm AS rust
+           FROM ubuntu:24.04
+           COPY --from=rust /usr/local/cargo /usr/local/cargo
+           COPY --from=rust /usr/local/rustup /usr/local/rustup
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index 6f4dd51d..73740580 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -105,8 +105,8 @@ jobs:
+           export RUSTUP_HOME="$RUNNER_TEMP/rustup"
+           "$RUNNER_TEMP/rustup-init" -y --default-toolchain none --profile minimal
+           . "$CARGO_HOME/env"
+-          rustup toolchain install 1.89.0 --profile minimal
+-          rustup default 1.89.0
++          rustup toolchain install 1.91.1 --profile minimal
++          rustup default 1.91.1
+           meson subprojects download
+           # Pass an option only when this tag's meson_options.txt defines it.
+           # v2.13.0 has with_tests and does not have with_chemfiles.
+diff --git a/changelog.d/2.20.5/+rust-1.91.1.fixed.md b/changelog.d/2.20.5/+rust-1.91.1.fixed.md
+new file mode 100644
+index 00000000..5dd80df9
+--- /dev/null
++++ b/changelog.d/2.20.5/+rust-1.91.1.fixed.md
+@@ -0,0 +1 @@
++The release, offline tarball and Linux release builds use Rust 1.91.1, the rust-version of the linkcell and minimage pins.
+diff --git a/docs/api/lua.md b/docs/api/lua.md
+index 4aa9347d..a02da842 100644
+--- a/docs/api/lua.md
++++ b/docs/api/lua.md
+@@ -7,7 +7,7 @@ luarocks install dseams
+ ```
+ 
+ LuaRocks compiles the engine together with the module. That needs Meson 1.3
+-or later, Ninja, pkg-config, a C++20 compiler, and Cargo with Rust 1.89 or
++or later, Ninja, pkg-config, a C++20 compiler, and Cargo with Rust 1.91.1 or
+ later.
+ 
+ Option tables and return values are the [Lua reference](https://d-seams.github.io/yodaStruct/reference/lua.html).
+diff --git a/docs/orgmode/getting-started/install.org b/docs/orgmode/getting-started/install.org
+index 132da340..aec2b8eb 100644
+--- a/docs/orgmode/getting-started/install.org
++++ b/docs/orgmode/getting-started/install.org
+@@ -11,7 +11,7 @@ install commands.
+ 
+ You need a C++20 compiler (with GCC, version 11.3 or newer), CMake,
+ Python 3, Meson 1.3 or newer, Ninja, pkg-config, and cargo with rustc
+-1.89 or newer. Eigen 3.4 must be visible as the ~eigen3~ pkg-config
++1.91.1 or newer. Eigen 3.4 must be visible as the ~eigen3~ pkg-config
+ module. conda-forge can supply Meson, Ninja, pkg-config, and that Eigen:
+ 
+ #+begin_src bash
+diff --git a/docs/tutorials/lua.md b/docs/tutorials/lua.md
+index cfec32eb..55707738 100644
+--- a/docs/tutorials/lua.md
++++ b/docs/tutorials/lua.md
+@@ -13,7 +13,7 @@ luarocks install dseams
+ ```
+ 
+ LuaRocks compiles the engine together with the module. That needs Meson 1.3
+-or later, Ninja, pkg-config, a C++20 compiler, and Cargo with Rust 1.89 or
++or later, Ninja, pkg-config, a C++20 compiler, and Cargo with Rust 1.91.1 or
+ later.
+ 
+ Option tables and return values are the [Lua reference](https://d-seams.github.io/yodaStruct/reference/lua.html).
+diff --git a/pixi.toml b/pixi.toml
+index 9d248337..0a76050d 100644
+--- a/pixi.toml
++++ b/pixi.toml
+@@ -30,10 +30,10 @@ python = "3.12.*"
+ numpy = ">=1.24"
+ pip = "*"
+ # linkcell, readcon, and rgsafemath need cargo on PATH.
+-rust = ">=1.89"
++rust = ">=1.91.1"
+ # capi_sanitize=thread rebuilds std for linkcell (-Zbuild-std). rust-src
+ # pins itself to the rust version it was cut from.
+-rust-src = ">=1.89"
++rust-src = ">=1.91.1"
+ pytest = ">=8.0"
+ # coverage-run passes --branch-coverage, which lcov 1.x does not know.
+ lcov = ">=2.0"
+diff --git a/scripts/build_linux_release.sh b/scripts/build_linux_release.sh
+index d8da290b..4bc1f9a7 100755
+--- a/scripts/build_linux_release.sh
++++ b/scripts/build_linux_release.sh
+@@ -150,7 +150,7 @@ curl --proto '=https' --tlsv1.2 -fsS \
+   https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-unknown-linux-gnu/rustup-init
+ echo "${rustup_sha256}  $work/rustup-init" | sha256sum -c -
+ chmod +x "$work/rustup-init"
+-"$work/rustup-init" -y --default-toolchain 1.89.0 --profile minimal
++"$work/rustup-init" -y --default-toolchain 1.91.1 --profile minimal
+ # rustup writes this file.
+ . "$CARGO_HOME/env"
+ printf '%s\n' "rustc: $(rustc --version)"
+-- 
+2.47.3
+
+
+From 5102c25c2dee48870897fe11cde7bf0848897ba7 Mon Sep 17 00:00:00 2001
+From: Rohit Goswami <rgoswami@ieee.org>
+Date: Fri, 25 Dec 2026 04:51:13 +0000
+Subject: [PATCH 2/2] docs(deps): name the untagged batch geometry wrap pins
+
+The linkcell, minimage and rgsafemath pins are develop commits.
+No 0.9.1 or 0.3.7 tag exists, and rgsafemath is nine commits past v0.13.0.
+The wrap comments give the git describe of each pin.
+
+Kitline-Change: wzkmyzwyoskpxysymtmlxrqpvutwktwr
+---
+ changelog.d/2.20.5/+wrap-pin-comments.fixed.md | 1 +
+ docs/orgmode/explanation/architecture.org      | 2 +-
+ subprojects/linkcell.wrap                      | 2 +-
+ subprojects/minimage.wrap                      | 2 +-
+ subprojects/rgsafemath.wrap                    | 2 +-
+ 5 files changed, 5 insertions(+), 4 deletions(-)
+ create mode 100644 changelog.d/2.20.5/+wrap-pin-comments.fixed.md
+
+diff --git a/changelog.d/2.20.5/+wrap-pin-comments.fixed.md b/changelog.d/2.20.5/+wrap-pin-comments.fixed.md
+new file mode 100644
+index 00000000..5d6d8f3b
+--- /dev/null
++++ b/changelog.d/2.20.5/+wrap-pin-comments.fixed.md
+@@ -0,0 +1 @@
++The linkcell, minimage and rgsafemath wraps name their untagged develop pins.
+diff --git a/docs/orgmode/explanation/architecture.org b/docs/orgmode/explanation/architecture.org
+index b290fbd5..9144ef0b 100644
+--- a/docs/orgmode/explanation/architecture.org
++++ b/docs/orgmode/explanation/architecture.org
+@@ -67,7 +67,7 @@ IDs or cloud indices.
+ That covers the full and half lists, orthorhombic and restricted
+ triclinic boxes, and cutoffs past half the box.
+ This repository asks for linkcell 0.7.0 or newer, and
+-~subprojects/linkcell.wrap~ pins ~d-SEAMS/linkcell~ at release 0.9.1.
++~subprojects/linkcell.wrap~ pins a ~d-SEAMS/linkcell~ develop commit whose crate says 0.9.1.
+ linkcell's release number is its own, and a seams-core release tag does
+ not name it.
+ ~libyodaLib~ links one copy and exports the ~lc_~ symbols.
+diff --git a/subprojects/linkcell.wrap b/subprojects/linkcell.wrap
+index 380ee262..6e8f63e7 100644
+--- a/subprojects/linkcell.wrap
++++ b/subprojects/linkcell.wrap
+@@ -1,6 +1,6 @@
+ [wrap-git]
+ url = https://github.com/d-SEAMS/linkcell.git
+-# Release 0.9.1.
++# develop, v0.9.0-22-gfed2b83. The crate says 0.9.1, which is not tagged.
+ revision = fed2b83d0c2c286695678a3a200818c0195564c8
+ depth = 1
+ 
+diff --git a/subprojects/minimage.wrap b/subprojects/minimage.wrap
+index 489f03af..7b2fe67d 100644
+--- a/subprojects/minimage.wrap
++++ b/subprojects/minimage.wrap
+@@ -1,6 +1,6 @@
+ [wrap-git]
+ url = https://github.com/lode-org/minimage.git
+-# Release 0.3.7.
++# develop, v0.3.6-29-g70e62d8. The crate says 0.3.7, which is not tagged.
+ revision = 70e62d8eff4c10f13d9a8c990e35438686d27b23
+ depth = 1
+ 
+diff --git a/subprojects/rgsafemath.wrap b/subprojects/rgsafemath.wrap
+index b5dd5f20..db2d7b7d 100644
+--- a/subprojects/rgsafemath.wrap
++++ b/subprojects/rgsafemath.wrap
+@@ -1,6 +1,6 @@
+ [wrap-git]
+ url = https://github.com/OmniPotentRPC/rgsafemath.git
+-# Release 0.13.0.
++# develop, v0.13.0-9-g1668f77, nine commits after the 0.13.0 release.
+ revision = 1668f778a3b4ad9a3ccdaffd33dc35c0be95d65b
+ depth = 1
+ 
+-- 
+2.47.3
+
