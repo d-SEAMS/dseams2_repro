@@ -20,19 +20,16 @@ PINS = {
         "https://github.com/d-SEAMS/linkcell.git",
         "e2afe9f356c2feef6e69c22c6829adf5bb1a3962",
         "c191237f0c790a60e29ad23d1f4b1527f4142cbc",
-        "refs/heads/land/linkcell",
     ),
     "minimage": (
         "https://github.com/lode-org/minimage.git",
         "",
         "d702451b9c5fe865622ed73e2e42541c0180097f",
-        "refs/heads/land/minimage",
     ),
     "rgsafemath": (
         "https://github.com/OmniPotentRPC/rgsafemath.git",
         "",
         "282e45fa413a1604f1f5b98a498ca108702d2e73",
-        "refs/heads/pin/rgsafemath",
     ),
 }
 DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v20")
@@ -67,7 +64,7 @@ def has_commit(dest: Path, revision: str) -> bool:
 def seed(engine: Path, kit: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="voronoi-wraps-") as scratch:
         cache = Path(scratch)
-        for name, (url, base, revision, ref) in PINS.items():
+        for name, (url, base, revision) in PINS.items():
             dest = engine / "subprojects" / name
             if (dest / ".git").exists() and has_commit(dest, revision):
                 head = run(["git", "rev-parse", "HEAD"], cwd=dest).stdout.strip()
@@ -83,11 +80,13 @@ def seed(engine: Path, kit: Path) -> None:
             if fetched.returncode != 0 or not has_commit(dest, revision):
                 bundle = bundle_for(kit, name, cache)
                 if bundle is None:
-                    print(f"no bundle for {name}", file=sys.stderr)
-                    continue
+                    run(["rm", "-rf", str(dest)])
+                    raise SystemExit(
+                        f"{name} {revision} is not on {url} and {kit} has no {name}.bundle"
+                    )
                 if base:
                     run(["git", "fetch", "--depth=1", "origin", base], cwd=dest)
-                run(["git", "fetch", str(bundle), ref], cwd=dest)
+                run(["git", "fetch", str(bundle), "+refs/heads/*:refs/landing/*"], cwd=dest)
             run(["git", "checkout", "--detach", revision], cwd=dest)
             print(f"seeded {name} {revision[:12]}")
 

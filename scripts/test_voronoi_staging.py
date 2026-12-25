@@ -1,11 +1,14 @@
-"""Stage the Voronoi engine from local repositories."""
+"""Stage the Voronoi engine and its wraps from local repositories."""
 
 import subprocess
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest import mock
 
+import seed_voronoi_wraps as wraps
 import stage_voronoi_engine as stage
 
 
@@ -77,6 +80,21 @@ class VoronoiStaging(unittest.TestCase):
         series.write_text(git(self.remote, "format-patch", "--stdout", "-1") + "\n")
         path, tip = self.bundle("kit", "land/v12")
         self.assertEqual(self.from_bundle(path, tip, series), "later")
+
+    def seed(self, tip, kit):
+        pins = {"linkcell": (self.url, self.base, tip)}
+        with mock.patch.object(wraps, "PINS", pins), redirect_stdout(StringIO()):
+            wraps.seed(self.root / "engine", kit)
+        return self.root / "engine" / "subprojects" / "linkcell"
+
+    def test_wrap_bundle_seeds_under_any_branch_name(self):
+        path, tip = self.bundle("linkcell", "land/linkcell-fix")
+        self.assertEqual(git(self.seed(tip, path.parent), "rev-parse", "HEAD"), tip)
+
+    def test_missing_wrap_bundle_stops_and_leaves_no_directory(self):
+        with self.assertRaisesRegex(SystemExit, "has no linkcell.bundle"):
+            self.seed("0" * 40, self.root / "absent")
+        self.assertFalse((self.root / "engine" / "subprojects" / "linkcell").exists())
 
 
 if __name__ == "__main__":
