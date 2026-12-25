@@ -19,20 +19,20 @@ PINS = {
     "linkcell": (
         "https://github.com/d-SEAMS/linkcell.git",
         "e2afe9f356c2feef6e69c22c6829adf5bb1a3962",
-        "c191237f0c790a60e29ad23d1f4b1527f4142cbc",
+        "fed2b83d0c2c286695678a3a200818c0195564c8",
     ),
     "minimage": (
         "https://github.com/lode-org/minimage.git",
         "",
-        "d702451b9c5fe865622ed73e2e42541c0180097f",
+        "70e62d8eff4c10f13d9a8c990e35438686d27b23",
     ),
     "rgsafemath": (
         "https://github.com/OmniPotentRPC/rgsafemath.git",
         "",
-        "282e45fa413a1604f1f5b98a498ca108702d2e73",
+        "1668f778a3b4ad9a3ccdaffd33dc35c0be95d65b",
     ),
 }
-DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v20")
+DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v21-nix")
 
 
 def run(

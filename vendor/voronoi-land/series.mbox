@@ -23026,3 +23026,133 @@ index 547da67f..f00d6ac6 100644
 -- 
 2.47.3
 
+From 950ba16c1d7a3331866ee3573735e630ed1d4caf Mon Sep 17 00:00:00 2001
+From: Rohit Goswami <rgoswami@ieee.org>
+Date: Thu, 24 Dec 2026 21:36:00 -0600
+Subject: [PATCH 1/2] build(deps): pin the batch geometry dependency kernels
+
+linkcell, minimage and rgsafemath move to their current develop tips.
+Those tips call the newer batch distance and wrap kernels.
+
+Kitline-Change: yowqlwrtxyyvlnrpvkomomotxmnuxqko
+---
+ changelog.d/2.20.5/+deps-batch-kernels.changed.md | 2 ++
+ nix/package.nix                                   | 6 +++---
+ subprojects/linkcell.wrap                         | 2 +-
+ subprojects/minimage.wrap                         | 2 +-
+ subprojects/rgsafemath.wrap                       | 2 +-
+ 5 files changed, 8 insertions(+), 6 deletions(-)
+ create mode 100644 changelog.d/2.20.5/+deps-batch-kernels.changed.md
+
+diff --git a/changelog.d/2.20.5/+deps-batch-kernels.changed.md b/changelog.d/2.20.5/+deps-batch-kernels.changed.md
+new file mode 100644
+index 00000000..3aefacd5
+--- /dev/null
++++ b/changelog.d/2.20.5/+deps-batch-kernels.changed.md
+@@ -0,0 +1,2 @@
++The linkcell, minimage and rgsafemath pins take the newer batch distance and
++wrap kernels.
+diff --git a/nix/package.nix b/nix/package.nix
+index 3037ffe7..3bf33708 100644
+--- a/nix/package.nix
++++ b/nix/package.nix
+@@ -137,9 +137,9 @@ let
+       patches = lib.filter (patch: patch != "") (lib.splitString ", " (field "diff_files"));
+     };
+   wraps = lib.mapAttrs wrapSource {
+-    linkcell = "sha256-xZH2rji1SIZBUTh3CmlAgZlava8FPJdsISRYwD6P5Zk=";
+-    minimage = "sha256-55ZPYc00aMmBykztz+F2m11MpiCR9QT8hNglNh9cXBQ=";
+-    rgsafemath = "sha256-ViSSJahEf+dzl1xDtCIW4TeNcLV+HDXGg0c6C4ZaHkI=";
++    linkcell = "sha256-m1iPgca/pMROPD9j9dXEH9AET3zrCwKdND4XZ5fpwOs=";
++    minimage = "sha256-Nm3GTAvq7uerl42rRBxlAxryt5enBcBH80cEaXFlHVE=";
++    rgsafemath = "sha256-p7fCXT1xlEJjDlRnUcXdFRXLbrnMwwMgRblk2Sp+VRM=";
+     vesin = "sha256-JsU+tDyATW6wmix7Tjwa5RnLRjB6b+sYSkMJIt5M5Yo=";
+   };
+   # The released revision of every binding. docs/binding_langs.py reads the
+diff --git a/subprojects/linkcell.wrap b/subprojects/linkcell.wrap
+index b178c105..380ee262 100644
+--- a/subprojects/linkcell.wrap
++++ b/subprojects/linkcell.wrap
+@@ -1,7 +1,7 @@
+ [wrap-git]
+ url = https://github.com/d-SEAMS/linkcell.git
+ # Release 0.9.1.
+-revision = c191237f0c790a60e29ad23d1f4b1527f4142cbc
++revision = fed2b83d0c2c286695678a3a200818c0195564c8
+ depth = 1
+ 
+ [provide]
+diff --git a/subprojects/minimage.wrap b/subprojects/minimage.wrap
+index c1d4fc86..489f03af 100644
+--- a/subprojects/minimage.wrap
++++ b/subprojects/minimage.wrap
+@@ -1,7 +1,7 @@
+ [wrap-git]
+ url = https://github.com/lode-org/minimage.git
+ # Release 0.3.7.
+-revision = d702451b9c5fe865622ed73e2e42541c0180097f
++revision = 70e62d8eff4c10f13d9a8c990e35438686d27b23
+ depth = 1
+ 
+ [provide]
+diff --git a/subprojects/rgsafemath.wrap b/subprojects/rgsafemath.wrap
+index ba1715e2..b5dd5f20 100644
+--- a/subprojects/rgsafemath.wrap
++++ b/subprojects/rgsafemath.wrap
+@@ -1,7 +1,7 @@
+ [wrap-git]
+ url = https://github.com/OmniPotentRPC/rgsafemath.git
+ # Release 0.13.0.
+-revision = 282e45fa413a1604f1f5b98a498ca108702d2e73
++revision = 1668f778a3b4ad9a3ccdaffd33dc35c0be95d65b
+ depth = 1
+ 
+ [provide]
+-- 
+2.47.3
+
+
+From 5f4250dc6b16cc454c54a6129a6b8dabe4fc9b53 Mon Sep 17 00:00:00 2001
+From: Rohit Goswami <rgoswami@ieee.org>
+Date: Thu, 24 Dec 2026 21:39:44 -0600
+Subject: [PATCH 2/2] fix(nix): record the batch geometry cargo vendor hashes
+
+The minimage and linkcell vendor hashes were stale.
+fetchCargoVendor of those pins produces two new hashes.
+The rgsafemath vendor hash is unchanged.
+
+Kitline-Change: uswsnklqunsowxroltplkmprksxwqyyp
+---
+ changelog.d/2.20.5/+geometry-vendor.fixed.md | 1 +
+ nix/package.nix                              | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+ create mode 100644 changelog.d/2.20.5/+geometry-vendor.fixed.md
+
+diff --git a/changelog.d/2.20.5/+geometry-vendor.fixed.md b/changelog.d/2.20.5/+geometry-vendor.fixed.md
+new file mode 100644
+index 00000000..de665310
+--- /dev/null
++++ b/changelog.d/2.20.5/+geometry-vendor.fixed.md
+@@ -0,0 +1 @@
++The Nix cargo vendor hashes match the batch geometry pins.
+diff --git a/nix/package.nix b/nix/package.nix
+index 3bf33708..0871a139 100644
+--- a/nix/package.nix
++++ b/nix/package.nix
+@@ -211,11 +211,11 @@ let
+   };
+   linkcellCargoVendor = rustPlatform.fetchCargoVendor {
+     src = wraps.linkcell.src;
+-    hash = "sha256-JqtrPZZ3yCQQzZYfjRTklzzBh0SGTUfTzc29FbTcCF8=";
++    hash = "sha256-qOBkVXFglOfAfyeCaZXy5HoSCD0W1PG+dDf6LvqU8DM=";
+   };
+   minimageCargoVendor = rustPlatform.fetchCargoVendor {
+     src = wraps.minimage.src;
+-    hash = "sha256-W3fRIY0uHafIuWX9xNTVVFHsm7MR+a7v7HNRWS4nZjI=";
++    hash = "sha256-3+m7HdiRs6sU1vra/KhHqp8VFZDpKhyC/LZKD5ksNyU=";
+   };
+   cargoHome = runCommand "seams-cargo-home" { } ''
+     mkdir -p "$out/source-registry-0"
+-- 
+2.47.3
+
