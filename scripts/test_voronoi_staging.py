@@ -62,7 +62,7 @@ class VoronoiStaging(unittest.TestCase):
     def from_bundle(self, path, tip, series):
         dest = self.root / "from-bundle"
         with (
-            mock.patch.multiple(stage, GITHUB=self.url, SERIES=series),
+            mock.patch.multiple(stage, GITHUB=self.url, SERIES=series, BASE_ARM=self.arm),
             mock.patch.object(stage, "read_pin", return_value=self.base),
         ):
             stage.from_bundle(path, dest, tip)
