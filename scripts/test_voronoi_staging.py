@@ -44,6 +44,40 @@ class VoronoiStaging(unittest.TestCase):
         git(dest, "worktree", "add", "--detach", str(self.root / "arm"), self.arm)
         self.assertEqual(git(self.root / "arm", "rev-parse", "HEAD"), self.arm)
 
+    def bundle(self, name, ref):
+        """A bundle of one commit that the remote does not have."""
+        work = self.root / f"{name}-work"
+        git(self.root, "clone", "-q", self.url, str(work))
+        git(work, "checkout", "-q", "-b", ref)
+        base = git(work, "rev-parse", "HEAD")
+        tip = commit(work, "tip")
+        path = self.root / "kit" / f"{name}.bundle"
+        path.parent.mkdir(exist_ok=True)
+        git(work, "bundle", "create", "-q", str(path), ref, f"^{base}")
+        return path, tip
+
+    def from_bundle(self, path, tip, series):
+        dest = self.root / "from-bundle"
+        with (
+            mock.patch.multiple(stage, GITHUB=self.url, SERIES=series),
+            mock.patch.object(stage, "read_pin", return_value=self.base),
+        ):
+            stage.from_bundle(path, dest, tip)
+        return git(dest, "log", "-1", "--format=%s")
+
+    def test_bundle_stages_under_any_branch_name(self):
+        path, tip = self.bundle("kit", "land/other")
+        self.assertEqual(self.from_bundle(path, tip, self.root / "unused"), "tip")
+
+    def test_bundle_on_a_later_base_falls_back_to_the_series(self):
+        (self.remote / "file").write_text("later\n")
+        git(self.remote, "add", "file")
+        commit(self.remote, "later")
+        series = self.root / "series.mbox"
+        series.write_text(git(self.remote, "format-patch", "--stdout", "-1") + "\n")
+        path, tip = self.bundle("kit", "land/v12")
+        self.assertEqual(self.from_bundle(path, tip, series), "later")
+
 
 if __name__ == "__main__":
     unittest.main()

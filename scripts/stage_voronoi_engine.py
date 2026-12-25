@@ -113,7 +113,14 @@ def from_bundle(bundle: Path, dest: Path, tip: str) -> None:
     run(["git", "remote", "add", "origin", GITHUB], cwd=dest)
     run(["git", "fetch", "--depth=1", "origin", read_pin("BASE")], cwd=dest)
     run(["git", "checkout", "--detach", "FETCH_HEAD"], cwd=dest)
-    run(["git", "fetch", str(bundle), "refs/heads/land/v12"], cwd=dest)
+    # A bundle can start from a later base than the vendored series.
+    # Git refuses it then, and the series below still reaches the tip.
+    subprocess.run(
+        ["git", "fetch", str(bundle), "+refs/heads/*:refs/landing/*"],
+        cwd=dest,
+        check=False,
+        env=git_env(),
+    )
     present = subprocess.run(
         ["git", "cat-file", "-e", f"{tip}^{{commit}}"],
         cwd=dest,
