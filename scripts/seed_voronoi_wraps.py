@@ -35,7 +35,7 @@ PINS = {
         "refs/heads/pin/rgsafemath",
     ),
 }
-DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v7")
+DEFAULT_KIT = Path("/cursor/stores/bot/handoff/dseams/voronoi-land/v8")
 
 
 def run(
