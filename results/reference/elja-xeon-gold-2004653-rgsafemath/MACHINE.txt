@@ -1,0 +1,18 @@
+host: node compute-1 of the cluster Elja, partition short
+jobid: 2004653
+date_utc: 2026-12-26T08:48:24Z to 2026-12-26T08:57:12Z
+cpu: Intel(R) Xeon(R) Gold 6248R CPU @ 3.00GHz (2 sockets x 24 cores/socket x 2 threads/core = 96 logical CPUs), microcode 0x5003901; the frequency governor and the turbo setting are not readable on the node
+allocation: 1 node for this job alone (--exclusive), 1 task, 48 CPUs with one thread per core (--hint=nomultithread), 60 GB of 197718636 kB RAM; build on the node's local scratch
+os: Linux 4.18.0-553.201.1.el8_10.x86_64
+stack: conda-forge packages gcc 14.4.0-7, libgomp 16.2.0-7, libstdcxx 16.2.0-7, binutils 2.46.1-default_h4852527_103, libopenblas 0.3.34-pthreads_hf13c14d_2, eigen 3.4.0-h54a6638_2, mpfr 4.2.2-ha2cb11d_1, gmp 6.3.0-hfd2156b_3; meson 1.12.1, ninja 1.13.2, cmake 4.5.0
+toolchain: c++ (conda-forge gcc 14.4.0-7) 14.4.0, rustc 1.100.1 (20ddd0171 2026-11-25), CXXFLAGS and RUSTFLAGS empty, CARGO_NET_OFFLINE=true, --buildtype=release (-O3 -DNDEBUG), chemfiles 0.10.4 built from its archive in both arms
+seams_core: v2.18.2 1a71cb1d5f0b5261f02985d36fd162dff190428d
+rgsafemath: v0.5.3 aff6c8a4e298cf5317c555bb4de177d742925ff1 with subprojects/packagefiles/rgsafemath-lock-053.patch of the engine, which changes Cargo.lock alone
+arms: off = -Dwith_rgsafemath=disabled, on = -Dwith_rgsafemath=enabled; every other option and source is the same (sources.txt, run-2004653.out)
+unit_tests: test_ozaki passed in both arms, 270 assertions in 10 test cases (off) and 276 in 10 (on)
+protocol: paired order off, on, on, off with OMP_PROC_BIND=close OMP_PLACES=cores; bench_ozaki with OMP_NUM_THREADS=1, then with 8, then bench_ring_ic, which sets one and eight threads itself
+binding: threads 0 to 7 on cores 0 to 7 of the first socket, printed by an untimed run with OMP_DISPLAY_AFFINITY (binding.txt)
+repeats: two runs per arm and thread count; bench_ozaki discards one warm-up call and reports the median of 11 timed calls; bench_ring_ic discards one warm-up call and reports the median of 8 timed calls
+load: the load average before the first timed run was 18.64, the trace of the build in the same job; no other job was on the node (run-2004653.out lists the load before every run)
+record: run-2004653.out is the complete output of the job and ends with the SHA-256 of the timing files; describe_sources.sh wrote sources.txt before the job; test_ozaki_off.txt and test_ozaki_on.txt name the scratch directory as $WORK; the other files are the job's own, byte for byte
+history: jobs 2004634, 2004638 and 2004641 stopped while they set up the sources and the build, and timed nothing; 2004653 is the first complete run

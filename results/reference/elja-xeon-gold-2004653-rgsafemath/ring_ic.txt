@@ -1,0 +1,156 @@
+>>> bench_ring_ic OFF 1
+frame molecules 10648 depth 6 side 69.859383 min_degree 4 max_degree 4 edges 21296
+sample threads 1 molecules 10648 legacy_ms 23.480863 hop_ms 17.739208 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 23.898531 hop_ms 17.576659 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.735249 hop_ms 17.542146 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.416236 hop_ms 17.567159 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.510395 hop_ms 17.556565 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.430642 hop_ms 17.552005 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.431130 hop_ms 17.729767 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.439826 hop_ms 17.557459 legacy_rings 21296 hop_rings 21296
+summary threads 1 molecules 10648 legacy_median_ms 22.475110 hop_median_ms 17.562309 rings 21296 equal 1 used_balls 0
+sample threads 8 molecules 10648 legacy_ms 5.667641 hop_ms 3.795887 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.917839 hop_ms 3.759059 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.913043 hop_ms 3.752464 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.915379 hop_ms 3.760669 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.913113 hop_ms 3.743979 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.903539 hop_ms 3.788241 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.918070 hop_ms 3.762446 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.905126 hop_ms 3.764463 legacy_rings 21296 hop_rings 21296
+summary threads 8 molecules 10648 legacy_median_ms 4.914246 hop_median_ms 3.761558 rings 21296 equal 1 used_balls 0
+frame molecules 110592 depth 6 side 152.420471 min_degree 4 max_degree 4 edges 221184
+sample threads 1 molecules 110592 legacy_ms 228.401136 hop_ms 175.476039 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 226.354641 hop_ms 175.788549 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.112110 hop_ms 179.057410 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 226.803512 hop_ms 175.686693 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 220.445991 hop_ms 175.785669 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 221.447586 hop_ms 175.407171 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.090357 hop_ms 175.756332 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.096642 hop_ms 178.750918 legacy_rings 221184 hop_rings 221184
+summary threads 1 molecules 110592 legacy_median_ms 224.104376 hop_median_ms 175.771001 rings 221184 equal 1 used_balls 0
+sample threads 8 molecules 110592 legacy_ms 45.741941 hop_ms 32.832539 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.805059 hop_ms 33.051636 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.440559 hop_ms 33.105595 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.826393 hop_ms 32.929246 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.700128 hop_ms 33.170302 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.704500 hop_ms 33.419714 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.856660 hop_ms 32.972816 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.506405 hop_ms 33.156260 legacy_rings 221184 hop_rings 221184
+summary threads 8 molecules 110592 legacy_median_ms 44.754779 hop_median_ms 33.078615 rings 221184 equal 1 used_balls 0
+>>> bench_ring_ic ON 1
+frame molecules 10648 depth 6 side 69.859383 min_degree 4 max_degree 4 edges 21296
+sample threads 1 molecules 10648 legacy_ms 23.813009 hop_ms 17.684199 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 24.002888 hop_ms 17.725958 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 23.034218 hop_ms 17.965532 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.827362 hop_ms 17.735857 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.831557 hop_ms 17.753380 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.784140 hop_ms 17.730199 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.763784 hop_ms 17.715862 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.786913 hop_ms 17.731249 legacy_rings 21296 hop_rings 21296
+summary threads 1 molecules 10648 legacy_median_ms 22.829459 hop_median_ms 17.730724 rings 21296 equal 1 used_balls 0
+sample threads 8 molecules 10648 legacy_ms 6.394716 hop_ms 3.692835 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 5.178897 hop_ms 3.747596 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 5.077567 hop_ms 3.691457 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 5.127638 hop_ms 3.705865 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 5.120443 hop_ms 3.709988 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 5.114488 hop_ms 3.766077 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 5.114030 hop_ms 3.704932 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 5.129183 hop_ms 3.713274 legacy_rings 21296 hop_rings 21296
+summary threads 8 molecules 10648 legacy_median_ms 5.124040 hop_median_ms 3.707927 rings 21296 equal 1 used_balls 0
+frame molecules 110592 depth 6 side 152.420471 min_degree 4 max_degree 4 edges 221184
+sample threads 1 molecules 110592 legacy_ms 230.024939 hop_ms 177.766555 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 228.981780 hop_ms 177.729455 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 228.431968 hop_ms 187.271521 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 229.808630 hop_ms 177.321284 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 222.696040 hop_ms 177.301792 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 223.327388 hop_ms 176.683231 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 225.413138 hop_ms 177.141403 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 228.129935 hop_ms 180.651062 legacy_rings 221184 hop_rings 221184
+summary threads 1 molecules 110592 legacy_median_ms 228.280952 hop_median_ms 177.525370 rings 221184 equal 1 used_balls 0
+sample threads 8 molecules 110592 legacy_ms 45.313863 hop_ms 36.489603 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.644443 hop_ms 33.080621 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.099042 hop_ms 32.910503 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.171177 hop_ms 35.640637 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.060127 hop_ms 33.006731 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.131237 hop_ms 32.960381 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.499156 hop_ms 35.850373 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.094261 hop_ms 35.523726 legacy_rings 221184 hop_rings 221184
+summary threads 8 molecules 110592 legacy_median_ms 44.151207 hop_median_ms 34.302174 rings 221184 equal 1 used_balls 0
+>>> bench_ring_ic ON 2
+frame molecules 10648 depth 6 side 69.859383 min_degree 4 max_degree 4 edges 21296
+sample threads 1 molecules 10648 legacy_ms 23.828757 hop_ms 17.831597 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 23.943670 hop_ms 17.850789 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.920789 hop_ms 17.909311 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.860697 hop_ms 17.833215 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.700625 hop_ms 17.851559 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.664832 hop_ms 17.851408 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.589310 hop_ms 17.837457 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.658786 hop_ms 17.825404 legacy_rings 21296 hop_rings 21296
+summary threads 1 molecules 10648 legacy_median_ms 22.780661 hop_median_ms 17.844123 rings 21296 equal 1 used_balls 0
+sample threads 8 molecules 10648 legacy_ms 5.244097 hop_ms 3.762207 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.926393 hop_ms 3.777299 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.899574 hop_ms 3.768354 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.948666 hop_ms 3.762928 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.960113 hop_ms 3.766208 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.922953 hop_ms 3.782400 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.925829 hop_ms 3.762463 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.931347 hop_ms 3.761711 legacy_rings 21296 hop_rings 21296
+summary threads 8 molecules 10648 legacy_median_ms 4.928870 hop_median_ms 3.764568 rings 21296 equal 1 used_balls 0
+frame molecules 110592 depth 6 side 152.420471 min_degree 4 max_degree 4 edges 221184
+sample threads 1 molecules 110592 legacy_ms 229.106115 hop_ms 177.835204 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 228.002073 hop_ms 177.946420 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 225.675432 hop_ms 181.146525 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 227.990192 hop_ms 177.810505 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.959740 hop_ms 177.870866 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.758463 hop_ms 177.342611 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.179178 hop_ms 177.589493 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 225.686598 hop_ms 181.470219 legacy_rings 221184 hop_rings 221184
+summary threads 1 molecules 110592 legacy_median_ms 225.681015 hop_median_ms 177.853035 rings 221184 equal 1 used_balls 0
+sample threads 8 molecules 110592 legacy_ms 45.830426 hop_ms 32.848818 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.470903 hop_ms 33.028676 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.383201 hop_ms 33.225239 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.889117 hop_ms 33.403421 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.306256 hop_ms 33.129027 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.886620 hop_ms 33.074275 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.896768 hop_ms 33.087707 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.414493 hop_ms 33.193858 legacy_rings 221184 hop_rings 221184
+summary threads 8 molecules 110592 legacy_median_ms 44.678762 hop_median_ms 33.108367 rings 221184 equal 1 used_balls 0
+>>> bench_ring_ic OFF 2
+frame molecules 10648 depth 6 side 69.859383 min_degree 4 max_degree 4 edges 21296
+sample threads 1 molecules 10648 legacy_ms 23.714559 hop_ms 17.644869 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 23.592948 hop_ms 17.680402 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.774901 hop_ms 17.825340 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.541716 hop_ms 17.672106 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.479954 hop_ms 17.667108 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.464630 hop_ms 17.639237 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.430494 hop_ms 17.616348 legacy_rings 21296 hop_rings 21296
+sample threads 1 molecules 10648 legacy_ms 22.447141 hop_ms 17.653796 legacy_rings 21296 hop_rings 21296
+summary threads 1 molecules 10648 legacy_median_ms 22.510835 hop_median_ms 17.660452 rings 21296 equal 1 used_balls 0
+sample threads 8 molecules 10648 legacy_ms 5.310614 hop_ms 3.902418 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.935082 hop_ms 3.762136 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.933706 hop_ms 3.766294 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.956733 hop_ms 3.757501 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.968647 hop_ms 3.780384 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.956498 hop_ms 3.758590 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.962142 hop_ms 3.758235 legacy_rings 21296 hop_rings 21296
+sample threads 8 molecules 10648 legacy_ms 4.986061 hop_ms 3.780172 legacy_rings 21296 hop_rings 21296
+summary threads 8 molecules 10648 legacy_median_ms 4.959437 hop_median_ms 3.764215 rings 21296 equal 1 used_balls 0
+frame molecules 110592 depth 6 side 152.420471 min_degree 4 max_degree 4 edges 221184
+sample threads 1 molecules 110592 legacy_ms 227.629141 hop_ms 177.218027 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 226.524596 hop_ms 177.340635 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.602620 hop_ms 180.755552 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 227.760289 hop_ms 177.902230 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.132050 hop_ms 177.674842 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.433555 hop_ms 177.551830 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 224.032739 hop_ms 177.681162 legacy_rings 221184 hop_rings 221184
+sample threads 1 molecules 110592 legacy_ms 223.911094 hop_ms 182.389712 legacy_rings 221184 hop_rings 221184
+summary threads 1 molecules 110592 legacy_median_ms 224.518088 hop_median_ms 177.678002 rings 221184 equal 1 used_balls 0
+sample threads 8 molecules 110592 legacy_ms 46.250031 hop_ms 33.013159 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.334887 hop_ms 33.186997 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.414195 hop_ms 33.250035 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.785320 hop_ms 33.218657 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.421705 hop_ms 33.213787 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.742071 hop_ms 33.162195 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.766012 hop_ms 33.457317 legacy_rings 221184 hop_rings 221184
+sample threads 8 molecules 110592 legacy_ms 44.501020 hop_ms 33.088867 legacy_rings 221184 hop_rings 221184
+summary threads 8 molecules 110592 legacy_median_ms 44.621545 hop_median_ms 33.200392 rings 221184 equal 1 used_balls 0
