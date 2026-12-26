@@ -1,0 +1,15 @@
+1/1 seams-core:ozaki RUNNING       
+>>> MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 LD_LIBRARY_PATH=$WORK/seams-core/build-on/subprojects/linkcell:$WORK/seams-core/build-on/src:$WORK/seams-core/build-on/chemfiles-prefix/lib:$WORK/seams-core/build-on/src UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=109 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 $WORK/seams-core/build-on/tests/test_ozaki
+――――――――――――――――――――――――――――――――――――― ✀  ―――――――――――――――――――――――――――――――――――――
+Randomness seeded to: 364041269
+===============================================================================
+All tests passed (276 assertions in 10 test cases)
+
+――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――――
+1/1 seams-core:ozaki OK               0.06s
+
+
+Ok:                1   
+Fail:              0   
+
+Full log written to $WORK/seams-core/build-on/meson-logs/testlog.txt
