@@ -1,0 +1,14 @@
+--- a/src/lc_threads.cpp (a25baa3f3b0823831ec4b681d0485666d2bde768)
++++ b/src/lc_threads.cpp (scoped)
+@@ -773,9 +773,8 @@
+ // widenAffinity has given the caller the cpus of all of them. The scheduler
+ // then runs the caller on a worker's cpu while the caller's own place is
+ // idle, and at every barrier one of the two waits for the other's time slice
+-// to end: the k-nearest lists of 22 frames of up to 4352 atoms took 50 to
+-// 115 ms on eight bound threads, 15 ms on one and 6 to 7 ms with the caller
+-// on its place.
++// to end: the k-nearest lists of 22 frames of up to 4352 atoms took 84 ms on
++// eight bound threads, 15 ms on one and 5 ms with the caller on its place.
+ // The caller stays there until restorePin. A mask that lacks part of the
+ // place is the host's own choice, made after the runtime bound the caller,
+ // and is kept.

@@ -1,0 +1,377 @@
+Module for EESSI/2026.06 loaded successfully
+-- Using /tmp/$USER as a temporary working directory for installations, you can
+override this by setting the environment variable WORKING_DIR and reloading the
+module (e.g., /dev/shm is a common option) 
+Configuring for use of EESSI_USER_INSTALL under $HOME/eessi
+-- To create installations for EESSI, you _must_ have write permissions to
+$HOME/eessi/versions/2026.06/software/linux/x86_64/amd/zen5 
+-- You may wish to configure a sources directory for EasyBuild (for example,
+via setting the environment variable EASYBUILD_SOURCEPATH) to allow you to
+reuse existing sources for packages. 
+eb-local: the build environment does not wrap clang clang++ ld.lld;
+  RPATH wrappers for it come first ($HOME/.cache/eb-local/rpath-205a5102685b9a80), so what it links has run paths.
+$WORK/waits/waits.cpp: In lambda function:
+$WORK/waits/waits.cpp:267:26: warning: ignoring return value of ‘chill::SteinhardtQl chill::steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double>&, const std::vector<std::vector<int> >&, int)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  267 |       chill::steinhardtQl(base, rows, 3);
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+In file included from $WORK/waits/waits.cpp:12:
+../src/src/include/internal/bop.hpp:489:1: note: declared here
+  489 | steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double> &yCloud,
+      | ^~~~~~~~~~~~
+$WORK/waits/waits.cpp:268:26: warning: ignoring return value of ‘chill::SteinhardtQl chill::steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double>&, const std::vector<std::vector<int> >&, int)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  268 |       chill::steinhardtQl(base, rows, 12);
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+../src/src/include/internal/bop.hpp:489:1: note: declared here
+  489 | steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double> &yCloud,
+      | ^~~~~~~~~~~~
+$WORK/waits/waits.cpp: In lambda function:
+$WORK/waits/waits.cpp:272:26: warning: ignoring return value of ‘chill::SteinhardtQl chill::steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double>&, const std::vector<std::vector<int> >&, int)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  272 |       chill::steinhardtQl(base, rows, 3);
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~
+../src/src/include/internal/bop.hpp:489:1: note: declared here
+  489 | steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double> &yCloud,
+      | ^~~~~~~~~~~~
+$WORK/waits/waits.cpp:273:26: warning: ignoring return value of ‘chill::SteinhardtQl chill::steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double>&, const std::vector<std::vector<int> >&, int)’, declared with attribute ‘nodiscard’ [-Wunused-result]
+  273 |       chill::steinhardtQl(base, rows, 12);
+      |       ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+../src/src/include/internal/bop.hpp:489:1: note: declared here
+  489 | steinhardtQl(const molSys::PointCloud<molSys::Point<double>, double> &yCloud,
+      | ^~~~~~~~~~~~
+	libyodaLib.so => $WORK/dseams2_repro/build-v2.20.0/latest/build/src/libyodaLib.so (0x00007f8520800000)
+	libm.so.6 => /cvmfs/software.eessi.io/versions/2026.06/compat/linux/x86_64/lib/../lib64/libm.so.6 (0x00007f85212d3000)
+	libgomp.so.1 => /cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/amd/zen5/software/GCCcore/15.2.0/lib64/../lib64/libgomp.so.1 (0x00007f85207a9000)
+	libc.so.6 => /cvmfs/software.eessi.io/versions/2026.06/compat/linux/x86_64/lib/../lib64/libc.so.6 (0x00007f8520214000)
+	/cvmfs/software.eessi.io/versions/2026.06/compat/linux/x86_64/lib64/ld-linux-x86-64.so.2 (0x00007f85213f9000)
+source: 4c74ea39a0f553445a019fa79515c2ea91ab296c chore(version): v2.20.0
+cpus: 10,13-14,20,27-30, load 19.36 19.54 19.92
+
+=== one-thread: OMP_NUM_THREADS=1  ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                 14.80     14.14    242     0 |       161.4 / 0.0          |         0.0 / 0.0          |         0.0 / 0.0         
+chill_plus            7.89      7.68    242     0 |        92.5 / 0.0          |         0.0 / 0.0          |         0.0 / 0.0         
+q3_q12               14.89     14.37    242     2 |       164.3 / 0.0          |         0.0 / 0.0          |         0.0 / 0.0         
+q3_q12_pairwise      18.90     18.36    242     0 |       210.8 / 0.0          |         0.0 / 0.0          |         0.0 / 0.0         
+rdf                1030.83    816.99    242    78 |     11811.0 / 0.6          |         0.0 / 0.0          |         0.0 / 0.0         
+masks at the end: caller=10,13,14,20,27,28,29,30
+
+=== bound: OMP_PROC_BIND=close OMP_PLACES=threads OMP_NUM_THREADS=8 detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                 83.56     22.68    242   130 |       624.3 / 489.7        |      6858.1 / 637.3        |       218.6 / 5945.8      
+       3 x caller behind nobody of ours
+       1 x caller behind pool
+      10 x caller behind pool+team
+     107 x caller behind team
+       2 x pool behind caller
+       1 x pool behind caller+pool+team
+      68 x pool behind caller+team
+      37 x pool behind nobody of ours
+      22 x pool behind pool
+      44 x pool behind pool+team
+     662 x pool behind team
+      93 x team behind caller
+      10 x team behind caller+pool
+      22 x team behind nobody of ours
+      18 x team behind pool
+chill_plus            8.56      8.10    242     2 |       103.4 / 4.7          |       311.5 / 17.8         |         0.9 / 299.0       
+       2 x caller behind team
+       1 x pool behind caller+team
+       5 x pool behind nobody of ours
+       8 x pool behind team
+       2 x team behind nobody of ours
+q3_q12               94.60     76.07    242    28 |       661.8 / 591.3        |      8124.2 / 609.5        |         0.5 / 253.2       
+       2 x caller behind nobody of ours
+      25 x caller behind team
+       8 x pool behind caller+team
+       9 x pool behind team
+      24 x team behind caller
+       5 x team behind nobody of ours
+q3_q12_pairwise      92.75     81.68    242    20 |       529.3 / 474.2        |      6485.2 / 475.1        |         0.1 / 68.7        
+      20 x caller behind team
+      20 x team behind caller
+rdf                1216.54    778.00    242   157 |      1109.5 / 364.0        |      7967.4 / 855.3        |     12481.7 / 4611.3      
+       2 x caller behind nobody of ours
+       8 x caller behind pool
+      18 x caller behind pool+team
+      73 x caller behind team
+      20 x pool behind caller
+       7 x pool behind caller+pool
+      14 x pool behind caller+pool+team
+      55 x pool behind caller+team
+      25 x pool behind nobody of ours
+      17 x pool behind pool
+      84 x pool behind pool+team
+     448 x pool behind team
+      66 x team behind caller
+      15 x team behind caller+pool
+      65 x team behind nobody of ours
+      25 x team behind pool
+masks at the end: caller=10,13,14,20,27,28,29,30 team1=13 team2=29 team3=14 team4=30 team5=20 team6=27 team7=28 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+
+=== bound-reset: OMP_PROC_BIND=close OMP_PLACES=threads OMP_NUM_THREADS=8 reset detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  4.99      4.53    242     3 |        67.8 / 6.7          |       388.8 / 66.5         |       179.2 / 492.3       
+       3 x pool behind caller
+       1 x pool behind caller+pool
+       1 x pool behind pool+team
+      14 x pool behind team
+chill_plus            6.82      6.65    242     0 |        82.5 / 0.0          |       311.7 / 0.7          |         1.0 / 294.1       
+q3_q12                4.79      4.63    242     0 |        59.7 / 0.0          |       446.2 / 0.9          |         0.4 / 232.6       
+q3_q12_pairwise       5.14      4.95    242     0 |        65.8 / 0.0          |       437.9 / 0.7          |         0.3 / 154.1       
+rdf                 885.19    735.14    242    64 |       667.2 / 44.2         |      4381.6 / 188.7        |     11052.4 / 3631.6      
+       5 x caller behind nobody of ours
+      52 x pool behind caller
+       2 x pool behind caller+pool
+      68 x pool behind pool+team
+     219 x pool behind team
+      22 x team behind nobody of ours
+       4 x team behind pool
+masks at the end: caller=10 team1=13 team2=29 team3=14 team4=30 team5=20 team6=27 team7=28 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+
+=== bound-passive: OMP_PROC_BIND=close OMP_PLACES=threads OMP_NUM_THREADS=8 OMP_WAIT_POLICY=PASSIVE detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  7.71      5.92    242     1 |        86.2 / 9.6          |        44.1 / 45.0         |       230.9 / 145.2       
+       1 x team behind nobody of ours
+chill_plus            6.82      6.24    242     0 |        82.2 / 0.0          |         0.0 / 0.4          |         0.0 / 0.0         
+q3_q12                7.27      5.51    242     5 |        65.1 / 0.8          |       218.6 / 37.2         |         0.0 / 0.0         
+       9 x team behind nobody of ours
+q3_q12_pairwise       7.27      5.98    242     0 |        69.6 / 0.9          |       246.1 / 20.2         |         0.0 / 0.0         
+rdf                 872.22    735.95    242    79 |       675.9 / 8.9          |       128.7 / 83.3         |      9698.1 / 367.8       
+       1 x caller behind pool+team
+       1 x caller behind team
+       4 x pool behind caller
+       2 x pool behind caller+pool
+       1 x pool behind caller+pool+team
+      11 x pool behind nobody of ours
+      22 x pool behind pool
+      18 x pool behind pool+team
+      10 x pool behind team
+       9 x team behind caller
+       9 x team behind nobody of ours
+       2 x team behind pool
+masks at the end: caller=10,13,14,20,27,28,29,30 team1=13 team2=29 team3=14 team4=30 team5=20 team6=27 team7=28 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+
+=== bound-passive-reset: OMP_PROC_BIND=close OMP_PLACES=threads OMP_NUM_THREADS=8 OMP_WAIT_POLICY=PASSIVE reset detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  6.22      5.19    242     1 |        74.2 / 6.0          |        42.8 / 28.4         |       225.4 / 120.4       
+       1 x caller behind nobody of ours
+chill_plus            6.02      5.89    242     0 |        69.6 / 0.1          |         0.0 / 0.0          |         0.0 / 5.4         
+q3_q12                6.29      5.23    242     0 |        57.6 / 1.2          |       206.2 / 16.6         |         0.0 / 6.1         
+q3_q12_pairwise       6.80      5.73    242     0 |        61.5 / 0.7          |       236.1 / 19.2         |         0.0 / 6.0         
+rdf                 831.75    738.95    242    75 |       638.0 / 4.2          |       122.3 / 52.4         |     10093.8 / 324.1       
+      19 x pool behind caller
+      18 x pool behind nobody of ours
+      15 x pool behind pool
+       6 x pool behind pool+team
+      10 x pool behind team
+       6 x team behind nobody of ours
+       3 x team behind pool
+masks at the end: caller=10 team1=13 team2=29 team3=14 team4=30 team5=20 team6=27 team7=28 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+
+=== free: OMP_NUM_THREADS=8 detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                109.32     29.69    242   188 |       856.3 / 466.2        |      7429.1 / 1298.6       |       230.2 / 5066.3      
+      18 x caller behind nobody of ours
+       7 x caller behind pool
+       4 x caller behind pool+team
+     104 x caller behind team
+      15 x pool behind caller
+      12 x pool behind caller+pool
+       4 x pool behind caller+pool+team
+      32 x pool behind caller+team
+      85 x pool behind nobody of ours
+      21 x pool behind pool
+      48 x pool behind pool+team
+     731 x pool behind team
+      70 x team behind caller
+       4 x team behind caller+pool
+      10 x team behind caller+team
+      96 x team behind nobody of ours
+      33 x team behind pool
+      15 x team behind pool+team
+     126 x team behind team
+chill_plus            7.45      7.21    242     2 |        95.0 / 3.0          |       294.9 / 27.4         |         0.5 / 186.5       
+       2 x caller behind team
+       3 x pool behind caller+team
+       8 x pool behind team
+       2 x team behind nobody of ours
+       1 x team behind team
+q3_q12               50.13      4.77    242    15 |       488.5 / 71.3         |      3429.4 / 485.0        |         0.6 / 140.3       
+       3 x caller behind nobody of ours
+       4 x caller behind team
+       3 x team behind caller
+      17 x team behind nobody of ours
+      15 x team behind team
+q3_q12_pairwise       5.40      5.25    242     0 |        77.5 / 0.0          |       471.7 / 11.5         |         0.2 / 66.4        
+rdf                1235.83    787.51    242   179 |      1432.3 / 458.8        |      9487.4 / 1928.8       |     11705.8 / 2325.7      
+      21 x caller behind nobody of ours
+      10 x caller behind pool
+      11 x caller behind pool+team
+      49 x caller behind team
+      34 x pool behind caller
+       8 x pool behind caller+pool
+       3 x pool behind caller+pool+team
+      16 x pool behind caller+team
+      25 x pool behind nobody of ours
+      23 x pool behind pool
+      38 x pool behind pool+team
+     230 x pool behind team
+      28 x team behind caller
+       4 x team behind caller+pool
+       2 x team behind caller+pool+team
+       9 x team behind caller+team
+      83 x team behind nobody of ours
+      55 x team behind pool
+      68 x team behind pool+team
+     166 x team behind team
+masks at the end: caller=10,13,14,20,27,28,29,30 team1=10,13,14,20,27,28,29,30 team2=10,13,14,20,27,28,29,30 team3=10,13,14,20,27,28,29,30 team4=10,13,14,20,27,28,29,30 team5=10,13,14,20,27,28,29,30 team6=10,13,14,20,27,28,29,30 team7=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+
+=== free-passive: OMP_NUM_THREADS=8 OMP_WAIT_POLICY=PASSIVE detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  9.51      8.01    242     1 |       122.3 / 15.2         |        49.0 / 126.3        |       256.5 / 270.8       
+       4 x pool behind pool
+chill_plus            8.55      8.23    242     0 |       106.8 / 0.2          |         0.1 / 7.8          |         0.1 / 26.9        
+q3_q12               10.97     10.11    242     1 |        78.8 / 14.6         |       205.9 / 126.5        |         0.0 / 10.0        
+       1 x team behind nobody of ours
+       2 x team behind team
+q3_q12_pairwise      11.56      9.66    242    11 |        85.6 / 20.6         |       238.8 / 113.7        |         0.0 / 18.0        
+       6 x caller behind team
+      12 x team behind caller+team
+       1 x team behind nobody of ours
+      15 x team behind team
+rdf                1007.71    792.27    242    77 |       897.1 / 13.8         |       132.5 / 259.7        |     10946.4 / 930.1       
+       1 x caller behind pool
+       1 x caller behind pool+team
+       3 x caller behind team
+      16 x pool behind caller
+       1 x pool behind caller+pool
+       6 x pool behind caller+pool+team
+       4 x pool behind caller+team
+      34 x pool behind nobody of ours
+      46 x pool behind pool
+      27 x pool behind pool+team
+       8 x pool behind team
+      10 x team behind caller
+       3 x team behind caller+pool
+       7 x team behind caller+pool+team
+      15 x team behind caller+team
+      11 x team behind nobody of ours
+       2 x team behind pool
+       8 x team behind pool+team
+       1 x team behind team
+masks at the end: caller=10,13,14,20,27,28,29,30 team1=10,13,14,20,27,28,29,30 team2=10,13,14,20,27,28,29,30 team3=10,13,14,20,27,28,29,30 team4=10,13,14,20,27,28,29,30 team5=10,13,14,20,27,28,29,30 team6=10,13,14,20,27,28,29,30 team7=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+
+=== no-pin: OMP_NUM_THREADS=8 SEAMS_PIN=0 detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                124.99     56.40    242   183 |       952.7 / 616.6        |      8494.9 / 1999.2       |       232.2 / 6177.1      
+      22 x caller behind nobody of ours
+      10 x caller behind pool
+       8 x caller behind pool+team
+     110 x caller behind team
+      34 x pool behind caller
+      12 x pool behind caller+pool
+       1 x pool behind caller+pool+team
+      70 x pool behind caller+team
+      95 x pool behind nobody of ours
+      17 x pool behind pool
+      56 x pool behind pool+team
+     679 x pool behind team
+      70 x team behind caller
+       8 x team behind caller+pool
+      36 x team behind caller+team
+      81 x team behind nobody of ours
+      32 x team behind pool
+      50 x team behind pool+team
+     138 x team behind team
+chill_plus            7.54      7.15    242     6 |        95.8 / 19.0         |       386.0 / 59.7         |         0.8 / 224.4       
+       6 x caller behind team
+       3 x pool behind caller+team
+       1 x pool behind nobody of ours
+      15 x pool behind team
+       5 x team behind caller
+       2 x team behind nobody of ours
+       1 x team behind team
+q3_q12              294.36    250.58    242    68 |      2769.6 / 941.6        |     21843.4 / 4124.5       |         0.2 / 75.5        
+       9 x caller behind nobody of ours
+      32 x caller behind team
+       2 x pool behind caller+team
+       1 x pool behind team
+      30 x team behind caller
+       1 x team behind caller+team
+      34 x team behind nobody of ours
+      95 x team behind team
+q3_q12_pairwise     176.48    131.15    242    48 |      2225.3 / 219.3        |     14100.8 / 3007.7       |         0.2 / 28.9        
+       1 x caller behind nobody of ours
+      11 x caller behind team
+       1 x pool behind team
+      11 x team behind caller
+      29 x team behind nobody of ours
+      84 x team behind team
+rdf                1026.27    826.82    242   178 |      1456.1 / 628.4        |     10703.4 / 2433.0       |     11094.2 / 3721.4      
+      22 x caller behind nobody of ours
+      11 x caller behind pool
+      24 x caller behind pool+team
+      56 x caller behind team
+      42 x pool behind caller
+      12 x pool behind caller+pool
+       8 x pool behind caller+pool+team
+      49 x pool behind caller+team
+      38 x pool behind nobody of ours
+      18 x pool behind pool
+      69 x pool behind pool+team
+     239 x pool behind team
+      40 x team behind caller
+      17 x team behind caller+pool
+       3 x team behind caller+pool+team
+       6 x team behind caller+team
+      98 x team behind nobody of ours
+      62 x team behind pool
+      51 x team behind pool+team
+     161 x team behind team
+masks at the end: caller=10,13,14,20,27,28,29,30 team1=10,13,14,20,27,28,29,30 team2=10,13,14,20,27,28,29,30 team3=10,13,14,20,27,28,29,30 team4=10,13,14,20,27,28,29,30 team5=10,13,14,20,27,28,29,30 team6=10,13,14,20,27,28,29,30 team7=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+
+=== bound-again: OMP_PROC_BIND=close OMP_PLACES=threads OMP_NUM_THREADS=8 detail ===
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                 75.73      9.80    242   123 |       512.1 / 386.7        |      5485.2 / 537.5        |       209.6 / 4732.3      
+       9 x caller behind nobody of ours
+       5 x caller behind pool
+       5 x caller behind pool+team
+      96 x caller behind team
+      11 x pool behind caller
+       7 x pool behind caller+pool
+       1 x pool behind caller+pool+team
+      48 x pool behind caller+team
+      54 x pool behind nobody of ours
+      13 x pool behind pool
+      38 x pool behind pool+team
+     575 x pool behind team
+      79 x team behind caller
+       5 x team behind caller+pool
+      38 x team behind nobody of ours
+       7 x team behind pool
+chill_plus            7.83      7.31    242     2 |       100.5 / 4.1          |       373.9 / 12.5         |         0.9 / 375.8       
+       1 x caller behind nobody of ours
+       1 x caller behind team
+       6 x pool behind team
+       1 x team behind caller
+       1 x team behind nobody of ours
+q3_q12                4.94      4.74    242     0 |        64.9 / 0.1          |       465.7 / 3.4          |         0.5 / 213.6       
+q3_q12_pairwise       5.34      5.12    242     0 |        70.3 / 0.0          |       460.0 / 0.2          |         0.3 / 148.1       
+rdf                 974.44    808.45    242   167 |      1159.8 / 916.3        |      9314.1 / 844.6        |     10517.7 / 3769.1      
+       7 x caller behind nobody of ours
+      11 x caller behind pool
+      26 x caller behind pool+team
+      91 x caller behind team
+      20 x pool behind caller
+       9 x pool behind caller+pool
+      13 x pool behind caller+pool+team
+      45 x pool behind caller+team
+      26 x pool behind nobody of ours
+      37 x pool behind pool
+      59 x pool behind pool+team
+     424 x pool behind team
+      77 x team behind caller
+      13 x team behind caller+pool
+      71 x team behind nobody of ours
+      23 x team behind pool
+masks at the end: caller=10,13,14,20,27,28,29,30 team1=13 team2=29 team3=14 team4=30 team5=20 team6=27 team7=28 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30 pool=10,13,14,20,27,28,29,30
+load 20.74 20.01 20.04
