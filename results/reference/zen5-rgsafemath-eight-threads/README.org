@@ -1,0 +1,191 @@
+#+TITLE: Eight-thread waits on Zen 5 in d-SEAMS 2.19.1 and 2.20.0
+#+FILETAGS: :dseams:rgsafemath:benchmarks:
+#+DATE: 2026-12-27
+#+DESCRIPTION: Quiet-core repeats, per-thread scheduler wait measurements and repair timings on Zen 5.
+
+* What this record shows
+
+The multi-millisecond waits in the eight-thread Zen 5 runs come from the
+engine's own OpenMP team and appear in quiet runs as well. In the
+measurement per thread the calling thread waited behind its own team in
+193 to 306 of 1,210 calls, and in two or three of them with the repair.
+This directory repeats the
+[[file:../zen5-rgsafemath-v090/README.org][2.19.0 record]] on releases
+2.19.1 and 2.20.0 with core-use accounting, measures waits per thread,
+and times the repair. Four quiet rounds of eight runs were planned,
+while one round was obtained and five of its eight runs were quiet. The
+eight-thread ratios of both rgsafemath 0.9.0 builds come from runs that
+did not meet the quiet-run rule.
+
+* Machine, builds and protocol
+
+All runs used an AMD Ryzen 9 9950X (Zen 5) running Linux 7.0.13 with the
+=powersave= frequency governor, GCC 15.2.0, Rust 1.95.0, Meson 1.10.2,
+Eigen 3.4.1 and EESSI 2026.06. Four engine builds were timed (arithmetic
+checks ran in Slurm job 69327):
+
+- =off=: release 2.19.1 (=01c7e07c32a9717bc91716c5d6d2837598ad66cf=)
+  without rgsafemath, the last release that builds without rgsafemath
+  and the baseline for the ratios.
+- =v060=: release 2.19.1 with rgsafemath 0.6.0 (=7efea44=).
+- =latest=: release 2.19.1 with rgsafemath 0.9.0 (=376331cc=).
+- =v2200=: release 2.20.0 (=4c74ea39a0f553445a019fa79515c2ea91ab296c=)
+  with rgsafemath 0.9.0.
+
+=bench_ozaki= times the first frame of each of 22 trajectories as the
+median of eleven calls after one untimed call, and compares labels on
+all 498 frames. Runs used one thread or eight threads. With eight
+threads, each thread bound to a core of its own (~OMP_PROC_BIND=close~,
+~OMP_PLACES=threads~) while the job held both hardware threads of each
+core. libgomp prints ~OMP_WAIT_POLICY = 'PASSIVE'~ in =places*.txt= also
+when that variable is unset.
+
+=core_use.py= records for each run =wall= (its length), =own= (processor
+time of the program), =others= (processor time of all other tasks on
+both hardware threads of the cores) and =waited= (time in which at least
+one ready thread of the job had no processor, from the cgroup's
+=cpu.pressure=). Under the quiet-run rule, fixed before the times of job
+70441 were read, other tasks use at most 2.5% of the time of all
+hardware threads of the cores. The =quiet= field inside
+[[file:70441/core_use.jsonl][70441/core_use.jsonl]] comes from a
+stricter first rule that also capped =waited= at 1% of =wall=. That
+condition was dropped because =waited= includes the program's own
+threads waiting for each other, making =quiet= false for every
+eight-thread run.
+
+* Attempts
+
+| Job | Date | Runs | Other tasks on cores | Quiet runs |
+|-----+------+------+----------------------+------------|
+| 69832 | 2026-12-26 | 32 (4 rounds) | 0.3 to 12.2% (1T); 11.1 to 18.6% (8T) | 8 of 16 (1T); 0 of 16 (8T) |
+| 70441 | 2026-12-26 | 8 (1 round) | 0.21 to 4.25% (1T); 2.14 to 3.95% (8T) | 5 of 8 (1T: off, v060, v2200; 8T: off, v060) |
+| 71027 | 2026-12-26 | 0 | no quiet cores for 5 min | 0 |
+| 71168 | 2026-12-27 | 4 (1T only) | 1.23 to 4.22% (1T) | 1 of 4 (1T: v2200) |
+
+In job 70441, other tasks used (1T / 8T) 0.21 / 2.14% for =off=,
+0.26 / 2.39% for =v060=, 4.25 / 2.59% for =latest= and 0.21 / 3.95% for
+=v2200=. In its eight-thread runs, =waited= was 16.6, 22.1, 20.7 and
+20.0% of =wall= (=off=, =v060=, =latest=, =v2200=), and 0% with one
+thread. Job 71168 recorded thread places and ran four one-thread runs
+(3.7, 4.22, 3.86 and 1.23% for =off=, =v060=, =latest= and =v2200=),
+then ended at its time limit before an eight-thread run.
+
+* Trajectory sums of job 70441
+
+Sums over the 22 trajectories in ms, one thread / eight threads. Numbers
+in parentheses count trajectories with a wait in the eight-thread run
+(median more than 2 ms above the one-thread median of the same build).
+
+| Kernel | off | v060 | latest | v2200 |
+|--------+-----+------+--------+-------|
+| nearest neighbours | 8.49 / 146.66 (18) | 8.78 / 137.50 (17) | 9.00 / 89.90 (12) | 9.27 / 94.78 (15) |
+| q3 and q12, FP64 | 7.87 / 209.46 (4) | 8.42 / 289.06 (6) | 8.51 / 305.80 (6) | 8.61 / 136.16 (3) |
+| q3 and q12, pairwise | 10.10 / 118.77 (2) | 10.43 / 95.10 (2) | 10.46 / 160.07 (3) | 10.53 / 62.98 (1) |
+| q3 and q12, Ozaki-I | 34.03 / 67.43 (1) | 34.79 / 7.54 (0) | 34.94 / 118.88 (2) | 35.14 / 64.04 (1) |
+| radial distribution | 614.2 / 688.3 (16) | 647.1 / 665.3 (11) | 682.8 / 635.1 (9) | 649.7 / 806.6 (15) |
+| CHILL+ FP64 | 4.13 / 4.62 (0) | 4.28 / 4.55 (0) | 4.30 / 4.17 (0) | 4.58 / 4.88 (0) |
+| CHILL+ Dot2 | 10.54 / 11.69 (0) | 9.13 / 9.94 (0) | 5.22 / 5.14 (0) | 5.35 / 5.74 (0) |
+| CHILL+ Ozaki-I | 28.39 / 31.09 (0) | 29.59 / 30.13 (0) | 29.97 / 29.67 (0) | 29.79 / 33.07 (0) |
+| CHILL+ Ozaki-II | 137.75 / 158.82 (5) | 9.81 / 10.33 (0) | 9.97 / 9.98 (0) | 10.21 / 11.13 (0) |
+
+The five flagged trajectories of CHILL+ Ozaki-II without rgsafemath are
+the frames with 4,096 and 4,352 atoms and are not waits: in that run all
+22 trajectories took 9 to 21% longer than with one thread, the eleven
+calls of each of the five agreed within 2 ms, and above 20 ms per call a
+2 ms rule also catches a run that is slower throughout. In releases
+2.19.1 to 2.20.4, CHILL+ starts no team for frames below 16,384 atoms,
+and the largest frame here has 4,352, so its eight-thread rows are
+one-thread times. Ratios of =off= to =latest= (1T and 8T): CHILL+ FP64
+0.96 and 1.11, Dot2 2.02 and 2.27, Ozaki-I 0.95 and 1.05, Ozaki-II 13.78
+and 15.91 (15.56 over the 17 trajectories without those five).
+
+* Cause
+
+Job 71073 ran release 2.20.0 built with rgsafemath 0.9.0.
+[[file:threads/waits.cpp][threads/waits.cpp]] read
+=/proc/self/task/TID/schedstat= for every thread around each of 242
+calls per kernel, counting a call as slow when it took more than 0.7 ms
+above the least of its eleven. Sums of medians in ms, with the total
+slow calls across all kernels where the calling thread waited behind a
+thread of its own team:
+
+| Mode | Nearest neighbours | q3 and q12 | Pairwise | Radial dist. | Team waits |
+|------+--------------------+------------+----------+--------------+------------|
+| 1 thread | 14.80 | 14.89 | 18.90 | 1030.83 | - |
+| 8 bound threads | 83.56 | 94.60 | 92.75 | 1216.54 | 255 |
+| 8 bound, caller back on own place | 4.99 | 4.79 | 5.14 | 885.19 | 0 |
+| 8 unbound threads | 109.32 | 50.13 | 5.40 | 1235.83 | 174 |
+
+With bound threads, 130 of the 242 nearest-neighbour calls were slow; in
+those calls the calling thread ran for 624.3 ms and waited for 489.7 ms.
+Up to release 2.20.4, the library lets the calling thread of a bound
+team run on the processors of all threads of the team so that threads a
+program starts later can use every processor. The scheduler can then put
+the calling thread on the processor of another thread of its team while
+its own processor sits idle; the two take turns in slices of about 3 ms,
+and the team waits at the next barrier. The
+[[file:../zen5-rgsafemath-v090/README.org][2.19.0 record]] also ran
+with bound threads (~OMP_PROC_BIND=close~, ~OMP_PLACES=cores~) and
+2.19.0 has the same code, so this cause applies there; that record has
+no account per thread, so the share of these waits in it is not known.
+
+* Repair
+
+Job 71169 timed eight bound threads over three rounds with three builds
+compiled into the release 2.20.0 library and preloaded: =dev= (source
+before the repair, engine commit
+=e6438de431245d4597bbe44824d186f6a29795b9=), =own= (a draft that puts
+the calling thread on its own place and leaves it there) and =scoped=
+(the landed repair, engine commit
+=a25baa3f3b0823831ec4b681d0485666d2bde768=). Sums of medians in ms across
+three rounds:
+
+| Kernel | dev | own | scoped |
+|--------+-----+-----+--------|
+| nearest neighbours | 85.30, 50.34, 115.12 | 6.11, 10.84, 14.64 | 6.06, 7.01, 5.61 |
+| radial distribution | 870.25, 904.10, 930.89 | 756.98, 825.32, 801.73 | 758.93, 809.70, 811.23 |
+
+Calls in which the calling thread waited behind a thread of its own
+team, out of 1,210 in each round: 243, 193 and 306 with =dev=, none with
+=own=, and 2, 3 and 2 with =scoped=.
+
+The repair is on the engine's =develop= branch and is not in release
+2.20.4.
+
+* Files
+
+Beside this page the directory holds 104 files, listed in
+[[file:SHA256SUMS][SHA256SUMS]].
+Scratch paths are recorded as =$WORK= and home directories as =$HOME=.
+JSON files retain their original bytes.
+
+- [[file:69832/][69832/]], [[file:70441/][70441/]],
+  [[file:71027/][71027/]], [[file:71168/][71168/]]: the four attempts by
+  Slurm job id, holding run reports
+  ={off,v060,latest,v2200}_t{1,8}_rN.json=, =core_use.jsonl= (written by
+  =core_use.py=), =run_eight_threads.sbatch=, thread places
+  =places*.txt= and job logs =run-JOB.out=.
+- [[file:builds/v2.19.1/][builds/v2.19.1/]],
+  [[file:builds/v2.20.0/][builds/v2.20.0/]]: =provenance.txt=, linkage
+  checks =eb_check_*.txt= and arithmetic tests =test_ozaki_*.txt= (Slurm
+  job 69327).
+- [[file:threads/][threads/]]: [[file:threads/waits.cpp][waits.cpp]],
+  two job scripts, [[file:threads/71073/][71073/]] (per-thread wait
+  measurement) and [[file:threads/71169/][71169/]] (repair timings).
+
+* Recomputing the tables
+
+From the root of the repository:
+
+#+begin_src sh
+data=results/reference/zen5-rgsafemath-eight-threads
+(cd "$data" && sha256sum --check --quiet SHA256SUMS)
+jq -n -r -f scripts/thread_sums.jq "$data"/70441/*_t{1,8}_r*.json | column -t
+jq -n -r -f scripts/thread_waits.jq "$data"/70441/{off,v060,latest}_t{1,8}_r1.json | column -t
+jq -r '[.run, 100 * .others / (.wall * 2 * (.cpus | length))] | @tsv' "$data"/70441/core_use.jsonl
+grep -a ' call [0-9]' "$data"/threads/71073/bound.txt | grep -a -c '\[caller [^]]*behind [^]]*team'
+#+end_src
+
+The fourth command prints for each run the percentage of its cores' time
+that other tasks used. The last one counts the calls in which the
+calling thread waited behind a thread of its own team.
