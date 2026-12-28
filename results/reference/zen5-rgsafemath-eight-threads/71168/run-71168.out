@@ -1,0 +1,86 @@
+Module for EESSI/2026.06 loaded successfully
+-- Using /tmp/$USER as a temporary working directory for installations, you can
+override this by setting the environment variable WORKING_DIR and reloading the
+module (e.g., /dev/shm is a common option) 
+Configuring for use of EESSI_USER_INSTALL under $HOME/eessi
+-- To create installations for EESSI, you _must_ have write permissions to
+$HOME/eessi/versions/2026.06/software/linux/x86_64/amd/zen5 
+-- You may wish to configure a sources directory for EasyBuild (for example,
+via setting the environment variable EASYBUILD_SOURCEPATH) to allow you to
+reuse existing sources for packages. 
+eb-local: the build environment does not wrap clang clang++ ld.lld;
+  RPATH wrappers for it come first ($HOME/.cache/eb-local/rpath-205a5102685b9a80), so what it links has run paths.
+=== MACHINE ===
+AMD Ryzen 9 9950X 16-Core Processor
+7.0.13-arch1-1-rg
+hardware threads of the job: 0-11,16-27
+governor: powersave
+=== PLACES, eight threads, not timed ===
+latest: 01c7e07c32a9717bc91716c5d6d2837598ad66cf fix(coverage): filter non-conditional branches and keep debug line records consistent
+  _OPENMP = '201511'
+  [host] OMP_DYNAMIC = 'FALSE'
+  [host] OMP_NUM_THREADS = '8'
+  [host] OMP_PROC_BIND = 'CLOSE'
+  [host] OMP_PLACES = '{0},{1},{2},{3},{4},{5},{6},{7}'
+  [host] OMP_WAIT_POLICY = 'PASSIVE'
+      1 thread 0 of 8 on cpu 0
+      1 thread 1 of 8 on cpu 1
+      1 thread 2 of 8 on cpu 2
+      1 thread 3 of 8 on cpu 3
+      1 thread 4 of 8 on cpu 4
+      1 thread 5 of 8 on cpu 5
+      1 thread 6 of 8 on cpu 6
+      1 thread 7 of 8 on cpu 7
+{"run": "places_latest_default", "start_utc": "2026-12-27T06:30:06Z", "cpus": [0, 1, 2, 3, 4, 5, 6, 7], "load": ["21.72", "24.11", "22.59"], "threads": 16, "wall": 40.08, "own": 120.926, "others": 349.004, "waited": 10.182557, "quiet": false, "status": 0}
+  _OPENMP = '201511'
+  [host] OMP_DYNAMIC = 'FALSE'
+  [host] OMP_NUM_THREADS = '8'
+  [host] OMP_PROC_BIND = 'CLOSE'
+  [host] OMP_PLACES = '{0},{1},{2},{3},{4},{5},{6},{7}'
+  [host] OMP_WAIT_POLICY = 'PASSIVE'
+      1 thread 0 of 8 on cpu 0
+      1 thread 1 of 8 on cpu 1
+      1 thread 2 of 8 on cpu 2
+      1 thread 3 of 8 on cpu 3
+      1 thread 4 of 8 on cpu 4
+      1 thread 5 of 8 on cpu 5
+      1 thread 6 of 8 on cpu 6
+      1 thread 7 of 8 on cpu 7
+{"run": "places_latest_passive", "start_utc": "2026-12-27T06:30:46Z", "cpus": [0, 1, 2, 3, 4, 5, 6, 7], "load": ["27.11", "25.22", "23.03"], "threads": 16, "wall": 24.447, "own": 28.809, "others": 232.651, "waited": 0.497162, "quiet": false, "status": 0}
+v2200: 4c74ea39a0f553445a019fa79515c2ea91ab296c chore(version): v2.20.0
+  _OPENMP = '201511'
+  [host] OMP_DYNAMIC = 'FALSE'
+  [host] OMP_NUM_THREADS = '8'
+  [host] OMP_PROC_BIND = 'CLOSE'
+  [host] OMP_PLACES = '{0},{1},{2},{3},{4},{5},{6},{7}'
+  [host] OMP_WAIT_POLICY = 'PASSIVE'
+      1 thread 0 of 8 on cpu 0
+      1 thread 1 of 8 on cpu 1
+      1 thread 2 of 8 on cpu 2
+      1 thread 3 of 8 on cpu 3
+      1 thread 4 of 8 on cpu 4
+      1 thread 5 of 8 on cpu 5
+      1 thread 6 of 8 on cpu 6
+      1 thread 7 of 8 on cpu 7
+{"run": "places_v2200_default", "start_utc": "2026-12-27T06:31:11Z", "cpus": [0, 1, 2, 3, 4, 5, 6, 7], "load": ["25.83", "25.07", "23.04"], "threads": 16, "wall": 29.061, "own": 98.579, "others": 232.001, "waited": 4.997721, "quiet": false, "status": 0}
+  _OPENMP = '201511'
+  [host] OMP_DYNAMIC = 'FALSE'
+  [host] OMP_NUM_THREADS = '8'
+  [host] OMP_PROC_BIND = 'CLOSE'
+  [host] OMP_PLACES = '{0},{1},{2},{3},{4},{5},{6},{7}'
+  [host] OMP_WAIT_POLICY = 'PASSIVE'
+      1 thread 0 of 8 on cpu 0
+      1 thread 1 of 8 on cpu 1
+      1 thread 2 of 8 on cpu 2
+      1 thread 3 of 8 on cpu 3
+      1 thread 4 of 8 on cpu 4
+      1 thread 5 of 8 on cpu 5
+      1 thread 6 of 8 on cpu 6
+      1 thread 7 of 8 on cpu 7
+{"run": "places_v2200_passive", "start_utc": "2026-12-27T06:31:40Z", "cpus": [0, 1, 2, 3, 4, 5, 6, 7], "load": ["27.04", "25.47", "23.24"], "threads": 16, "wall": 18.032, "own": 22.474, "others": 138.926, "waited": 0.313998, "quiet": false, "status": 0}
+=== RUNS ===
+{"run": "off_t1_r1", "start_utc": "2026-12-27T06:33:57Z", "cpus": [11], "load": ["22.00", "23.82", "22.91"], "wall": 34.591, "own": 34.347, "others": 2.563, "waited": 0.00861, "quiet": false, "status": 0}
+{"run": "v060_t1_r1", "start_utc": "2026-12-27T06:35:51Z", "cpus": [3], "load": ["16.57", "21.39", "22.14"], "wall": 16.062, "own": 15.945, "others": 1.355, "waited": 0.013047, "quiet": false, "status": 0}
+{"run": "latest_t1_r1", "start_utc": "2026-12-27T06:36:08Z", "cpus": [11], "load": ["14.88", "20.78", "21.93"], "wall": 16.535, "own": 15.902, "others": 1.278, "waited": 0.008079, "quiet": false, "status": 0}
+{"run": "v2200_t1_r1", "start_utc": "2026-12-27T06:36:49Z", "cpus": [8], "load": ["13.06", "19.46", "21.42"], "wall": 16.004, "own": 15.905, "others": 0.395, "waited": 0.007912, "quiet": true, "status": 0}
+the time is over, 31 runs are left: [('off', 8), ('v060', 8), ('latest', 8), ('v2200', 8), ('v2200', 1), ('latest', 1), ('v060', 1), ('off', 1), ('v2200', 8), ('latest', 8), ('v060', 8), ('off', 8), ('off', 1), ('v060', 1), ('latest', 1), ('v2200', 1), ('off', 8), ('v060', 8), ('latest', 8), ('v2200', 8), ('v2200', 1), ('latest', 1), ('v060', 1), ('off', 1), ('v2200', 8), ('latest', 8), ('v060', 8), ('off', 8), ('off', 1), ('v060', 1), ('latest', 1)]

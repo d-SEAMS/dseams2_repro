@@ -1,0 +1,19 @@
+Module for EESSI/2026.06 loaded successfully
+-- Using /tmp/$USER as a temporary working directory for installations, you can
+override this by setting the environment variable WORKING_DIR and reloading the
+module (e.g., /dev/shm is a common option) 
+Configuring for use of EESSI_USER_INSTALL under $HOME/eessi
+-- To create installations for EESSI, you _must_ have write permissions to
+$HOME/eessi/versions/2026.06/software/linux/x86_64/amd/zen5 
+-- You may wish to configure a sources directory for EasyBuild (for example,
+via setting the environment variable EASYBUILD_SOURCEPATH) to allow you to
+reuse existing sources for packages. 
+eb-local: the build environment does not wrap clang clang++ ld.lld;
+  RPATH wrappers for it come first ($HOME/.cache/eb-local/rpath-205a5102685b9a80), so what it links has run paths.
+=== MACHINE ===
+AMD Ryzen 9 9950X 16-Core Processor
+7.0.13-arch1-1-rg
+hardware threads of the job: 0,5,7-16,20-31
+governor: powersave
+=== PLACES, eight threads, not timed ===
+latest: 01c7e07c32a9717bc91716c5d6d2837598ad66cf fix(coverage): filter non-conditional branches and keep debug line records consistent

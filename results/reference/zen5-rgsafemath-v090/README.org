@@ -60,13 +60,18 @@ CHILL+ call on a frame of four atoms took 0.0046 ms in the first
 control run, and 6.000 ms in both runs with 0.9.0 and one run with
 0.6.0. All 32 medians of this kind for CHILL+ FP64 lie within
 0.01 ms of 4, 5, 6 or 7 ms. Whole milliseconds are ticks of the
-scheduler, so a thread of the team was waiting for a core. The
-record does not show what occupied it.
+scheduler, so a thread of the team was waiting for a processor.
+The [[file:../zen5-rgsafemath-eight-threads/README.org][eight-thread record]]
+measures it per thread for release 2.20.0: the calling thread of
+a bound team can run on the processor of another thread of its
+team, and the two take turns in slices of about 3 ms. Releases up
+to 2.20.4 have that code. The runs here have no account per
+thread, so the share of these waits in them is not known.
 
 CHILL+ in 2.19.0 runs the harmonics and the products of a frame
 with fewer than 16,384 atoms on one thread, and the largest frame
 here has 4,352. Each call still starts the team to count the
-labels, and there it can wait. From 2.19.1 on, CHILL+ does not
+labels, and there it can wait. Releases 2.19.1 to 2.20.4 do not
 start the team for such frames.
 
 In the next table a trajectory has waited in a run when its median

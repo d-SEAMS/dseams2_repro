@@ -1,0 +1,4 @@
+{"run": "off_t1_r1", "start_utc": "2026-12-27T06:33:57Z", "cpus": [11], "load": ["22.00", "23.82", "22.91"], "wall": 34.591, "own": 34.347, "others": 2.563, "waited": 0.00861, "quiet": false, "status": 0}
+{"run": "v060_t1_r1", "start_utc": "2026-12-27T06:35:51Z", "cpus": [3], "load": ["16.57", "21.39", "22.14"], "wall": 16.062, "own": 15.945, "others": 1.355, "waited": 0.013047, "quiet": false, "status": 0}
+{"run": "latest_t1_r1", "start_utc": "2026-12-27T06:36:08Z", "cpus": [11], "load": ["14.88", "20.78", "21.93"], "wall": 16.535, "own": 15.902, "others": 1.278, "waited": 0.008079, "quiet": false, "status": 0}
+{"run": "v2200_t1_r1", "start_utc": "2026-12-27T06:36:49Z", "cpus": [8], "load": ["13.06", "19.46", "21.42"], "wall": 16.004, "own": 15.905, "others": 0.395, "waited": 0.007912, "quiet": true, "status": 0}
