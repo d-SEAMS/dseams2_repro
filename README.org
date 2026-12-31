@@ -60,6 +60,9 @@ under =profiles/=, results, and an archive tarball for deposition.
   =results/reference/voronoi-profile-c4711fb6/=.
   The earlier six-round table for =f48a9f90= stays under
   =results/reference/voronoi-h2h-v10/=.
+  The radical and ordinary cells of =cd34d8a8= beside Voro++ 0.4.6, with
+  the agreement, the times and a script that repeats the run, sit under
+  =results/reference/voronoi-radical-cd34d8a8/=.
 - GenIce specificity comes from rule =genice_atlas= (script
   =scripts/genice_atlas.py=). Ice I, dense polymorphs, empty hydrate
   frameworks, porous ices and continuous random networks take labels at

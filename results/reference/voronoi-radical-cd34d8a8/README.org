@@ -1,0 +1,164 @@
+#+TITLE: Radical and ordinary Voronoi cells beside Voro++
+#+FILETAGS: :dseams:voronoi:benchmarks:
+#+DATE: 2026-12-30
+#+DESCRIPTION: Agreement and timing of Voronoi cells beside Voro++.
+
+* What this record shows
+
+All 70 checks of d-SEAMS against Voro++ 0.4.6 pass within 1e-10 cubic
+angstrom in volume and 1e-10 square angstrom in surface and face area.
+On one thread, the least time of Voro++ divided by that of d-SEAMS is
+1.04 to 1.59 for radical cells and 1.42 to 1.92 for ordinary cells on
+periodic frames, and 1.61 to 1.87 for radical cells and 0.89 to 1.63 for
+ordinary cells of layers under vacuum. Voro++ takes less time in one
+row: ordinary cells of a 300-site layer under vacuum (0.89). For radical
+cells on two and four threads against Voro++ on one, the ratios are 2.36
+to 4.38.
+
+* Machine, builds and protocol
+
+The commit lies on =develop= of =d-SEAMS/seams-core= after release
+2.20.4. Radical cells are not in 2.20.4 and come with the release after
+it. The 2026-12-30 run uses an AMD Ryzen 9 9950X (Zen 5, 16 cores, two
+hardware threads each), Linux 7.0.13 and the =powersave= governor. This
+library builds with conda-forge GCC 14.4.0 and Meson 1.12.1 (release,
+=-O3 -march=nocona -mtune=haswell=, no optional file readers). Its
+kernels choose their instruction set at run time. Voro++ 0.4.6 is the
+conda-forge package. =seams_voro_compare= builds from
+=bench/voro_compare.cpp= (=bench/README.md= describes its options).
+
+The job holds four scheduler-chosen hardware threads that can share
+cores while other jobs run on the machine. Within each row, both
+libraries take turns across one uncounted round and seven timed rounds.
+Least times are compared, and medians in =output.txt= show how much
+times vary. Each timed call builds its search grid and writes volumes,
+surfaces, neighbours, areas and corners into flat arrays. Voro++ gives
+no image shifts, so the image shifts this library writes are extra work.
+
+Both trajectory files are in the engine checkout. =brine= is
+=input/traj/nacl_front.lammpstrj= (ice front in brine, 873 sites), read
+as it is and repeated 2, 3 and 5 times along each box vector (6,984,
+23,571 and 109,125 sites), with radii 1.40, 0, 1.81 and 1.02 A by atom
+type (no atom of type 2). =clathrate= is a 7,168-site clathrate hydrate
+(=input/traj/clathrate-thf.lammpstrj=) with radii 1.52, 1.20, 2.00,
+1.52 and 2.00 A. =random= puts random sites in a cube at one site per
+cubic angstrom, and =layer= puts random sites of the same density in a
+10 A slab with 30 A of vacuum above it. Both draw radii from 0 to 0.5 A.
+=radical, equal radii= sets every radius to 1 A, giving ordinary cells
+cut by the radical search.
+
+* Agreement with Voro++
+
+An ordinary cell holds the points nearest to its site. A radical cell
+(power diagram, Laguerre cell) weighs each site with a radius: the face
+between two sites lies where squared distance to each site minus its
+squared radius is equal. A small site between large ones can have no
+cell, counted under =Empty=. The =random= row for radical cells with
+818 empty cells out of 2,000 sites uses an upper radius limit of 1.5 A.
+
+The check compares the volume and surface of every cell and the area of
+every face, and fails above 1e-10 cubic or square angstrom. All 70 rows
+pass, with equal face counts and empty-cell counts on both sides in
+every row. Largest differences over all rows are 6.8e-13 cubic angstrom
+in volume, 4.5e-13 square angstrom in surface and 1.2e-12 square
+angstrom in face area. Built-in random boxes (orthorhombic, tilted,
+tilted the other way, thin, thin and tilted, three sites, a layer, a
+tilted layer and one with a single kind of site) pass on one thread and
+on four. The largest differences come from those built-in layers, which
+the table leaves out. Columns =Volume=, =Surface= and =Face= list the
+largest differences of a row in cubic or square angstrom.
+
+| Frame     | Sites | Cells                | Empty | Faces   | Volume  | Surface | Face    |
+|-----------+-------+----------------------+-------+---------+---------+---------+---------|
+| brine     |   873 | radical              |     0 |  15,204 | 9.9e-14 | 1.1e-13 | 4.2e-14 |
+| brine     |   873 | ordinary             |     0 |  15,226 | 8.2e-14 | 8.5e-14 | 3.6e-14 |
+| clathrate | 7,168 | radical              |     0 | 105,760 | 1.3e-13 | 2.3e-13 | 2.0e-13 |
+| clathrate | 7,168 | ordinary             |     0 | 101,408 | 5.9e-14 | 1.3e-13 | 9.6e-14 |
+| brine     |   873 | radical, equal radii |     0 |  15,226 | 9.9e-14 | 9.9e-14 | 4.4e-14 |
+| random    | 2,000 | radical              |     3 |  30,836 | 4.0e-15 | 1.6e-14 | 1.5e-14 |
+| random    | 2,000 | radical              |   818 |  16,460 | 8.0e-15 | 2.8e-14 | 1.2e-14 |
+| random    | 2,000 | ordinary             |     0 |  31,140 | 3.1e-15 | 1.2e-14 | 1.0e-14 |
+| layer     | 2,000 | radical              |     3 |  30,604 | 8.5e-14 | 1.1e-13 | 5.5e-13 |
+| layer     | 2,000 | ordinary             |     0 |  30,874 | 3.6e-13 | 2.0e-13 | 2.3e-13 |
+| brine     | 6,984 | radical              |     0 | 121,632 | 2.4e-13 | 2.1e-13 | 1.2e-13 |
+| brine     | 6,984 | ordinary             |     0 | 121,808 | 1.3e-13 | 1.3e-13 | 7.6e-14 |
+
+* Times on one thread
+
+Times are least times in microseconds per site. =Ratio= is Voro++ over
+this library, so above 1 this library takes less time. On radical cells
+of 100,000 random sites, the two libraries are almost equal (1.04).
+
+| Frame     | Sites   | Cells                | This library | Voro++ | Ratio |
+|-----------+---------+----------------------+--------------+--------+-------|
+| brine     |     873 | radical              |         9.27 |  12.38 |  1.34 |
+| brine     |     873 | radical, equal radii |         9.02 |  12.49 |  1.38 |
+| brine     |     873 | ordinary             |         6.53 |  12.56 |  1.92 |
+| brine     |   6,984 | radical              |         9.45 |  12.70 |  1.34 |
+| brine     |   6,984 | radical, equal radii |         9.71 |  12.68 |  1.31 |
+| brine     |   6,984 | ordinary             |         6.78 |  12.62 |  1.86 |
+| brine     |  23,571 | radical              |        10.87 |  14.65 |  1.35 |
+| brine     |  23,571 | radical, equal radii |        11.33 |  14.99 |  1.32 |
+| brine     |  23,571 | ordinary             |         7.91 |  14.61 |  1.85 |
+| brine     | 109,125 | radical              |        10.40 |  15.18 |  1.46 |
+| brine     | 109,125 | radical, equal radii |        10.46 |  15.27 |  1.46 |
+| brine     | 109,125 | ordinary             |         7.77 |  14.66 |  1.89 |
+| clathrate |   7,168 | radical              |        18.95 |  30.17 |  1.59 |
+| clathrate |   7,168 | radical, equal radii |        15.47 |  24.66 |  1.59 |
+| clathrate |   7,168 | ordinary             |        12.81 |  23.77 |  1.86 |
+| random    |   1,000 | radical              |        11.13 |  13.46 |  1.21 |
+| random    |   1,000 | ordinary             |         8.55 |  13.68 |  1.60 |
+| random    |  10,000 | radical              |        12.47 |  14.08 |  1.13 |
+| random    |  10,000 | ordinary             |         9.86 |  14.43 |  1.46 |
+| random    | 100,000 | radical              |        15.01 |  15.68 |  1.04 |
+| random    | 100,000 | ordinary             |        10.75 |  15.25 |  1.42 |
+
+On layers under vacuum, Voro++ takes less time on ordinary cells of the
+300-site layer (0.89). Ordinary cells of a layer take longer than
+radical cells in this library (23.39 against 13.09 microseconds per
+site at 300 sites), because the two kinds of cells have searches of
+their own and the radical search skips empty space.
+
+| Frame | Sites  | Cells    | This library | Voro++ | Ratio |
+|-------+--------+----------+--------------+--------+-------|
+| layer |    300 | radical  |        13.09 |  21.11 |  1.61 |
+| layer |    300 | ordinary |        23.39 |  20.93 |  0.89 |
+| layer |  1,000 | radical  |        12.81 |  22.36 |  1.74 |
+| layer |  1,000 | ordinary |        14.99 |  22.46 |  1.50 |
+| layer |  3,000 | radical  |        13.96 |  24.87 |  1.78 |
+| layer |  3,000 | ordinary |        14.95 |  24.38 |  1.63 |
+| layer | 10,000 | radical  |        14.11 |  26.34 |  1.87 |
+| layer | 10,000 | ordinary |        18.38 |  26.34 |  1.43 |
+
+* Times on two and four threads
+
+The rows hold radical cells. This library uses two and four threads,
+and Voro++ 0.4.6 runs on one thread in all rows. Times are least times
+in microseconds per site.
+
+| Frame     | Sites   | Threads | This library | Voro++ on one thread | Ratio |
+|-----------+---------+---------+--------------+----------------------+-------|
+| brine     |   6,984 |       2 |         5.07 |                12.98 |  2.56 |
+| brine     | 109,125 |       2 |         6.42 |                15.15 |  2.36 |
+| clathrate |   7,168 |       2 |        10.23 |                30.70 |  3.00 |
+| brine     |   6,984 |       4 |         3.23 |                14.18 |  4.38 |
+| brine     | 109,125 |       4 |         4.18 |                16.04 |  3.84 |
+| clathrate |   7,168 |       4 |         6.58 |                27.21 |  4.13 |
+
+A comparison of ordinary cells with freud and OVITO is in
+=../voronoi-h2h-5f4250dc/= (an earlier commit and other frames).
+
+* Files
+
+Directory =results/reference/voronoi-radical-cd34d8a8/=:
+- =ENGINE_HEAD=: =cd34d8a8788f0f91cccc47870eff5055ef7849a8= (commit).
+- =ENGINE_TREE=: =d3d4011cd77803504897032e0eb9adfcbe3c73cd= (tree).
+- =output.txt=: raw output of the run. Every number comes from it.
+- =run.sh=: script that repeats the run.
+- =SHA256SUMS=: checksums of the four files above.
+
+* Repeating the run
+
+Clone =https://github.com/d-SEAMS/seams-core=, check out the commit in
+=ENGINE_HEAD=, run =pixi install=, which brings the compiler, Meson and
+Voro++, then run =bash run.sh CHECKOUT > output.txt=.
