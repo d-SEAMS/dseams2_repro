@@ -838,3 +838,6 @@ rule aggregate:
         results=R,
     shell:
         "python scripts/aggregate.py {params.results} > {output}"
+
+
+include: "voronoi_h2h.smk"

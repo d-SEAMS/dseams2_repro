@@ -10,6 +10,44 @@ by [towncrier](https://towncrier.readthedocs.io/).
 
 <!-- towncrier release notes start -->
 
+## [2.13.0] - 2026-12-30
+
+### Added
+
+- Radical and ordinary Voronoi cells of d-SEAMS beside Voro++ 0.4.6 have a record
+  under `results/reference/voronoi-radical-cd34d8a8/`: the agreement in 70 rows,
+  the times on one, two and four threads, and a script that repeats the run.
+- The Voronoi campaign pins landing tip `5102c25c`.
+  That tip opens the Open Visualization Tool libraries by absolute path.
+  The asv rule names the checked-out commit.
+  A profile samples `seams_voronoi_find` on water_320, the monolayer and
+  dump_bcc.
+  Per-frame logs stay out of git.
+- The eight-thread runs of releases 2.19.1 and 2.20.0 on Zen 5 have a record
+  under `results/reference/zen5-rgsafemath-eight-threads/`, with core-use
+  accounting, per-thread measurements showing what the calls waited for, and
+  timings of the repair. `scripts/thread_sums.jq` adds up the times across the
+  trajectories.
+- The paired `rgsafemath` run on an Intel Xeon Gold 6248R has a record under
+  `results/reference/elja-xeon-gold-2004653-rgsafemath/`: machine, toolchain,
+  sources, thread binding, job script and both repeats of every timing.
+- The paper times Voronoi volumes for the folded seams-core tip.
+  The Open Visualization Tool arm loads Qt from the pixi prefix.
+  Seams and freud leave the library path unset.
+- The six-round Voronoi campaign and the profile of seams-core `5f4250dc`
+  are recorded under `results/reference/voronoi-h2h-5f4250dc/` and
+  `results/reference/voronoi-profile-5f4250dc/`.
+- The three-arm `rgsafemath` run on the Intel Xeon 6767P (Granite Rapids) has a
+  record under `results/reference/liza-graniterapids-280440-rgsafemath/`: machine,
+  toolchain, job script, tables and stress rows.
+
+### Fixed
+
+- The Voronoi campaign fetches its base arm before the vendored series.
+- The ice Ih medians in the six-round Voronoi table for seams-core `5f4250dc` now keep six significant digits.
+- The six-round Voronoi table for seams-core `5f4250dc` now records the Freud and weight medians, and the previous-tip water volume median is `1.31577`.
+
+
 ## [2.12.0] - 2026-12-22
 
 ### Fixed

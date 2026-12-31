@@ -1,0 +1,85 @@
+  rdf agi_water_tiny.lammpstrj call 7 1.02 ms (least 0.04) [team7 cpu 28 ran 0.02 waited 1.15 behind ]
+  rdf agi_water_tiny.lammpstrj call 8 1.83 ms (least 0.04) [team7 cpu 28 ran 0.02 waited 1.80 behind ]
+  knn4 bcc-real-30.fixture.lammpstrj call 1 0.97 ms (least 0.15) [team7 cpu 28 ran 0.02 waited 0.89 behind ]
+  rdf bcc-real-30.fixture.lammpstrj call 0 369.68 ms (least 300.71)
+  rdf bcc-real-30.fixture.lammpstrj call 1 390.07 ms (least 300.71) [team2 cpu 29 ran 0.01 waited 0.51 behind pool]
+  rdf bcc-real-30.fixture.lammpstrj call 3 337.36 ms (least 300.71) [team3 cpu 14 ran 0.01 waited 0.56 behind caller]
+  rdf bcc-real-30.fixture.lammpstrj call 4 358.66 ms (least 300.71)
+  rdf bcc-real-30.fixture.lammpstrj call 5 365.66 ms (least 300.71)
+  rdf bcc-real-30.fixture.lammpstrj call 6 311.97 ms (least 300.71) [team5 cpu 20 ran 0.02 waited 2.41 behind caller]
+  rdf bcc-real-30.fixture.lammpstrj call 7 355.97 ms (least 300.71) [team5 cpu 20 ran 0.02 waited 2.21 behind caller]
+  rdf bcc-real-30.fixture.lammpstrj call 8 390.49 ms (least 300.71)
+  rdf bcc-real-30.fixture.lammpstrj call 9 309.74 ms (least 300.71)
+  rdf bcc-real-30.fixture.lammpstrj call 10 397.93 ms (least 300.71) [team2 cpu 29 ran 0.02 waited 0.70 behind ] [pool cpu 13 ran 391.62 waited 0.62 behind ]
+  rdf clathrate-thf.lammpstrj call 0 20.66 ms (least 13.73) [pool cpu 20 ran 4.90 waited 6.45 behind pool+team] [pool cpu 20 ran 2.14 waited 9.21 behind pool+team] [pool cpu 20 ran 3.85 waited 7.48 behind pool+team] [pool cpu 20 ran 0.05 waited 11.28 behind pool+team] [pool cpu 20 ran 0.05 waited 11.27 behind pool+team] [pool cpu 20 ran 0.05 waited 11.26 behind pool+team] [pool cpu 20 ran 0.05 waited 11.27 behind pool+team]
+  rdf clathrate-thf.lammpstrj call 1 19.95 ms (least 13.73) [pool cpu 13 ran 4.96 waited 5.85 behind team] [pool cpu 20 ran 2.18 waited 6.61 behind pool+team] [pool cpu 13 ran 0.07 waited 10.68 behind pool+team] [pool cpu 10 ran 0.32 waited 7.51 behind caller] [pool cpu 20 ran 3.89 waited 4.82 behind pool+team] [pool cpu 13 ran 0.08 waited 10.68 behind pool+team] [pool cpu 13 ran 0.07 waited 10.68 behind pool+team]
+  rdf clathrate-thf.lammpstrj call 4 15.01 ms (least 13.73) [pool cpu 20 ran 0.11 waited 4.75 behind pool+team] [pool cpu 20 ran 0.10 waited 4.76 behind pool+team]
+  rdf clathrate-thf.lammpstrj call 6 16.71 ms (least 13.73) [pool cpu 29 ran 3.54 waited 0.81 behind team] [pool cpu 14 ran 3.18 waited 1.24 behind team] [pool cpu 30 ran 3.11 waited 0.93 behind team] [pool cpu 10 ran 2.58 waited 0.72 behind caller] [pool cpu 29 ran 0.15 waited 2.85 behind pool+team]
+  rdf clathrate-thf.lammpstrj call 8 14.73 ms (least 13.73) [pool cpu 27 ran 0.25 waited 3.64 behind pool+team]
+  rdf clathrate-thf.lammpstrj call 9 17.84 ms (least 13.73) [team5 cpu 20 ran 0.45 waited 0.54 behind caller] [pool cpu 28 ran 0.30 waited 3.46 behind ] [pool cpu 10 ran 0.29 waited 3.44 behind ]
+  rdf cubic-real-7.fixture.lammpstrj call 0 9.80 ms (least 7.87) [pool cpu 13 ran 0.05 waited 2.89 behind pool+team] [pool cpu 29 ran 0.14 waited 2.68 behind ]
+  rdf cubic-real-7.fixture.lammpstrj call 1 9.79 ms (least 7.87) [pool cpu 27 ran 0.27 waited 1.64 behind ] [pool cpu 27 ran 0.12 waited 1.69 behind ]
+  rdf cubic-real-7.fixture.lammpstrj call 5 9.76 ms (least 7.87) [pool cpu 28 ran 0.22 waited 1.62 behind pool]
+  rdf cubic-real-7.fixture.lammpstrj call 6 8.96 ms (least 7.87) [pool cpu 27 ran 0.16 waited 1.59 behind pool]
+  rdf cubic-real-7.fixture.lammpstrj call 7 9.06 ms (least 7.87) [pool cpu 14 ran 0.16 waited 1.55 behind ] [pool cpu 27 ran 0.11 waited 1.61 behind pool]
+  rdf cubic-real-7.fixture.lammpstrj call 9 9.22 ms (least 7.87) [pool cpu 28 ran 0.13 waited 1.59 behind pool]
+  rdf cubic-real-7.fixture.lammpstrj call 10 9.39 ms (least 7.87) [pool cpu 28 ran 0.15 waited 1.68 behind pool] [pool cpu 14 ran 0.16 waited 1.63 behind ]
+  rdf dump-bcc.lammpstrj call 0 340.68 ms (least 295.56)
+  rdf dump-bcc.lammpstrj call 1 408.23 ms (least 295.56)
+  rdf dump-bcc.lammpstrj call 2 319.32 ms (least 295.56)
+  rdf dump-bcc.lammpstrj call 3 342.52 ms (least 295.56)
+  rdf dump-bcc.lammpstrj call 4 406.12 ms (least 295.56)
+  rdf dump-bcc.lammpstrj call 5 344.12 ms (least 295.56)
+  rdf dump-bcc.lammpstrj call 6 313.63 ms (least 295.56) [team4 cpu 30 ran 0.03 waited 0.53 behind ] [team6 cpu 27 ran 0.02 waited 1.08 behind caller]
+  rdf dump-bcc.lammpstrj call 7 381.97 ms (least 295.56) [team4 cpu 30 ran 0.05 waited 2.12 behind ]
+  rdf dump-bcc.lammpstrj call 8 364.79 ms (least 295.56)
+  rdf dump-bcc.lammpstrj call 10 353.26 ms (least 295.56) [team5 cpu 20 ran 0.04 waited 2.63 behind caller]
+  q3_q12 dump-l.lammpstrj call 0 2.08 ms (least 0.17) [team1 cpu 13 ran 0.10 waited 1.50 behind ]
+  q3_q12 dump-l.lammpstrj call 2 4.30 ms (least 0.17) [team1 cpu 13 ran 0.10 waited 2.09 behind ] [team2 cpu 29 ran 0.11 waited 1.98 behind ]
+  q3_q12 dump-l.lammpstrj call 3 6.67 ms (least 0.17) [team1 cpu 13 ran 0.12 waited 3.69 behind ] [team2 cpu 29 ran 0.11 waited 2.65 behind ]
+  q3_q12 dump-l.lammpstrj call 5 3.60 ms (least 0.17) [team1 cpu 13 ran 0.12 waited 1.21 behind ] [team2 cpu 29 ran 0.12 waited 1.97 behind ]
+  q3_q12 dump-l.lammpstrj call 6 4.57 ms (least 0.17) [team1 cpu 13 ran 0.09 waited 1.98 behind ] [team2 cpu 29 ran 0.11 waited 2.37 behind ]
+  rdf dump-l.lammpstrj call 0 62.31 ms (least 43.86)
+  rdf dump-l.lammpstrj call 1 54.37 ms (least 43.86)
+  rdf dump-l.lammpstrj call 2 66.67 ms (least 43.86)
+  rdf dump-l.lammpstrj call 3 54.57 ms (least 43.86)
+  rdf dump-l.lammpstrj call 4 55.06 ms (least 43.86)
+  rdf dump-l.lammpstrj call 5 51.83 ms (least 43.86)
+  rdf dump-l.lammpstrj call 6 49.43 ms (least 43.86)
+  rdf dump-l.lammpstrj call 7 48.41 ms (least 43.86)
+  rdf dump-l.lammpstrj call 8 49.35 ms (least 43.86)
+  rdf dump-l.lammpstrj call 10 54.20 ms (least 43.86) [team5 cpu 20 ran 0.03 waited 2.08 behind caller]
+  rdf liquid-real-30.fixture.lammpstrj call 1 42.14 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 2 42.97 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 3 44.97 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 4 46.52 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 5 68.55 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 6 64.62 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 7 54.54 ms (least 41.16) [team5 cpu 20 ran 0.04 waited 0.98 behind caller]
+  rdf liquid-real-30.fixture.lammpstrj call 8 57.24 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 9 60.53 ms (least 41.16)
+  rdf liquid-real-30.fixture.lammpstrj call 10 61.27 ms (least 41.16)
+  rdf mW_cubic.lammpstrj call 0 11.17 ms (least 8.86) [pool cpu 27 ran 0.20 waited 2.10 behind ] [pool cpu 28 ran 0.09 waited 4.04 behind pool]
+  rdf mW_cubic.lammpstrj call 1 10.08 ms (least 8.86) [pool cpu 29 ran 0.26 waited 1.89 behind team] [pool cpu 10 ran 0.20 waited 2.03 behind caller]
+  rdf mW_cubic.lammpstrj call 2 10.03 ms (least 8.86) [pool cpu 27 ran 0.28 waited 2.10 behind pool]
+  rdf mW_cubic.lammpstrj call 3 10.25 ms (least 8.86) [caller cpu 29 ran 5.92 waited 0.58 behind team] [pool cpu 27 ran 0.31 waited 2.17 behind pool]
+  rdf mW_cubic.lammpstrj call 4 9.96 ms (least 8.86) [pool cpu 29 ran 0.33 waited 2.01 behind team]
+  rdf mW_cubic.lammpstrj call 5 9.62 ms (least 8.86) [pool cpu 28 ran 0.20 waited 2.15 behind pool]
+  rdf mW_cubic.lammpstrj call 6 10.66 ms (least 8.86) [team5 cpu 20 ran 0.17 waited 0.80 behind caller] [pool cpu 30 ran 0.21 waited 2.03 behind team] [pool cpu 27 ran 0.17 waited 4.02 behind pool]
+  rdf mW_cubic.lammpstrj call 7 11.40 ms (least 8.86) [pool cpu 28 ran 0.14 waited 1.96 behind pool]
+  rdf mW_cubic.lammpstrj call 8 11.02 ms (least 8.86) [pool cpu 14 ran 0.26 waited 1.87 behind ]
+  rdf nucleation_f1.lammpstrj call 0 11.10 ms (least 8.34) [caller cpu 29 ran 7.51 waited 0.52 behind pool+team] [pool cpu 29 ran 0.09 waited 1.56 behind caller+pool+team]
+  rdf nucleation_f1.lammpstrj call 1 15.02 ms (least 8.34) [team5 cpu 20 ran 0.38 waited 5.64 behind ] [pool cpu 29 ran 0.23 waited 1.53 behind team] [pool cpu 14 ran 0.21 waited 1.53 behind team]
+  rdf nucleation_f1.lammpstrj call 2 12.10 ms (least 8.34) [team2 cpu 29 ran 0.33 waited 1.30 behind pool] [team5 cpu 20 ran 0.31 waited 1.88 behind ] [pool cpu 27 ran 0.22 waited 1.70 behind pool] [pool cpu 10 ran 0.20 waited 2.39 behind caller+pool]
+  rdf nucleation_f1.lammpstrj call 3 10.60 ms (least 8.34) [team5 cpu 20 ran 0.30 waited 2.49 behind ] [pool cpu 27 ran 0.21 waited 1.65 behind pool] [pool cpu 13 ran 0.08 waited 2.20 behind pool+team]
+  rdf nucleation_f1.lammpstrj call 4 10.00 ms (least 8.34) [pool cpu 27 ran 0.24 waited 1.49 behind pool] [pool cpu 10 ran 0.19 waited 2.38 behind caller+pool]
+  rdf nucleation_f1.lammpstrj call 6 9.06 ms (least 8.34) [team5 cpu 20 ran 0.28 waited 1.98 behind ] [pool cpu 27 ran 0.19 waited 1.56 behind pool]
+  rdf nucleation_f1.lammpstrj call 7 9.09 ms (least 8.34) [pool cpu 27 ran 0.20 waited 1.57 behind pool]
+  rdf nucleation_f1.lammpstrj call 8 9.26 ms (least 8.34) [pool cpu 27 ran 0.16 waited 1.49 behind pool]
+  rdf nucleation_f1.lammpstrj call 9 9.35 ms (least 8.34) [pool cpu 27 ran 0.11 waited 1.65 behind pool]
+  rdf nucleation_f1.lammpstrj call 10 9.45 ms (least 8.34) [pool cpu 28 ran 0.18 waited 1.46 behind pool]
+  rdf nucleation_three.lammpstrj call 6 10.10 ms (least 8.05) [pool cpu 27 ran 0.10 waited 1.73 behind pool]
+  rdf nucleation_three.lammpstrj call 7 9.96 ms (least 8.05) [pool cpu 27 ran 0.13 waited 1.84 behind pool]
+  rdf nucleation_three.lammpstrj call 8 10.07 ms (least 8.05) [pool cpu 14 ran 0.24 waited 1.47 behind ]
+  rdf nucleation_three.lammpstrj call 9 9.87 ms (least 8.05) [pool cpu 27 ran 0.12 waited 1.66 behind pool]
+  rdf nucleation_three.lammpstrj call 10 9.88 ms (least 8.05) [pool cpu 14 ran 0.22 waited 1.43 behind team] [pool cpu 10 ran 0.18 waited 1.51 behind caller]

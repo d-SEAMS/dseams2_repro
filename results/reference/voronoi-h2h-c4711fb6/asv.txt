@@ -1,0 +1,46 @@
+python3 -m asv --config asv.conf.json compare --machine host --factor 1.0 e38a9c46e72e1f1812efae1493265e03d9c62a6c c4711fb686d990dddb3901b57099110e54bb35de
+
+All benchmarks:
+
+| Change   | Before [e38a9c46] <fold/v10~109>   | After [c4711fb6] <fold/v10>   | Ratio   | Benchmark (Parameter)                                                |
+|----------|------------------------------------|-------------------------------|---------|----------------------------------------------------------------------|
+| -        | 71.6ms                             | 22.5ms                        | 0.31    | voronoi.FacetWeights.track_weights('traj/dump-240-square.lammpstrj') |
+| -        | 349ms                              | 167ms                         | 0.48    | voronoi.FacetWeights.track_weights('traj/dump-320.lammpstrj')        |
+| -        | 345ms                              | 167ms                         | 0.48    | voronoi.FacetWeights.track_weights('traj/dump-6-320-310.lammpstrj')  |
+| -        | 5.02ms                             | 3.41ms                        | 0.68    | voronoi.FacetWeights.track_weights('traj/dump-bcc.lammpstrj')        |
+| -        | 9.99ms                             | 5.26ms                        | 0.53    | voronoi.FacetWeights.track_weights('traj/dump-l.lammpstrj')          |
+| -        | 71.2ms                             | 20.4ms                        | 0.29    | voronoi.FacetWeights.track_weights('traj/exampleTraj.lammpstrj')     |
+| -        | 2.15ms                             | 1.07ms                        | 0.50    | voronoi.FacetWeights.track_weights('traj/ice1h.lammpstrj')           |
+| -        | 66.2ms                             | 33.3ms                        | 0.50    | voronoi.FacetWeights.track_weights('traj/mW_cubic.lammpstrj')        |
+| -        | 65.2ms                             | 36.7ms                        | 0.56    | voronoi.FacetWeights.track_weights('traj/nucleation.lammpstrj')      |
+| -        | 65.5ms                             | 37.6ms                        | 0.57    | voronoi.FacetWeights.track_weights('traj/nucleation_f1.lammpstrj')   |
+|          | 54.3±0.3ms                         | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/dump-240-square.lammpstrj')  |
+|          | 309±2ms                            | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/dump-320.lammpstrj')         |
+|          | 312±5ms                            | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/dump-6-320-310.lammpstrj')   |
+|          | 6.86±0.05ms                        | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/dump-bcc.lammpstrj')         |
+|          | 11.4±0.1ms                         | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/dump-l.lammpstrj')           |
+|          | 54.5±0.3ms                         | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/exampleTraj.lammpstrj')      |
+|          | 3.16±0.06ms                        | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/ice1h.lammpstrj')            |
+|          | 87.9±1ms                           | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/mW_cubic.lammpstrj')         |
+|          | 88.5±0.6ms                         | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/nucleation.lammpstrj')       |
+|          | 88.7±0.5ms                         | n/a                           | n/a     | voronoi.FreudVoronoi.time_compute('traj/nucleation_f1.lammpstrj')    |
+|          | 32.4±0.1ms                         | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/dump-240-square.lammpstrj')  |
+|          | 196±2ms                            | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/dump-320.lammpstrj')         |
+|          | 197±3ms                            | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/dump-6-320-310.lammpstrj')   |
+|          | 4.26±0.04ms                        | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/dump-bcc.lammpstrj')         |
+|          | 7.16±0.05ms                        | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/dump-l.lammpstrj')           |
+|          | 32.4±0.1ms                         | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/exampleTraj.lammpstrj')      |
+|          | 1.90±0.04ms                        | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/ice1h.lammpstrj')            |
+|          | 52.2±0.7ms                         | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/mW_cubic.lammpstrj')         |
+|          | 51.7±0.4ms                         | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/nucleation.lammpstrj')       |
+|          | 51.6±0.4ms                         | n/a                           | n/a     | voronoi.OvitoVoronoi.time_compute('traj/nucleation_f1.lammpstrj')    |
+| -        | 72.8ms                             | 23.5ms                        | 0.32    | voronoi.Voronoi.track_find('traj/dump-240-square.lammpstrj')         |
+| -        | 373ms                              | 169ms                         | 0.45    | voronoi.Voronoi.track_find('traj/dump-320.lammpstrj')                |
+| -        | 369ms                              | 166ms                         | 0.45    | voronoi.Voronoi.track_find('traj/dump-6-320-310.lammpstrj')          |
+| -        | 5.47ms                             | 4.06ms                        | 0.74    | voronoi.Voronoi.track_find('traj/dump-bcc.lammpstrj')                |
+| -        | 10.8ms                             | 5.32ms                        | 0.49    | voronoi.Voronoi.track_find('traj/dump-l.lammpstrj')                  |
+| -        | 72.9ms                             | 20.8ms                        | 0.29    | voronoi.Voronoi.track_find('traj/exampleTraj.lammpstrj')             |
+| -        | 2.38ms                             | 1.10ms                        | 0.46    | voronoi.Voronoi.track_find('traj/ice1h.lammpstrj')                   |
+| -        | 77.2ms                             | 38.2ms                        | 0.50    | voronoi.Voronoi.track_find('traj/mW_cubic.lammpstrj')                |
+| -        | 78.8ms                             | 38.0ms                        | 0.48    | voronoi.Voronoi.track_find('traj/nucleation.lammpstrj')              |
+| -        | 79.2ms                             | 37.6ms                        | 0.47    | voronoi.Voronoi.track_find('traj/nucleation_f1.lammpstrj')           |

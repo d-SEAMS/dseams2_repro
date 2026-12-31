@@ -1,0 +1,70 @@
+=== run-280440.out LINES 1..45 (domain of the node left out) ===
+=== PROVENANCE (LIZA GRANITE RAPIDS + EESSI 2026.06) ===
+Host: r3n2
+SlurmJob: 280440 Partition: tutti CPUs: 16
+EESSI_SOFTWARE_SUBDIR: x86_64/intel/graniterapids
+Model name:                              Intel(R) Xeon(R) 6767P
+Thread(s) per core:                      1
+Core(s) per socket:                      64
+Socket(s):                               2
+Date: 2026-12-17T22:56:00Z
+seams_core_sha: 6459a4ac3027cb8681ed2246b1d0d364faab0cd5
+rgsafemath_v060_sha: 7efea44375480da914993e4f7228bdd5e5f5434b
+rgsafemath_develop_base=7efea44375480da914993e4f7228bdd5e5f5434b
+rgsafemath_delta_sha256=2cb73ff014c283919d68448b3a2681ac61313f4a7d96f7824fbee3b9ddd60fa8
+rustc 1.95.0 (59807616e 2026-04-14) (built from a source tarball)
+1.10.2
+g++ (GCC) 15.2.0
+Initialized empty Git repository in /tmp/dseams-rgsm-proof-280440/src-v060/subprojects/gpulite/.git/
+The Meson build system
+Version: 1.10.2
+Source dir: /tmp/dseams-rgsm-proof-280440/src-v060
+Build dir: /tmp/dseams-rgsm-proof-280440/src-v060/build-off
+Build type: native build
+Project name: seams-core
+Project version: 2.18.4
+C compiler for the host machine: cc (gcc 15.2.0 "cc (GCC) 15.2.0")
+C linker for the host machine: cc ld.bfd 2.46.1
+C++ compiler for the host machine: c++ (gcc 15.2.0 "c++ (GCC) 15.2.0")
+C++ linker for the host machine: c++ ld.bfd 2.46.1
+Host machine cpu family: x86_64
+Host machine cpu: x86_64
+Program python3 found: YES (/cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/intel/graniterapids/software/Python/3.14.2-GCCcore-15.2.0/bin/python3)
+Program python3 found: YES (/cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/intel/graniterapids/software/Python/3.14.2-GCCcore-15.2.0/bin/python3)
+Library m found: YES
+Found pkg-config: YES (/cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/intel/graniterapids/software/pkgconf/2.5.1-GCCcore-15.2.0/bin/pkgconf) 2.5.1
+Run-time dependency eigen3 found: YES 3.4.1
+Found CMake: /cvmfs/software.eessi.io/versions/2026.06/software/linux/x86_64/intel/graniterapids/software/CMake/4.4.5-GCCcore-15.2.0/bin/cmake (4.4.5)
+Run-time dependency flexiblas found: NO (tried pkgconfig and cmake)
+Library flexiblas found: NO
+Library blas found: NO
+Library lapack found: NO
+Run-time dependency OpenMP found: YES 4.5
+Checking if "OpenMP links" with dependency openmp links: YES
+Dependency mpi skipped: feature with_mpi disabled
+Run-time dependency hwy found: NO (tried pkgconfig and cmake)
+Run-time dependency libhwy found: NO (tried pkgconfig and cmake)
+
+=== run-280440.out, LAST TEST RUN (latest build) AND CLOSING LINES ===
+===============================================================================
+All tests passed (309 assertions in 10 test cases)
+
+=== INTERLEAVED PAIRED ABC-CBA BENCHMARKS (bench_ozaki, T=1 & T=8) ===
+=== SEAMS::PRODUCT::REPROSUM STRESS & EXACTNESS PROOF (ABC-CBA) ===
+[the tables of summary.txt]
+=== PROOF LIZA GRANITE RAPIDS DONE ===
+
+=== results/*.json (bytes, date, name) ===
+ 82069 Dec 18 00:00 latest_t1_r1.json
+ 82068 Dec 18 00:00 latest_t1_r2.json
+ 82046 Dec 18 00:01 latest_t8_r1.json
+ 82051 Dec 18 00:01 latest_t8_r2.json
+ 82062 Dec 17 23:59 off_t1_r1.json
+ 82061 Dec 18 00:01 off_t1_r2.json
+ 82029 Dec 18 00:01 off_t8_r1.json
+ 82034 Dec 18 00:02 off_t8_r2.json
+ 15374 Dec 18 00:02 summary.json
+ 82057 Dec 18 00:00 v060_t1_r1.json
+ 82079 Dec 18 00:00 v060_t1_r2.json
+ 82039 Dec 18 00:01 v060_t8_r1.json
+ 82035 Dec 18 00:01 v060_t8_r2.json

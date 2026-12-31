@@ -1,0 +1,8 @@
+{"run": "off_t1_r1", "start_utc": "2026-12-26T17:46:54Z", "cpus": [1], "load": ["5.43", "7.18", "12.75"], "wall": 23.069, "own": 22.983, "others": 0.097, "waited": 0.006728, "quiet": true, "status": 0}
+{"run": "v060_t1_r1", "start_utc": "2026-12-26T17:49:38Z", "cpus": [1], "load": ["9.18", "7.96", "12.11"], "wall": 12.363, "own": 12.296, "others": 0.064, "waited": 0.002098, "quiet": true, "status": 0}
+{"run": "latest_t1_r1", "start_utc": "2026-12-26T17:53:27Z", "cpus": [1], "load": ["2.95", "5.61", "10.27"], "wall": 12.651, "own": 12.615, "others": 1.075, "waited": 0.001026, "quiet": false, "status": 0}
+{"run": "v2200_t1_r1", "start_utc": "2026-12-26T17:54:25Z", "cpus": [1], "load": ["2.71", "5.06", "9.79"], "wall": 12.569, "own": 12.537, "others": 0.053, "waited": 0.000909, "quiet": true, "status": 0}
+{"run": "off_t8_r1", "start_utc": "2026-12-26T17:54:54Z", "cpus": [1, 4, 7, 10, 12, 13, 14, 15], "load": ["2.79", "4.90", "9.61"], "wall": 28.99, "own": 121.582, "others": 9.908, "waited": 4.811377, "quiet": false, "status": 0}
+{"run": "v060_t8_r1", "start_utc": "2026-12-26T17:55:59Z", "cpus": [1, 4, 7, 10, 12, 13, 14, 15], "load": ["4.39", "5.08", "9.36"], "wall": 18.551, "own": 82.963, "others": 7.097, "waited": 4.092707, "quiet": false, "status": 0}
+{"run": "latest_t8_r1", "start_utc": "2026-12-26T17:56:49Z", "cpus": [1, 4, 7, 10, 12, 13, 14, 15], "load": ["5.16", "5.22", "9.18"], "wall": 20.515, "own": 94.111, "others": 8.489, "waited": 4.255132, "quiet": false, "status": 0}
+{"run": "v2200_t8_r1", "start_utc": "2026-12-26T18:06:55Z", "cpus": [1, 4, 7, 10, 12, 13, 14, 15], "load": ["11.89", "11.11", "10.44"], "wall": 18.858, "own": 76.933, "others": 11.917, "waited": 3.773198, "quiet": false, "status": 0}

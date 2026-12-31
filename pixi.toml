@@ -1,6 +1,6 @@
 [workspace]
 name = "dseams2_repro"
-version = "2.12.0"
+version = "2.13.0"
 description = "Reproducibility package for the d-SEAMS 2.0 paper: Snakemake + HyperQueue campaign over the locked engine, front ends and public trajectories"
 channels = ["conda-forge"]
 platforms = ["linux-64"]
@@ -12,7 +12,7 @@ authors = ["Rohit Goswami <rgoswami@ieee.org>"]
 [dependencies]
 python = "3.12.*"
 compilers = ">=1.9.0,<2"
-rust = ">=1.89"
+rust = ">=1.91.1"
 eigen = "3.4.0.*"
 libblas = ">=3.11.0,<4"
 liblapack = ">=3.11.0,<4"
@@ -36,15 +36,25 @@ ipykernel = ">=6.0"
 papermill = ">=2.4"
 matplotlib-base = ">=3.8"
 pyyaml = "*"
+# The OVITO wheel dlopens libEGL and libOpenGL from this prefix.
+libglvnd = ">=1.7.1,<2"
+libegl = ">=1.7.1,<2"
+libopengl = ">=1.7.1,<2"
+libgl = ">=1.7.1,<2"
+mpfr = ">=4.2.2,<5"
+gmp = ">=6.3.0,<7"
 
 [pypi-dependencies]
 snakemake = ">=8.0"
 # OVITO ships PTM and CHILL+ as a pip wheel; used by the tool comparison
 ovito = ">=3.10"
 genice2 = ">=2.2"
+asv = "==0.6.5"
 
 [tasks]
 verify-arithmetic = "bash scripts/verify_arithmetic.sh"
+voronoi-h2h = "bash scripts/run_voronoi_h2h.sh"
+voronoi-profile = "bash scripts/run_voronoi_profile.sh"
 # Login node: sources, wraps, data, HyperQueue
 prep = "bash scripts/elja_submit.sh prep"
 # Exclusive Slurm allocation with HyperQueue inside
@@ -53,7 +63,7 @@ submit = "bash scripts/elja_submit.sh submit"
 run-local = "SEAMS_NO_HQ=1 snakemake -s workflow/Snakefile --configfile config/config.yaml --cores all --printshellcmds"
 dry-run = "snakemake -s workflow/Snakefile --configfile config/config.yaml --dry-run --cores 1"
 smoke = "SEAMS_NO_HQ=1 snakemake -s workflow/Snakefile --configfile config/smoke.yaml --cores all --printshellcmds"
-test = "python scripts/test_engine_math.py && python scripts/test_aggregate.py && python scripts/test_ecosystem_sources.py && python scripts/test_workflow_parity.py && python scripts/test_committor_to_pgf.py && python scripts/test_applications_pgf.py && python scripts/test_binding_revisions.py && python scripts/test_release_pairs.py && python scripts/test_water_order.py && python scripts/summarize_binding_revisions.py --check"
+test = "python scripts/test_engine_math.py && python scripts/test_aggregate.py && python scripts/test_ecosystem_sources.py && python scripts/test_workflow_parity.py && python scripts/test_committor_to_pgf.py && python scripts/test_applications_pgf.py && python scripts/test_binding_revisions.py && python scripts/test_release_pairs.py && python scripts/test_water_order.py && python scripts/test_voronoi_staging.py && python scripts/summarize_binding_revisions.py --check"
 stage-zenodo = "bash scripts/stage_zenodo.sh"
 package-archive = "bash -c 'set -e; ts=$(date -u +%Y%m%d); out=dseams2_repro_archive_${ts}.tar.xz; tar --exclude=./.pixi --exclude=./.git --exclude=./sources --exclude=./build-* --exclude=./python-site --exclude=./.snakemake --exclude=./data/figshare --exclude=./data/public-ice --exclude=__pycache__ --exclude=./results/brine/*.out --exclude=./results/production/*.out --exclude=traj.lammpstrj -cJf \"$out\" .; sha256sum \"$out\" | tee \"$out.sha256\"'"
 

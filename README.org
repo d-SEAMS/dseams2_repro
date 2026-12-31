@@ -38,6 +38,31 @@ under =profiles/=, results, and an archive tarball for deposition.
   null is the 512-molecule mW liquid at 215 K in
   =data/mW_liquid_T215_512.data=, reported as =system=liquid= in
   =sota_compare.txt=. Seeds and wall time go with each method.
+- =pixi run voronoi-h2h= times Voronoi volumes on eight systems.
+  The arms are landing tip =5102c25c=, main =4e0691d9=, freud and
+  the Open Visualization Tool.
+  Each arm uses one pinned core and one thread for six rounds.
+  The tool arm opens Qt libraries by absolute path.
+  The asv rule names the checked-out commit.
+  The seams arms leave =LD_LIBRARY_PATH= unset.
+  A new run writes its summary under
+  =results/reference/voronoi-h2h-5102c25c/=.
+  The six-round table for =5f4250dc= sits under
+  =results/reference/voronoi-h2h-5f4250dc/=.
+  The six-round table for =c4711fb6= sits under
+  =results/reference/voronoi-h2h-c4711fb6/=.
+  Per-frame logs under =raw/= stay out of git.
+  =pixi run voronoi-profile= samples =seams_voronoi_find= on
+  =water_320=, the monolayer and =dump_bcc=.
+  The profile of =5f4250dc= sits under
+  =results/reference/voronoi-profile-5f4250dc/=.
+  The earlier profile of =c4711fb6= sits under
+  =results/reference/voronoi-profile-c4711fb6/=.
+  The earlier six-round table for =f48a9f90= stays under
+  =results/reference/voronoi-h2h-v10/=.
+  The radical and ordinary cells of =cd34d8a8= beside Voro++ 0.4.6, with
+  the agreement, the times and a script that repeats the run, sit under
+  =results/reference/voronoi-radical-cd34d8a8/=.
 - GenIce specificity comes from rule =genice_atlas= (script
   =scripts/genice_atlas.py=). Ice I, dense polymorphs, empty hydrate
   frameworks, porous ices and continuous random networks take labels at
@@ -359,6 +384,7 @@ can tell.
 | Path | What |
 |------+------|
 | =workflow/Snakefile= | measurement DAG (timings, walks, sweep, atlases, library) |
+| =workflow/voronoi_h2h.smk= | Voronoi head-to-head, asv and tip profile |
 | =workflow/production.smk= | seeding and brine DAG |
 | =workflow/rgsafemath_proof.smk= | EESSI 2026.06 + =stackhands= =rgsafemath= Part 1 (3-arm ABC-CBA + ASan) and Part 2 (8-binding paired ABBA) DAG |
 | =config/config.yaml=, =config/smoke.yaml= | sizes, repetitions, sigma grid, seeds, stride |
@@ -387,9 +413,12 @@ can tell.
 | =results/production/=, =results/brine/= | exclusive Slurm node, one job per temperature | outputs of =scripts/elja_production.sh submit= and =submit-brine= |
 | =results/reference/elja-production= | exclusive =64cpu_256mem= | seeding committor.txt and the pgfplots figure/table the Applications section reads |
 | =results/reference/snellius-genoa-30707801-rgsafemath= | SURF Snellius AMD EPYC 9654 (Zen 4), =genoa=, Slurm 30707801, EESSI/2026.06 (=eb-local= 3.15.1) | three-arm interleaved ABC-CBA =rgsafemath= proof (OFF vs v0.6.0 vs post-0.6.0) at =seams-core= =6459a4ac=: =test_ozaki=, 85-frame CHILL+ corpus (=bench_ozaki= at 1T and 8T), and 10-case =repro_stress= exactness/speedup archive |
+| =results/reference/liza-graniterapids-280440-rgsafemath= | Intel Xeon 6767P (Granite Rapids), 16 cores, Slurm 280440, EESSI/2026.06 | the three arms, sources and protocol of the Zen 4 job at =seams-core= =6459a4ac=: machine, toolchain, job script, tables and =repro_stress= rows; the per-run files are not archived |
+| =results/reference/elja-xeon-gold-2004653-rgsafemath= | Intel Xeon Gold 6248R, exclusive node, Slurm 2004653, conda-forge GCC 14.4.0 | =seams-core= =v2.18.2= without and with =rgsafemath= =v0.5.3= in the order off, on, on, off: =test_ozaki=, =bench_ozaki= on the 85-frame CHILL+ corpus and =bench_ring_ic= at 1T and 8T, with machine, toolchain, sources, thread binding, job script and both repeats |
 | =results/reference/zen5-rgsafemath-v070= | AMD Ryzen 9 9950X (Zen 5), Slurm (=profiles/terra=), EESSI/2026.06 (=eb-local= 3.17.2) + EESSI/2025.06 =Julia/1.12.2= | full Part 1 three-arm ABC-CBA (=off= vs =v0.6.0= vs =v0.7.0= at 1T and 8T, =test_ozaki=, =repro_stress=, AVX-512F ASan+UBSan =smooth_cv_asan=) and Part 2 paired ABBA across all 8 bindings (CLI, Python, Lua, Rust, Fortran, R, PLUMED, Julia) with exact parity and clean =eb-local check= |
 | =results/reference/zen5-rgsafemath-v080= | AMD Ryzen 9 9950X (Zen 5), Slurm (=profiles/terra=), EESSI/2026.06 (=eb-local= 3.17.2) + EESSI/2025.06 =Julia/1.12.2= | full Part 1 three-arm ABC-CBA (=off= vs =v0.6.0= vs =v0.8.0= at 1T and 8T on =seams-core= =v2.18.8= =956ab51a=, =test_ozaki=, =repro_stress=, AVX-512F ASan+UBSan =smooth_cv_asan=) and Part 2 paired ABBA across all 8 bindings (=v2.18.8= / =dseams-plumed= =v0.5.5=: CLI, Python, Lua, Rust, Fortran, R, PLUMED, Julia) with exact parity and clean =eb-local check= |
 | [[file:results/reference/zen5-rgsafemath-v090/README.org][zen5-rgsafemath-v090]] | AMD Ryzen 9 9950X (Zen 5), EESSI 2026.06 and Julia 1.12.2 | Three arithmetic builds of 2.19.0, eight interface checks, fixed-order CHILL+ labels, cancellation tests, ASan and UBSan. The [[file:results/reference/zen5-rgsafemath-v090/paired/README.org][paired runs]] compare engine revisions. |
+| [[file:results/reference/zen5-rgsafemath-eight-threads/README.org][zen5-rgsafemath-eight-threads]] | AMD Ryzen 9 9950X (Zen 5), EESSI 2026.06 | Eight-thread repeats of 2.19.1 and 2.20.0 with core-use accounting, the waits of each thread (Slurm 71073) and timings of the repair (Slurm 71169). |
 
 * Changelog
 

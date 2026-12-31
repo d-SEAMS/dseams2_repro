@@ -1,0 +1,92 @@
+12217520 Dec 26 13:40 /var/lib/builds/tmp/tmp.2VtWD7CjEg/dev/libyodaLib.so
+12217584 Dec 26 13:40 /var/lib/builds/tmp/tmp.2VtWD7CjEg/own/libyodaLib.so
+12217440 Dec 26 13:40 /var/lib/builds/tmp/tmp.2VtWD7CjEg/scoped/libyodaLib.so
+cpus: 2,7,11-12,18,27-28,30, load 18.20 20.65 18.41
+
+=== dev bound round 1 ===
+ed 0.91 behind team] [team2 cpu 7 ran 0.91 waited 3.04 behind caller]
+13.5 s, processors used by this process 2.70, by others on its 8 cpus 0.71
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                 85.30     23.42    242   132 |       587.6 / 463.0        |      6491.3 / 626.2        |       198.5 / 5442.1      
+chill_plus            6.14      5.93    242     3 |        76.7 / 11.0         |       265.1 / 11.1         |         1.1 / 270.8       
+q3_q12                5.00      4.86    242    10 |       231.7 / 189.3        |      2796.4 / 187.6        |         0.3 / 139.6       
+q3_q12_pairwise       5.28      5.16    242     1 |        70.7 / 0.2          |       448.0 / 2.0          |         0.3 / 72.5        
+rdf                 870.25    782.24    242   167 |      1062.4 / 487.6        |      9051.4 / 771.4        |      9470.3 / 5280.4      
+
+=== own bound round 1 ===
+10.0 s, processors used by this process 1.79, by others on its 8 cpus 0.69
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  6.11      5.65    242    12 |        73.8 / 15.2         |       507.9 / 75.0         |       167.0 / 674.9       
+chill_plus            5.84      5.68    242     0 |        75.0 / 0.1          |       295.4 / 0.3          |         0.8 / 339.0       
+q3_q12                4.96      4.91    242     1 |        65.8 / 0.0          |       462.5 / 2.2          |         0.3 / 233.4       
+q3_q12_pairwise       5.29      5.19    242     1 |        72.7 / 0.1          |       503.6 / 1.4          |         0.7 / 246.2       
+rdf                 756.98    724.25    242    55 |       622.0 / 2.8          |      4111.1 / 192.3        |      8809.1 / 4646.9      
+ behind caller+pool
+
+=== scoped bound round 1 ===
+10.3 s, processors used by this process 1.78, by others on its 8 cpus 0.58
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  6.06      5.36    242     5 |        86.7 / 7.7          |       484.3 / 74.7         |       171.1 / 657.2       
+chill_plus            6.24      6.03    242     0 |        80.0 / 0.1          |       329.9 / 3.0          |         0.8 / 348.0       
+q3_q12                5.23      5.12    242     0 |        85.5 / 0.0          |       467.8 / 0.5          |         0.2 / 229.1       
+q3_q12_pairwise       5.52      5.40    242     2 |        90.0 / 0.1          |       461.9 / 3.6          |         0.7 / 264.2       
+rdf                 758.93    723.35    242    45 |       636.8 / 21.1         |      4190.8 / 149.9        |      8810.3 / 4788.1      
+
+=== dev bound round 2 ===
+12.5 s, processors used by this process 2.38, by others on its 8 cpus 1.24
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waisessions: host 1606, one cpu 0, one thread 0, crowded 0, narrowed 0, no plan 0, narrower than the mask 0, pinned 0
+ted           
+knn4                 50.34     12.36    242    95 |       381.5 / 293.1        |      4057.2 / 388.0        |       194.9 / 3487.5      
+chill_plus            6.02      5.78    242     1 |        81.2 / 4.1          |       319.0 / 6.5          |         1.1 / 360.7       
+q3_q12                5.09      4.96    242     1 |        66.9 / 5.8          |       490.8 / 7.5          |         0.2 / 160.9       
+q3_q12_pairwise       5.40      5.33    242     1 |        72.8 / 0.0          |       454.2 / 2.1          |         0.2 / 116.0       
+rdf                 904.10    816.38    242   180 |      1124.0 / 534.5        |      9273.2 / 1152.7       |      9407.6 / 6514.3      
+
+=== own bound round 2 ===
+1.lammpstrj call 7 10.61 ms (least 9.39) [pool cpu 12 ran 0.09 waited 2.63 behind pool+team] [pool cpu 27 ran 0.07 waited 2.97 behind pool+team] [pool cpu 30 ran 0.16 waited 2.50 behind team] [pool cpu 12 ran 0.15 waited 3.19 behind pool+team]
+11.0 s, processors used by this process 1.91, by others on its 8 cpus 1.03
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                 10.84      5.42    242    31 |       170.6 / 8.6          |       956.8 / 192.5        |       197.8 / 1170.8      
+chill_plus            6.18      6.00    242     0 |        80.6 / 0.1          |       323.1 / 5.0          |         0.8 / 303.8       
+q3_q12                7.30      5.19    242     8 |       129.4 / 0.2          |       854.4 / 87.3         |         0.1 / 227.1       
+q3_q12_pairwise       5.57      5.47    242     0 |        76.6 / 0.0          |       535.0 / 0.7          |         0.9 / 278.6       
+rdf                 825.32    772.06    242    78 |       766.4 / 32.3         |      4954.2 / 406.5        |      9390.9 / 4441.9      
+
+=== scoped bound round 2 ===
+10.4 s, processors used by this process 1.86, by others on its 8 cpus 1.16
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  7.01      5.16    242    18 |       115.0 / 13.8         |       610.5 / 98.2         |       196.6 / 707.2       
+chill_plus            5.98      5.83    242     0 |        72.2 / 0.1          |       298.5 / 0.3          |         0.8 / 340.2       
+q3_q12                5.24      5.14    242     1 |        89.7 / 0.0          |       522.8 / 3.5          |         0.2 / 288.5       
+q3_q12_pairwise       5.52      5.42    242     1 |        89.4 / 0.0          |       491.5 / 1.4          |         0.8 / 232.5       
+rdf                 809.70    779.15    242    64 |       716.9 / 37.6         |      4703.2 / 257.9        |      9027.0 / 3757.9      
+
+=== dev bound round 3 ===
+15.2 s, processors used by this process 3.22, by others on its 8 cpus 1.08
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                115.12     54.42    242   154 |       730.6 / 606.3        |      8289.1 / 790.3        |       191.1 / 7918.6      
+chill_plus            5.97      5.82    242     1 |        76.2 / 2.1          |       264.6 / 6.1          |         1.0 / 274.9       
+ behind nobody of ours
+q3_q12              139.12     43.81    242    39 |       905.8 / 849.7        |     11373.3 / 887.3        |         0.6 / 242.8       
+q3_q12_pairwise       5.45      5.34    242     1 |        71.1 / 3.1          |       465.6 / 4.5          |         0.4 / 126.0       
+rdf                 930.89    820.64    242   158 |      1170.2 / 992.3        |     10072.4 / 1225.8       |      9266.3 / 6092.2      
+
+=== own bound round 3 ===
+11.0 s, processors used by this process 1.87, by others on its 8 cpus 1.33
+kernel             medians    minima  calls  slow | caller ran/waitedsessions: host 1606, one cpu 0, one thread 0, crowded 0, narrowed 0, no plan 0, narrower than the mask 0, pinned 0
+          | team ran/waited            | pool ran/waited           
+knn4                 14.64      6.84    242    44 |       196.1 / 12.0         |      1229.2 / 214.9        |       192.8 / 1454.6      
+chill_plus            6.20      5.87    242     0 |        82.1 / 0.1          |       335.7 / 0.9          |         0.8 / 373.9       
+q3_q12                5.24      5.15    242     2 |        67.2 / 0.1          |       537.0 / 3.4          |         0.2 / 315.2       
+q3_q12_pairwise       5.52      5.39    242     1 |        70.7 / 0.1          |       480.1 / 2.5          |         0.9 / 240.5       
+rdf                 801.73    765.34    242    75 |       694.8 / 31.3         |      4594.8 / 206.7        |      9442.3 / 3996.4      
+
+=== scoped bound round 3 ===
+10.4 s, processors used by this process 1.82, by others on its 8 cpus 1.33
+kernel             medians    minima  calls  slow | caller ran/waited          | team ran/waited            | pool ran/waited           
+knn4                  5.61      5.00    242     8 |        89.4 / 6.1          |       448.3 / 59.5         |       181.5 / 570.9       
+chill_plus            5.97      5.84    242     0 |        72.8 / 0.0          |       287.6 / 0.8          |         0.8 / 344.2       
+q3_q12                5.23      5.14    242     2 |        93.0 / 0.1          |       542.3 / 7.9          |         0.2 / 220.0       
+q3_q12_pairwise       5.49      5.37    242     0 |        87.4 / 0.0          |       488.3 / 0.4          |         0.8 / 262.9       
+rdf                 811.23    759.63    242    68 |       705.5 / 45.6         |      4625.5 / 348.9        |      9021.9 / 4818.2      
+load 16.94 19.38 18.19

@@ -1,0 +1,70 @@
+--- a/src/lc_threads.cpp (e6438de431245d4597bbe44824d186f6a29795b9)
++++ b/src/lc_threads.cpp (dev)
+@@ -42,6 +42,19 @@
+ // the plan under the first thread's team, so it runs unplaced instead.
+ std::atomic<bool> gHeld{false};
+ 
++// Experiment only: how the outermost sessions ended.
++struct Tally {
++  long host = 0, single = 0, lone = 0, busy = 0, narrow = 0, noPlan = 0, narrower = 0, pinned = 0;
++  ~Tally() {
++    if (std::getenv("SEAMS_PIN_TALLY") != nullptr) {
++      std::fprintf(stderr,
++                   "sessions: host %ld, one cpu %ld, one thread %ld, crowded %ld, narrowed %ld, "
++                   "no plan %ld, narrower than the mask %ld, pinned %ld\n",
++                   host, single, lone, busy, narrow, noPlan, narrower, pinned);
++    }
++  }
++} gTally;
++
+ bool &holdsPlacement() {
+   thread_local bool held = false;
+   return held;
+@@ -770,6 +783,7 @@
+     return;
+   }
+   if (hostOwnsAffinity()) {
++    ++gTally.host;
+     shareHostPlaces();
+     return;
+   }
+@@ -786,9 +800,11 @@
+   const int width = 1;
+ #endif
+   if (width < 2) {
++    ++gTally.lone;
+     return;
+   }
+   if (monoNow() - gBusyAt < kCalm) {
++    ++gTally.busy;
+     return;
+   }
+   if (!gDecided || gWorked >= std::min(kCalm, gSpacing * gLookTook)) {
+@@ -814,9 +830,11 @@
+ #endif
+     gPinned = false;
+     gApplied = true;
++    ++gTally.narrow;
+     return;
+   }
+   if (gPlanN < 1) {
++    ++gTally.noPlan;
+     return;
+   }
+   // A team narrower than the mask has free cpus to move to, and a worker
+@@ -824,6 +842,7 @@
+   // that ran 5 ms in every 10 on one cpu, 4-thread q6 took 6.1 ms pinned
+   // and 4.4 ms left to the scheduler, as on an idle machine.
+   if (gParts == 1 && width < gPlanN) {
++    ++gTally.narrower;
+     return;
+   }
+   const int use = std::min(width, gPlanN);
+@@ -856,6 +875,7 @@
+   lc_set_places(gPlan, gPlanN);
+   gPinned = team;
+   gApplied = true;
++  ++gTally.pinned;
+ }
+ 
+ void restorePin() {

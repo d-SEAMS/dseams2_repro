@@ -1,0 +1,162 @@
+=== MACHINE ===
+node: compute-1
+job: 2004653, partition short, 48 logical CPUs, exclusive
+date_utc: 2026-12-26T08:48:24Z
+CPU(s):              96
+Thread(s) per core:  2
+Core(s) per socket:  24
+Socket(s):           2
+NUMA node(s):        2
+Model name:          Intel(R) Xeon(R) Gold 6248R CPU @ 3.00GHz
+L1d cache:           32K
+L1i cache:           32K
+L2 cache:            1024K
+L3 cache:            36608K
+NUMA node0 CPU(s):   0-23,48-71
+NUMA node1 CPU(s):   24-47,72-95
+microcode	: 0x5003901
+MemTotal:       197718636 kB
+Linux 4.18.0-553.201.1.el8_10.x86_64
+governor: unknown
+no_turbo: unknown
+loadavg: 0.02 0.24 2.15
+=== SOURCES ===
+seams-core v2.18.2 1a71cb1d5f0b5261f02985d36fd162dff190428d asked v2.18.2 clean
+linkcell v0.8.6 6646d701495855f89e3ec793041538b173d69ba3 asked 6646d701495855f89e3ec793041538b173d69ba3 clean
+rgsafemath v0.5.3 aff6c8a4e298cf5317c555bb4de177d742925ff1 asked v0.5.3 changed Cargo.lock 3cac724c025de7f5
+gpulite 1e90edb 1e90edb6d573289a7678c18d25b5dbf62f374abe asked 1e90edb6d573289a7678c18d25b5dbf62f374abe clean
+minimage v0.1.4 ce6dfb175f32459de1ee06dfeb70e8a718f61876 asked v0.1.4 clean
+readcon-core v0.16.2 9e12ea9727d5f3c85d8eeb4d927beb634e1bdb59 asked v0.16.2 clean
+readcon-db v0.1.8 0001a2c5a931bdde6bc8fe9b308f666dc28f4fe5 asked v0.1.8 clean
+vesin v0.5.7 56a790f90d5831904fcc1fd16ad28798a29788ba asked v0.5.7 changed vesin/src/cpu_cell_list.cpp,vesin/src/shared_libraries.cpp,vesin/src/types.hpp,vesin/src/vesin.cpp 73ca7b36af88a67c
+rgsafemath-lock-053.patch applied, nothing else changed in rgsafemath
+chemfiles archive: b8232ddaae2953538274982838aa6c2df87d300f7e2f80e92c171581e06325ba
+patch: /usr/bin/patch, cmake: cmake version 4.5.0
+=== TOOLCHAIN ===
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+c++ (conda-forge gcc 14.4.0-7) 14.4.0
+meson 1.12.1, ninja 1.13.2
+gxx_linux-64-14.4.0-h2f2b17e_4
+gxx_impl_linux-64-14.4.0-hc436dd5_7
+libgomp-16.2.0-he0feb66_7
+libstdcxx-16.2.0-h934c35e_7
+binutils-2.46.1-default_h4852527_103
+libopenblas-0.3.34-pthreads_hf13c14d_2
+libblas-3.11.0-12_h4a7cf45_openblas
+eigen-3.4.0-h54a6638_2
+mpfr-4.2.2-ha2cb11d_1
+gmp-6.3.0-hfd2156b_3
+CXXFLAGS=
+RUSTFLAGS=
+meson options: --buildtype=release -Dwith_tests=true -Dwith_rgdesc=disabled -Dwith_lammps=disabled -Dwith_gromacs=disabled -Dwith_openmm=disabled -Dwith_plumed=disabled -Duse_vendored_chemfiles=enabled
+=== BUILD off ===
+    OpenMP k-nearest region   : true
+    linkcell::Error typeinfo  : shared linkcell_eh
+    BLAS/LAPACK                         : blas+lapack
+    OpenMP target offload               : NO
+    Certified FP / Ozaki-II (rgsafemath): NO
+    linkcell                            : YES
+    minimage                            : YES
+    buildtype                           : release
+    with_rgsafemath                     : disabled
+[97/97] Linking target tests/bench_ozaki
+src/bop.cpp: -fdiagnostics-color=always -DNDEBUG -std=c++20 -O3 -fPIC -DSEAMS_CHEMFILES_PATCHED=1 -fopenmp -DEIGEN_DONT_PARALLELIZE -funroll-loops -DSEAMS_HAS_OPENMP=1 -DSEAMS_HAS_HWY=1 -DSEAMS_HAS_GPULITE=1 -DSEAMS_HAS_LINKCELL=1 -DSEAMS_HAS_MINIMAGE=1 -DSEAMS_HAS_CHEMFILES=1 -DSEAMS_HAS_READCON=1 -DSEAMS_HAS_READCON_DB=1 -DSEAMS_YLM_AVX512=1 -DSEAMS_SHELL_AVX2=1 -DSEAMS_EH_EXPORT
+libstdc++.so.6 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libstdc++.so.6
+libgomp.so.1 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libgomp.so.1
+libgcc_s.so.1 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libgcc_s.so.1
+liblinkcell_eh.so => build-off/src/../subprojects/linkcell/liblinkcell_eh.so
+libseams-chemfiles.so.0.10 => build-off/src/../chemfiles-prefix/lib/libseams-chemfiles.so.0.10
+libsqlite3.so.0 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libsqlite3.so.0
+libicui18n.so.78 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/./libicui18n.so.78
+libicuuc.so.78 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/./libicuuc.so.78
+libicudata.so.78 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/./libicudata.so.78
+=== BUILD on ===
+    OpenMP k-nearest region   : true
+    linkcell::Error typeinfo  : shared linkcell_eh
+    BLAS/LAPACK                         : blas+lapack
+    OpenMP target offload               : NO
+    Certified FP / Ozaki-II (rgsafemath): YES
+    linkcell                            : YES
+    minimage                            : YES
+    rgsafemath                          : YES
+    buildtype                           : release
+    with_rgsafemath                     : enabled
+[99/99] Linking target tests/test_ozaki
+src/bop.cpp: -fdiagnostics-color=always -DNDEBUG -std=c++20 -O3 -fPIC -DSEAMS_CHEMFILES_PATCHED=1 -fopenmp -DEIGEN_DONT_PARALLELIZE -funroll-loops -DSEAMS_HAS_OPENMP=1 -DSEAMS_HAS_HWY=1 -DSEAMS_HAS_GPULITE=1 -DSEAMS_HAS_LINKCELL=1 -DSEAMS_HAS_MINIMAGE=1 -DSEAMS_HAS_RGSAFEMATH=1 -DSEAMS_HAS_CHEMFILES=1 -DSEAMS_HAS_READCON=1 -DSEAMS_HAS_READCON_DB=1 -DSEAMS_YLM_AVX512=1 -DSEAMS_SHELL_AVX2=1 -DSEAMS_EH_EXPORT
+libstdc++.so.6 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libstdc++.so.6
+libgomp.so.1 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libgomp.so.1
+libgcc_s.so.1 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libgcc_s.so.1
+liblinkcell_eh.so => build-on/src/../subprojects/linkcell/liblinkcell_eh.so
+libseams-chemfiles.so.0.10 => build-on/src/../chemfiles-prefix/lib/libseams-chemfiles.so.0.10
+libsqlite3.so.0 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/libsqlite3.so.0
+libicui18n.so.78 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/./libicui18n.so.78
+libicuuc.so.78 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/./libicuuc.so.78
+libicudata.so.78 => $HOME/dseams_work/seams-core/.pixi/envs/default/lib/./libicudata.so.78
+=== UNIT TESTS ===
+off: All tests passed (270 assertions in 10 test cases)
+on: All tests passed (276 assertions in 10 test cases)
+=== BINDING, eight threads, not timed ===
+  _OPENMP = '202111'
+  [host] OMP_DYNAMIC = 'FALSE'
+  [host] OMP_NUM_THREADS = '8'
+  [host] OMP_PROC_BIND = 'CLOSE'
+  [host] OMP_PLACES = '{0,48},{1,49},{2,50},{3,51},{4,52},{5,53},{6,54},{7,55},{8,56},{9,57},{10,58},{11,59},{12,60},{13,61},{14,62},{15,63},{16,64},{17,65},{18,66},{19,67},{20,68},{21,69},{22,70},{23,71},{24,72},{25,73},{26,74},{27,75},{28,76},{29,77},{30,78},{31,79},{32,80},{33,81},{34,82},{35,83},{36,84},{37,85},{38,86},{39,87},{40,88},{41,89},{42,90},{43,91},{44,92},{45,93},{46,94},{47,95}'
+  [host] OMP_WAIT_POLICY = 'PASSIVE'
+thread 0 of 8 on cpu 0,48
+thread 1 of 8 on cpu 1,49
+thread 2 of 8 on cpu 2,50
+thread 3 of 8 on cpu 3,51
+thread 4 of 8 on cpu 4,52
+thread 5 of 8 on cpu 5,53
+thread 6 of 8 on cpu 6,54
+thread 7 of 8 on cpu 7,55
+=== bench_ozaki, 1 thread(s) ===
+off repeat 1 starts 08:53:45, loadavg 18.64 12.33 6.88
+on repeat 1 starts 08:54:27, loadavg 10.04 10.91 6.63
+on repeat 2 starts 08:54:44, loadavg 7.48 10.26 6.51
+off repeat 2 starts 08:55:01, loadavg 6.04 9.81 6.42
+=== bench_ozaki, 8 thread(s) ===
+off repeat 1 starts 08:55:44, loadavg 3.38 8.58 6.16
+on repeat 1 starts 08:56:06, loadavg 4.25 8.43 6.16
+on repeat 2 starts 08:56:17, loadavg 3.53 8.06 6.08
+off repeat 2 starts 08:56:29, loadavg 3.70 7.95 6.06
+=== bench_ring_ic, one and eight threads ===
+off repeat 1 starts 08:56:52, loadavg 4.49 7.84 6.07
+on repeat 1 starts 08:56:57, loadavg 4.21 7.72 6.04
+on repeat 2 starts 08:57:02, loadavg 3.95 7.61 6.01
+off repeat 2 starts 08:57:07, loadavg 3.71 7.50 5.98
+>>> bench_ring_ic OFF 1
+summary threads 1 molecules 10648 legacy_median_ms 22.475110 hop_median_ms 17.562309 rings 21296 equal 1 used_balls 0
+summary threads 8 molecules 10648 legacy_median_ms 4.914246 hop_median_ms 3.761558 rings 21296 equal 1 used_balls 0
+summary threads 1 molecules 110592 legacy_median_ms 224.104376 hop_median_ms 175.771001 rings 221184 equal 1 used_balls 0
+summary threads 8 molecules 110592 legacy_median_ms 44.754779 hop_median_ms 33.078615 rings 221184 equal 1 used_balls 0
+>>> bench_ring_ic ON 1
+summary threads 1 molecules 10648 legacy_median_ms 22.829459 hop_median_ms 17.730724 rings 21296 equal 1 used_balls 0
+summary threads 8 molecules 10648 legacy_median_ms 5.124040 hop_median_ms 3.707927 rings 21296 equal 1 used_balls 0
+summary threads 1 molecules 110592 legacy_median_ms 228.280952 hop_median_ms 177.525370 rings 221184 equal 1 used_balls 0
+summary threads 8 molecules 110592 legacy_median_ms 44.151207 hop_median_ms 34.302174 rings 221184 equal 1 used_balls 0
+>>> bench_ring_ic ON 2
+summary threads 1 molecules 10648 legacy_median_ms 22.780661 hop_median_ms 17.844123 rings 21296 equal 1 used_balls 0
+summary threads 8 molecules 10648 legacy_median_ms 4.928870 hop_median_ms 3.764568 rings 21296 equal 1 used_balls 0
+summary threads 1 molecules 110592 legacy_median_ms 225.681015 hop_median_ms 177.853035 rings 221184 equal 1 used_balls 0
+summary threads 8 molecules 110592 legacy_median_ms 44.678762 hop_median_ms 33.108367 rings 221184 equal 1 used_balls 0
+>>> bench_ring_ic OFF 2
+summary threads 1 molecules 10648 legacy_median_ms 22.510835 hop_median_ms 17.660452 rings 21296 equal 1 used_balls 0
+summary threads 8 molecules 10648 legacy_median_ms 4.959437 hop_median_ms 3.764215 rings 21296 equal 1 used_balls 0
+summary threads 1 molecules 110592 legacy_median_ms 224.518088 hop_median_ms 177.678002 rings 221184 equal 1 used_balls 0
+summary threads 8 molecules 110592 legacy_median_ms 44.621545 hop_median_ms 33.200392 rings 221184 equal 1 used_balls 0
+=== FILES ===
+loadavg: 3.50 7.39 5.96
+5c83ca5c40a92f066eb16d5f26da66d7c4d124a99be8e27b226dbc4dfe119cbc  ./off_t1_r1.json
+1330de5f9b7cc8bb559165795bc0023b280ddb287d72010f568401605cfd7e71  ./off_t1_r2.json
+5b5e2a51b9f3343049dcccedb9e24b655f3f2d68b614cbb69f9f187132331e5d  ./off_t8_r1.json
+f3e1883ba0efb1de9cbf5d6ca53f9358626e6ebcab3e9d63ac76de3fb6abb3c5  ./off_t8_r2.json
+28ff793bcd353f93694b4b39306a5f43a4a146ca5c2cb3dff60383ea6848b5b7  ./on_t1_r1.json
+64e478618a74ed49fe35b2fa337068ab0a2ea695ca8c0e122d0457ab725803e3  ./on_t1_r2.json
+74c25af098582ac9bc14aabf9af3add3a42f24fd5e63750709a02e03ca99ee84  ./on_t8_r1.json
+1a63c58e99b4cfefd14cdebaa3e4922f2ebf66888e513a21433212f56a689032  ./on_t8_r2.json
+9f4b95f74e298e9e45b254f8a1bdcf473f2d1461e3456a20ce78b575fe84c431  ring_ic.txt
+9652417cfa2bf199d43dd3c318f5bad91dc71034e99ec1e7b07315a344d424de  binding.txt
+date_utc: 2026-12-26T08:57:12Z
+=== DONE ===

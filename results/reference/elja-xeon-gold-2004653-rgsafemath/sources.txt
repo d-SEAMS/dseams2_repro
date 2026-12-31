@@ -1,0 +1,9 @@
+seams-core v2.18.2 1a71cb1d5f0b5261f02985d36fd162dff190428d asked v2.18.2 clean
+linkcell v0.8.6 6646d701495855f89e3ec793041538b173d69ba3 asked 6646d701495855f89e3ec793041538b173d69ba3 clean
+rgsafemath v0.5.3 aff6c8a4e298cf5317c555bb4de177d742925ff1 asked v0.5.3 changed Cargo.lock 3cac724c025de7f5
+gpulite 1e90edb 1e90edb6d573289a7678c18d25b5dbf62f374abe asked 1e90edb6d573289a7678c18d25b5dbf62f374abe clean
+minimage v0.1.4 ce6dfb175f32459de1ee06dfeb70e8a718f61876 asked v0.1.4 clean
+readcon-core v0.16.2 9e12ea9727d5f3c85d8eeb4d927beb634e1bdb59 asked v0.16.2 clean
+readcon-db v0.1.8 0001a2c5a931bdde6bc8fe9b308f666dc28f4fe5 asked v0.1.8 clean
+vesin v0.5.7 56a790f90d5831904fcc1fd16ad28798a29788ba asked v0.5.7 changed vesin/src/cpu_cell_list.cpp,vesin/src/shared_libraries.cpp,vesin/src/types.hpp,vesin/src/vesin.cpp 73ca7b36af88a67c
+rgsafemath-lock-053.patch applied, nothing else changed in rgsafemath

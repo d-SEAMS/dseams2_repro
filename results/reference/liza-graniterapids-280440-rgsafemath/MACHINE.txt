@@ -1,0 +1,17 @@
+host: node r3n2 of the SURF experimental platform Liza, partition tutti
+jobid: 280440
+date_utc: 2026-12-17T22:56:00Z
+cpu: Intel(R) Xeon(R) 6767P (Granite Rapids, 2 sockets x 64 cores/socket x 1 thread/core = 128 cores)
+allocation: 1 node, 1 task, 16 CPUs, 16 GiB RAM; the job did not ask for the node alone; build in /tmp of the node
+stack: EESSI/2026.06 (x86_64/intel/graniterapids), Eigen/3.4.1 Meson/1.10.2 Ninja/1.13.2 Rust/1.95.0 CMake/4.4.5 pkgconf/2.5.1 Python/3.14.2 (-GCCcore-15.2.0); no BLAS, LAPACK or Highway found
+toolchain: g++ (GCC) 15.2.0, ld.bfd 2.46.1, rustc 1.95.0 (59807616e 2026-04-14), meson 1.10.2, RUSTFLAGS="-C target-cpu=native", CARGO_NET_OFFLINE=true, -Dbuildtype=release
+seams_core_sha: 6459a4ac3027cb8681ed2246b1d0d364faab0cd5
+rgsafemath_v060_sha: 7efea44375480da914993e4f7228bdd5e5f5434b
+rgsafemath_latest: 7efea44375480da914993e4f7228bdd5e5f5434b + rgsm_delta.patch (sha256 2cb73ff014c283919d68448b3a2681ac61313f4a7d96f7824fbee3b9ddd60fa8), the snapshot of the Zen 4 job 30707801
+unit_tests: test_ozaki of the latest build passed, 309 assertions in 10 test cases; the script stops at the first failure, so test_ozaki of the OFF and v0.6.0 builds passed before it (their counts are not in the kept part of the output)
+corpus_verification: 85/85 CHILL+ corpus frames exact label & hash parity (off == v0.6.0 == latest)
+repro_exactness: the 60 rows of repro_stress.csv give the same bits in both repeats and in reversed order; v0.6.0 == latest in all ten cases; OFF differs in adversarial_cancel N=1M (err 5.34e-7) and in hard_cancel_cascade N=65536/1M (err 8.19e-9 / 1.25e-7); rgsafemath errs by 2.91e-11, 0 and 0
+protocol: interleaved paired ABC-CBA (off, v0.6.0, latest, latest, v0.6.0, off) with OMP_PROC_BIND=close OMP_PLACES=cores at T=1 and T=8 (bench_ozaki on 85-frame CHILL+ corpus, Steinhardt q3-q12, short_dot14, ozaki2_gemm 32..512, reductions_65536); repro_stress across 5 distributions x N in {65536, 1000000} in the same order, without a thread setting
+repeats: two runs per build and thread count; bench_ozaki discards one warm-up and reports the median of 11 timed calls; repro_stress reports the median of 21 (N=65536) or 9 (N=1000000) calls; summary.json holds the means of the two medians
+sources: repro_stress.cpp and summarize_proof.py are the files in ../snellius-genoa-30707801-rgsafemath/
+record: run_proof_liza.sbatch is the script as job 280440 ran it. Job 280439 stopped at a crate that was missing offline; the crates of all subprojects were fetched and the second source tree was copied from the first before 280440. The other files are copies of the job's output read on 2026-12-18. The twelve per-run JSON files (provenance-280440.txt lists them) stay with the job's output and are not here
